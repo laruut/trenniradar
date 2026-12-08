@@ -1,0 +1,449 @@
+<style>
+  /* v2: changes strip, long-run bars, season clock, start cards */
+  .chg { list-style: none; margin: var(--s-5) 0 0; padding: var(--s-4) var(--s-5); border-radius: var(--r-md); background: rgba(255,255,255,.1); display: flex; flex-direction: column; gap: var(--s-2); }
+  .chg__t { font: 600 13px/1.3 var(--font-text); color: var(--p-inv-muted); margin: 0 0 var(--s-1); }
+  .chg li { display: flex; gap: var(--s-3); align-items: baseline; font-size: 16px; line-height: 1.4; color: #fff; }
+  .chg li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #c9d3fb; transform: translateY(1px); }
+  .chg li[data-cat="start"]::before { background: var(--orange); }
+  .chg li[data-cat="raha"]::before { background: var(--green); }
+  .chg__none { color: var(--p-inv-muted); }
+  .badge-s { display: inline-block; font: 600 11px/1 var(--font-text); padding: 4px 7px; border-radius: 6px; background: var(--orange-tint); color: var(--orange-deep); vertical-align: 2px; margin-left: 6px; }
+  .bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; align-items: end; height: 44px; margin-top: auto; }
+  .bars span { display: block; background: var(--cobalt); opacity: .35; border-radius: 3px 3px 0 0; min-height: 3px; }
+  .bars span.is-best { opacity: 1; }
+  .bars-l { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; font: 500 11px/1 var(--font-mono); color: var(--muted); text-align: center; margin-top: 4px; }
+  .phase { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gutter, 24px); align-items: end; }
+  .phase__now { margin: 0; font-size: clamp(56px, 5vw + 20px, 96px); line-height: .9; color: var(--cobalt); }
+  .phase__sub { margin: var(--s-3) 0 0; font-size: 18px; line-height: 1.45; }
+  .pbar { display: flex; height: 40px; border-radius: 8px; overflow: hidden; }
+  .pbar span { display: flex; align-items: center; justify-content: center; font: 600 12px/1 var(--font-text); white-space: nowrap; overflow: hidden; color: var(--ink); min-width: 2px; }
+  .pbar .ph-Baas { background: var(--cobalt-tint); color: var(--cobalt-deep); }
+  .pbar .ph-Arendus { background: var(--cobalt); color: #fff; }
+  .pbar .ph-Tipp { background: #ffb28f; }
+  .pbar .ph-Taper { background: var(--green-tint); color: var(--green-deep); }
+  .pbar .ph-Start { background: var(--orange); }
+  .pbar .ph-Taastumine { background: var(--green); }
+  .pbar .ph-Puhkus { background: var(--surface); }
+  .pbar-m { position: relative; height: 22px; margin-top: 6px; font: 500 12px/1 var(--font-text); color: var(--muted); }
+  .pbar-m span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+  .pkey { display: flex; gap: var(--s-2) var(--s-4); flex-wrap: wrap; list-style: none; margin: var(--s-3) 0 0; padding: 0; font-size: 13px; color: var(--muted); }
+  .pkey li { display: flex; align-items: center; gap: 6px; }
+  .pkey i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .starts { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-7); list-style: none; padding: 0; }
+  .sc { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-5); border-radius: var(--r-lg); background: var(--orange-tint); }
+  .sc.is-cand { background: var(--surface); }
+  .sc.is-goal { background: var(--orange); }
+  .sc.is-goal .wk, .sc.is-goal .when, .sc.is-goal .hint { color: var(--ink); }
+  .sc.is-goal .clim { border-top-color: rgba(14,21,48,.25); }
+  .sc h3 { margin: 0; font: 700 18px/1.2 var(--font-text); font-stretch: 85%; }
+  .sc .when { font-size: 14px; color: var(--muted); }
+  .sc .wk { font-size: 40px; line-height: 1; color: var(--orange-deep); }
+  .sc.is-cand .wk { color: var(--ink); }
+  .sc .clim { font-size: 15px; line-height: 1.45; border-top: 1px solid rgba(14,21,48,.12); padding-top: var(--s-3); margin-top: auto; }
+  .sc .clim b { font-weight: 700; }
+  .sc .hint { font-size: 14px; color: var(--muted); line-height: 1.4; }
+  .gear .ship { font-size: 14px; color: var(--muted); }
+  .gear-foot { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-5); align-items: start; margin-top: var(--s-4); }
+  .gear-foot .gear-note { margin: 0; }
+  .gear td { padding-block: 10px; }
+  @media (max-width: 1023px) { .gear-foot { grid-template-columns: minmax(0, 1fr); } }
+  .gear-owned { margin: 0; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--green-tint); color: var(--ink); font-size: 16px; line-height: 1.5; max-width: 72ch; }
+  .gear-owned b { color: var(--green-deep); }
+  .load-err { padding: var(--s-5); border-radius: var(--r-md); background: var(--orange-tint); color: var(--orange-deep); }
+  @media (max-width: 1023px) {
+    .phase { grid-template-columns: minmax(0, 1fr); }
+    .starts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 639px) {
+    .starts { grid-template-columns: minmax(0, 1fr); }
+    .pbar span { font-size: 0; }
+  }
+</style>
+</head>
+<body>
+<!-- type: software (a dashboard). Brand colours cobalt / orange / green, type archivo. v2 reads data/latest.json written hourly by fetch.py. -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Mine sisu juurde</a>
+    <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true" style="background:var(--orange);color:var(--ink)">T</span><span class="sport" style="font-size:22px">Trenniradar</span></a>
+    <nav class="nav__links" aria-label="Peamenüü">
+      <div class="nav__item"><a class="nav__link" href="#numbrid">Numbrid</a></div>
+      <div class="nav__item"><a class="nav__link" href="#hooaeg">Hooaeg</a></div>
+      <div class="nav__item"><a class="nav__link" href="#voistlused">Võistlused</a></div>
+      <div class="nav__item"><a class="nav__link" href="#varustus">Varustus</a></div>
+      <div class="nav__item"><a class="nav__link" href="#allikad">Allikad</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#teavitused">Telli teavitused</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menüü">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split ground-cobalt" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-5">
+          <p class="hero-notice" id="heroNotice">Laen andmeid…</p>
+          <h1 id="hero-h">Trenniradar</h1>
+          <p class="t-lead" id="heroLead"></p>
+          <div>
+            <ul class="chg" id="changes" aria-labelledby="chgT"><li class="chg__t" id="chgT" style="display:block">Muutus eilsega</li></ul>
+          </div>
+          <div class="btn-row" style="margin-top: var(--s-5)">
+            <a class="btn btn--primary" href="#hooaeg">Vaata hooaega<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          </div>
+        </div>
+        <div class="hero-visual span-7 start-6">
+          <div class="day">
+            <div class="day__head"><h2>Täna tunniti, Tallinn</h2><span class="mono">Open-Meteo</span></div>
+            <svg class="day__svg" id="daySvg" viewBox="0 0 640 380" role="img" aria-label="Tänane päev tunniti: valge aeg, jooksuaken, libeduse risk, tuulekülm ja sademed."></svg>
+            <ul class="day__legend">
+              <li><span class="key key--win"></span>Jooksuaken</li>
+              <li><span class="key key--light"></span>Valge aeg</li>
+              <li><span class="key key--ice"></span>Libeduse risk</li>
+              <li><span class="key key--temp"></span>Tuulekülm, °C</li>
+              <li><span class="key key--rain"></span>Sademed</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="numbrid" aria-labelledby="numbrid-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="numbrid-h">Seitse numbrit täna. <span class="muted">Värv ütleb, millest number räägib.</span></h2>
+        <ul class="catkey">
+          <li><span class="sw sw--ilm"></span>Ilm, tervis ja ohutus</li>
+          <li><span class="sw sw--start"></span>Sinu stardid</li>
+          <li><span class="sw sw--raha"></span>Raha ja varustus</li>
+        </ul>
+      </div>
+      <div class="nums" id="cards">
+        <article class="bib" aria-labelledby="bibName">
+          <div class="bib__top" id="bibTop">Järgmine start</div>
+          <p class="bib__n sport num" id="bibDays">–</p>
+          <p class="bib__unit">päeva stardini</p>
+          <p class="bib__name" id="bibName"></p>
+          <p class="bib__meta" id="bibMeta"></p>
+          <div class="pins" aria-hidden="true"><i></i><i></i></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="hooaeg" aria-labelledby="hooaeg-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="hooaeg-h">Sinu hooaeg 2027. <span class="muted">Treeningfaas ja võistluspäeva ilm.</span></h2>
+      </div>
+      <div class="phase">
+        <div>
+          <p class="t-label muted" style="margin:0 0 var(--s-2)">Treeningfaas täna</p>
+          <p class="phase__now sport" id="phaseNow">–</p>
+          <p class="phase__sub" id="phaseSub"></p>
+        </div>
+        <div>
+          <div class="pbar" id="pbar" role="img" aria-label="Treeningfaasid tänasest viimase stardini"></div>
+          <div class="pbar-m" id="pbarM"></div>
+          <ul class="pkey">
+            <li><i style="background:var(--cobalt-tint)"></i>Baas</li>
+            <li><i style="background:var(--cobalt)"></i>Arendus</li>
+            <li><i style="background:#ffb28f"></i>Tipp</li>
+            <li><i style="background:var(--green-tint);border:1px solid var(--green)"></i>Taper</li>
+            <li><i style="background:var(--orange)"></i>Start</li>
+            <li><i style="background:var(--green)"></i>Taastumine</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="starts" id="starts"></ul>
+      <p class="brand-note" id="climNote"></p>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="voistlused" aria-labelledby="voistlused-h" style="--h: 2">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="voistlused-h">Võistluskaart 2027. <span class="muted">Sinu stardid ja sama formaadi alternatiivid naabermaades.</span></h2>
+      </div>
+      <div class="map">
+        <svg class="map__svg" id="mapSvg" viewBox="0 0 1200 380" role="img" aria-label="Võistluskaart detsembrist 2026 oktoobrini 2027 formaatide kaupa."></svg>
+        <ul class="map__key">
+          <li><span class="dk dk--mine"></span>Sinu start</li>
+          <li><span class="dk dk--alt"></span>Sama formaat mujal</li>
+          <li><span class="dk dk--tip"></span>Sobib tühja kohta</li>
+          <li><span class="dk dk--clash"></span>Kattub sinu stardiga</li>
+        </ul>
+      </div>
+      <div class="chips" role="group" aria-label="Filtreeri formaadi järgi" id="chips"></div>
+      <ul class="evs" id="evList"></ul>
+      <button type="button" class="btn btn--secondary more" id="moreBtn">Näita kõiki</button>
+      <p class="brand-note"><b>Red Bull ja Monster Energy.</b> Red Bullilt sobivad Wings for Life World Run (9.05.2027, äpiga kasvõi Tallinnas) ja Red Bull 400 Lahtis, kuid viimase 2027. aasta kuupäeva veel ei leidnud. Monster Energy jooksu-, HYROX-i ega takistusjooksuüritusi ei korralda, seega neid kaardil pole.</p>
+    </div>
+  </section>
+
+  <section class="section" id="varustus" aria-labelledby="varustus-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="varustus-h">Varustuse ostunimekiri. <span class="muted">Parim hind poes, tarne märgitud eraldi.</span></h2>
+      </div>
+      <div class="gear-wrap">
+        <table class="gear">
+          <thead><tr><th scope="col">Toode</th><th scope="col">Pood</th><th scope="col" class="r">Hind</th><th scope="col">Tarne</th><th scope="col" class="r">Nädalaga</th><th scope="col">Signaal</th></tr></thead>
+          <tbody id="gearBody"></tbody>
+        </table>
+      </div>
+      <div class="gear-foot"><p class="gear-owned" id="gearOwned"></p><p class="gear-note" id="gearNote"></p></div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="allikad" aria-labelledby="allikad-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="allikad-h">Allikad ja lingid. <span class="muted">Ainult avalik info, skript käib need läbi iga tund.</span></h2>
+      </div>
+      <div class="grid">
+        <div class="span-6"><ul class="rows" id="srcRows"></ul></div>
+        <div class="span-2 start-8 links-col">
+          <p class="t-label">Võistlused</p>
+          <a class="link" href="https://hyrox.com/event/hyrox-helsinki-2/">HYROX Helsinki</a>
+          <a class="link" href="https://toughviking.se/stockholms-stadion-9-maj/">Tough Viking Stadion</a>
+          <a class="link" href="https://raceid.com/en/races/14783/about">RaceID</a>
+          <a class="link" href="https://www.spartan.com/en/race/detail/11544/overview">Spartan Lahti</a>
+          <a class="link" href="https://gotrail.run/maastikujooksude-kalender/eesti">gotrail.run</a>
+          <a class="link" href="https://www.roxradar.com/hyrox-ticket-status/hyrox-helsinki-2027">RoxRadar</a>
+        </div>
+        <div class="span-3 start-10 links-col">
+          <p class="t-label">Ilm, tervis, hinnad</p>
+          <a class="link" href="https://open-meteo.com/">Open-Meteo</a>
+          <a class="link" href="https://www.terviseamet.ee/nakkushaigused/statistika/ulemiste-hingamisteede-viirusnakkused">Terviseamet, viirusnakkused</a>
+          <a class="link" href="https://www.hinnavaatlus.ee/products/Sport+ja+vaba+aeg/">Hinnavaatlus</a>
+          <a class="link" href="https://varuste.net/et/">Varuste.net</a>
+          <a class="link" href="https://shop-nl.concept2.com/gb/home/297-skierg.html">Concept2 EU pood</a>
+          <a class="link" href="https://www.osta.ee">Osta.ee kasutatud</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-cobalt" id="teavitused" aria-labelledby="teavitused-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="teavitused-h">Teavitused Telegrami. <span class="muted">Iga muutus eilsega jõuab telefoni üks kord.</span></h2>
+      </div>
+      <div class="grid">
+        <div class="span-6">
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">Uus või kinnitatud võistlus kaardil</span><span class="rows__value">kohe</span></li>
+            <li><span class="rows__name">Homme hommikul on libe</span><span class="rows__value">õhtul</span></li>
+            <li><span class="rows__name">Pika jooksu parim päev nihkus</span><span class="rows__value">kohe</span></li>
+            <li><span class="rows__name">Terviseameti uus gripinädal</span><span class="rows__value">kohe</span></li>
+            <li><span class="rows__name">Ostukorvi hind muutus</span><span class="rows__value">kohe</span></li>
+          </ul>
+          <div class="btn-row" style="margin-top: var(--s-6)"><a class="btn btn--primary" href="#teavitused">Telli teavitused</a></div>
+        </div>
+        <div class="span-5 start-8">
+          <p class="t-label" style="color:var(--p-inv-muted);margin:0 0 var(--s-3)">Näide, kuidas teavitus välja näeb</p>
+          <div class="tg" id="tgDemo" aria-label="Näide teavitusest"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><div class="footer__legal"><span>Trenniradar 2026 · AI Dads ülesanne nr 7 · Ainult avalik info, eraisikute andmeid ei koguta.</span></div></div>
+</footer>
+
+<script type="application/json" id="seed">__SEED__</script>
+<script>
+{
+const FMT = { hyrox:"HYROX", ocr:"Takistusjooks", trail:"Trail", road:"Maantee", rb:"Red Bull" };
+const SIG = { buy:["buy","Osta"], wait:["wait","Oota"], used:["used","Vaata kasutatut"], buy_here:["buy","Osta siit, mitte Lätist"], no:["no","Ära osta"] };
+const NS = "http://www.w3.org/2000/svg";
+const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, a, t) => { const e = el("text", a, p); e.textContent = t; return e; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const $ = id => document.getElementById(id);
+const num = (x, d = 0) => { const s = Math.abs(x).toFixed(d).replace(".", ","); return (x < 0 && +Math.abs(x).toFixed(d) !== 0 ? "−" : "") + s; };
+const eur = x => num(x, 0).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €";
+const eur2 = x => { const [a, b] = Math.abs(x).toFixed(2).split("."); return (x < 0 ? "−" : "") + a.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + "," + b + " €"; };
+const hm = h => { const H = Math.floor(h), M = Math.round((h - H) * 60); return M ? H + "." + String(M).padStart(2, "0") : String(H); };
+const dmy = iso => { const d = new Date(iso + "T12:00"); return d.getDate() + "." + String(d.getMonth() + 1).padStart(2, "0"); };
+const mins = m => { const h = Math.floor(m / 60), r = m % 60; return h ? h + " h" + (r ? " " + r + " min" : "") : r + " min"; };
+
+function render(D) {
+  const S = D.sample ? '<span class="badge-s">näidis</span>' : "";
+  const g = new Date(D.generated);
+  $("heroNotice").innerHTML = `Uuendatud ${g.getDate()}.${String(g.getMonth() + 1).padStart(2, "0")} kell ${g.getHours()}.${String(g.getMinutes()).padStart(2, "0")}` + (D.sample ? " · <b>eelvaade näidisilmaga</b>" : "");
+  $("hero-h").textContent = D.hero.h1;
+  $("heroLead").textContent = D.hero.lead;
+  const ch = $("changes");
+  if (!D.changes.length) ch.insertAdjacentHTML("beforeend", '<li class="chg__none">Eilsega võrreldes muutusi pole.</li>');
+  D.changes.slice(0, 4).forEach(c => ch.insertAdjacentHTML("beforeend", `<li data-cat="${esc(c.cat)}">${esc(c.text)}</li>`));
+  day(D.weather);
+  cards(D, S);
+  season(D, S);
+  races(D.events.list);
+  gearR(D.gear);
+  sources(D.sources);
+  tg(D.changes);
+}
+
+function day(w) {
+  const svg = $("daySvg"), W = 640, H = 380, L = 34, R = 8, T = 14, B = 34;
+  const x = h => L + (h - 6) / 18 * (W - L - R);
+  const F = w.chart.map(c => c.feels), lo = Math.floor(Math.min(...F, -8) / 2) * 2, hi = Math.ceil(Math.max(...F, 2) / 2) * 2;
+  const yT = t => T + (hi - t) / (hi - lo) * (H - T - B - 40);
+  const pat = el("pattern", { id: "ice", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, el("defs", {}, svg));
+  el("rect", { width: 1.4, height: 6, fill: "#fff", opacity: .35 }, pat);
+  const L0 = w.daylight.sunrise, L1 = w.daylight.sunset;
+  el("rect", { x: x(L0), y: T, width: x(L1) - x(L0), height: H - T - B, fill: "#fff", opacity: .1, rx: 4 }, svg);
+  w.chart.filter(c => c.ice).forEach(c => el("rect", { x: x(c.h), y: T, width: x(c.h + 1) - x(c.h), height: H - T - B, fill: "url(#ice)" }, svg));
+  const win = w.today;
+  if (win) {
+    el("rect", { x: x(win.from), y: T, width: x(win.to) - x(win.from), height: H - T - B, fill: "#ff5a1f", opacity: .3, rx: 4 }, svg);
+    el("rect", { x: x(win.from), y: H - B - 6, width: x(win.to) - x(win.from), height: 6, fill: "#ff5a1f", rx: 3 }, svg);
+    txt(svg, { x: (x(win.from) + x(win.to)) / 2, y: T + 22, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "#fff", "font-style": "italic" }, hm(win.from) + "–" + hm(win.to));
+  }
+  for (let t = lo; t <= hi; t += 4) { el("line", { x1: L, x2: W - R, y1: yT(t), y2: yT(t), stroke: "#fff", "stroke-opacity": t === 0 ? .5 : .18, "stroke-dasharray": t === 0 ? "0" : "2 4" }, svg);
+    txt(svg, { x: L - 6, y: yT(t) + 4, "text-anchor": "end", "font-size": 11, fill: "#c9d3fb", "font-family": "Martian Mono, monospace" }, num(t) + "°"); }
+  w.chart.forEach(c => { if (c.rain) el("rect", { x: x(c.h + .5) - 5, y: H - B - 8 - c.rain * 40, width: 10, height: c.rain * 40, fill: "#fff", opacity: .45, rx: 2 }, svg); });
+  el("path", { d: w.chart.map((c, i) => (i ? "L" : "M") + x(c.h + .5).toFixed(1) + " " + yT(c.feels).toFixed(1)).join(" "), fill: "none", stroke: "#fff", "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
+  [6, 9, 12, 15, 18, 21].forEach(h => txt(svg, { x: x(h), y: H - 10, "text-anchor": "middle", "font-size": 11, fill: "#c9d3fb", "font-family": "Martian Mono, monospace" }, h + ":00"));
+}
+
+function card(cat, label, stat, cmp, src, extra = "") {
+  return `<article class="nc" data-cat="${cat}"><h3>${label}</h3><p class="stat sport num">${stat}</p><p class="cmp">${cmp}</p>${extra}<div class="foot"><span class="src mono">${esc(src)}</span></div></article>`;
+}
+
+function cards(D, S) {
+  const w = D.weather, p = D.phase, f = D.flu, ev = D.events, G = D.gear;
+  const ns = p.next_start, gl = p.goal || ns;
+  $("bibTop").textContent = gl.id === ns.id ? "Järgmine start" : "Peaeesmärk";
+  $("bibDays").textContent = gl.days;
+  $("bibName").textContent = gl.name;
+  $("bibMeta").innerHTML = `${esc(dmy(gl.date))}${gl.end ? "–" + esc(dmy(gl.end)) : ""}${gl.approx ? " (esialgne)" : ""} · ${gl.weeks} nädalat<br>${gl.id === ns.id ? "" : "Enne seda " + esc(ns.name) + ", " + ns.days + " p<br>"}<span class="bib__ticket">Faas: ${esc(p.current)}</span>`;
+  const out = [];
+  const t = w.today, y = w.yesterday;
+  out.push(card("ilm", "Jooksuaken täna" + S, t ? mins(t.minutes) : "pole",
+    `${t ? "Kell " + hm(t.from) + "–" + hm(t.to) + (w.ahead && w.ahead.from > t.from ? ", alles " + mins(w.ahead.minutes) : "") + ". " : ""}<span class="muted">Eile ${y ? mins(y.minutes) : "polnud"}. Päeva pikkus ${mins(w.daylight.minutes)}.</span>`, "Open-Meteo"));
+  const iz = w.ice, lvl = s => s.charAt(0).toUpperCase() + s.slice(1);
+  out.push(card("ilm", "Libeduse risk" + S, lvl(iz.level) + (iz.first != null ? " kl " + iz.first : ""),
+    `Eile ${esc(w.ice_yesterday.level)}. <span class="muted">Homme hommikul ${esc(w.ice_tomorrow_am.level)}.</span>`, "Open-Meteo, teepinna temperatuur"));
+  const lr = w.longrun, b = lr.best;
+  const bars = `<div class="bars" aria-hidden="true">${lr.days.map(d => `<span class="${b && d.date === b.date ? "is-best" : ""}" style="height:${Math.max(4, d.score || 0) * .44}px"></span>`).join("")}</div><div class="bars-l" aria-hidden="true">${lr.days.map(d => `<span>${esc(d.label.split(" ")[0].replace("täna", "T").replace("homme", "H"))}</span>`).join("")}</div>`;
+  out.push(card("ilm", "Pikk jooks, parim aeg" + S, b ? esc(b.label) : "pole",
+    b ? `Kell ${hm(b.from)}–${hm(b.to)}, tuulekülm ${num(b.feels)}&nbsp;°C. <span class="muted">Teine parim ${esc(lr.second ? lr.second.label : "–")}.</span>` : "Järgmise 7 päeva jooksul pole kuiva valget akent.", "Open-Meteo, 7 päeva", bars));
+  if (f) {
+    const ls = f.last_season && f.last_season.cases;
+    out.push(card("ilm", "Gripp Eestis" + S, f.cases + " juhtu",
+      `${f.change != null ? (f.change > 0 ? "+" : "") + num(f.change) + "&nbsp;% nädalaga, " : ""}${f.week}. nädal. <span class="muted">${ls ? "Mullu samal nädalal " + ls + "." : ""} ${ns.days <= 21 && f.trend === "tõus" ? "Start on lähedal: hoia distantsi." : "Trend: " + esc(f.trend) + "."}</span>`, "Terviseamet, nädalaülevaade"));
+  } else {
+    out.push(card("ilm", "Gripp Eestis", "ootel", "Selle hooaja nädalaülevaadet pole veel avaldatud.", "Terviseamet"));
+  }
+  out.push(card("start", "Sama formaati mujal", ev.alts + " võistlust",
+    `${ev.clashes} kattub sinu stardiga. <span class="muted">${ev.tips} sobivad tühja kohta.</span>`, "Ametlikud lehed, kontrollitud 8.12"));
+  const known = G.history_days;
+  out.push(card("raha", "Ostukorv", eur(G.basket),
+    `${G.basket_week != null ? (G.basket - G.basket_week <= 0 ? eur(G.basket_week - G.basket) + " odavam kui nädal tagasi." : eur(G.basket - G.basket_week) + " kallim kui nädal tagasi.") : "Hinnaajalugu: päev " + known + "/30, nädala võrdlus alates " + dmy(new Date(Date.parse(D.generated) + (7 - known + 1) * 864e5).toISOString().slice(0, 10)) + "."} <span class="muted">Tarne lisandub ${G.ship_missing} tootele${G.unpriced ? ", " + G.unpriced + " hind puudub" : ""}.</span>`, "Poodide lehed, kontrollitud 7.12"));
+  $("cards").insertAdjacentHTML("beforeend", out.join(""));
+}
+
+function season(D, S) {
+  const p = D.phase, C = Object.fromEntries((D.climate || []).map(c => [c.id, c]));
+  $("phaseNow").textContent = p.current;
+  $("phaseSub").innerHTML = p.next ? `${esc(p.next.phase)} algab ${esc(dmy(p.next.from))}, ${p.next.in_days} päeva pärast. <span class="muted">Järgmine start ${esc(p.next_start.name)}, ${p.next_start.weeks} nädalat.</span>` : "";
+  const segs = p.segments, t0 = Date.parse(segs[0].from), t1 = Date.parse(segs[segs.length - 1].to) + 864e5;
+  $("pbar").innerHTML = segs.map(s => { const w = (Date.parse(s.to) + 864e5 - Date.parse(s.from)) / (t1 - t0) * 100;
+    return `<span class="ph-${esc(s.phase)}" style="width:${w}%" title="${esc(s.phase)} ${esc(dmy(s.from))}–${esc(dmy(s.to))}">${w > 7 ? esc(s.phase) : ""}</span>`; }).join("");
+  const pw = $("pbar").clientWidth || 800; let last = -1e9;
+  $("pbarM").innerHTML = p.starts.filter(s => !s.candidate).map(s => { const pc = (Date.parse(s.date) - t0) / (t1 - t0) * 100, px = pc / 100 * pw;
+    if (px - last < 44) return ""; last = px; return `<span style="left:${Math.min(pc, 100 - 2)}%">${esc(dmy(s.date))}</span>`; }).join("");
+  $("starts").style.setProperty("--n", p.starts.length);
+  $("starts").innerHTML = p.starts.map(s => { const c = C[s.id];
+    const clim = c ? `<p class="clim">Tavaliselt <b>${num(c.tmax)}&nbsp;°C</b>, öösel ${num(c.tmin)}&nbsp;°C. Vihmane ${c.wet_pct}&nbsp;% päevadest.${c.last ? " Mullu " + num(c.last.tmax) + "&nbsp;°C." : ""}${S}</p><p class="hint">${esc(c.hint)}</p>` : "";
+    return `<li class="sc${s.candidate ? " is-cand" : ""}${p.goal && s.id === p.goal.id ? " is-goal" : ""}"><h3>${esc(s.name)}</h3><span class="when">${esc(dmy(s.date))}${s.approx ? " (esialgne)" : ""} · ${esc(s.place)}${s.candidate ? " · kandidaat" : ""}${p.goal && s.id === p.goal.id ? " · peaeesmärk" : ""}</span><span class="wk sport num">${s.weeks} näd</span>${clim}</li>`; }).join("");
+  const yrs = (D.climate[0] || {}).years || 20;
+  $("climNote").textContent = `Võistluspäeva ilm: ${yrs} aasta keskmine ±3 päeva, Open-Meteo arhiiv.` + (D.sample ? " Eelvaates näidis." : "");
+}
+
+const lanes = ["hyrox", "ocr", "trail", "road", "rb"];
+function races(EV) {
+  const TODAY = new Date();
+  const svg = $("mapSvg"), W = 1200, L = 132, R = 16, T = 40, LH = 62;
+  const t0 = new Date(2026, 11, 1), t1 = new Date(2027, 10, 1);
+  const x = d => L + (d - t0) / (t1 - t0) * (W - L - R);
+  ["dets","jaan","veebr","märts","apr","mai","juuni","juuli","aug","sept","okt"].forEach((m, i) => { const xx = x(new Date(2026, 11 + i, 1));
+    el("line", { x1: xx, x2: xx, y1: T - 12, y2: T + LH * lanes.length, stroke: "#0e1530", "stroke-opacity": .08 }, svg);
+    txt(svg, { x: xx + 6, y: T - 18, "font-size": 13, fill: "#55607a" }, m); });
+  lanes.forEach((ln, i) => { const y = T + LH * i + LH / 2;
+    el("line", { x1: L, x2: W - R, y1: y, y2: y, stroke: "#0e1530", "stroke-opacity": .15, "stroke-width": 2 }, svg);
+    txt(svg, { x: 0, y: y + 5, "font-size": 14, "font-weight": 700, fill: "#0e1530" }, FMT[ln]); });
+  const tx = x(TODAY); el("line", { x1: tx, x2: tx, y1: T - 12, y2: T + LH * lanes.length, stroke: "#ff5a1f", "stroke-width": 2 }, svg);
+  txt(svg, { x: tx + 4, y: T + LH * lanes.length + 18, "font-size": 12, fill: "#c63d08", "font-weight": 700 }, "täna");
+  EV.filter(e => lanes.includes(e.f)).forEach(e => {
+    const y = T + LH * lanes.indexOf(e.f) + LH / 2, cx = x(new Date(e.d));
+    if (e.approx === "kuupäev puudub") { txt(svg, { x: cx, y: y + 4, "text-anchor": "middle", "font-size": 11, fill: "#55607a" }, "? 2027"); return; }
+    if (e.mine) { el("circle", { cx, cy: y, r: 13, fill: "#ff5a1f" }, svg);
+      txt(svg, { x: cx, y: y - 20, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "#c63d08", "font-style": "italic" }, e.n.replace("Swedbank ", "").replace(" Stockholms Stadion", "")); }
+    else if (e.clash) el("circle", { cx, cy: y, r: 9, fill: "#fff", stroke: "#ff5a1f", "stroke-width": 3, "stroke-dasharray": "3 2" }, svg);
+    else if (e.tip) el("circle", { cx, cy: y, r: 8, fill: "#14b884" }, svg);
+    else el("circle", { cx, cy: y, r: 7, fill: "#fff", stroke: "#1736c9", "stroke-width": 3 }, svg);
+  });
+  const chips = $("chips"), ul = $("evList"), more = $("moreBtn"), sec = $("voistlused");
+  const fmtDate = e => { if (e.approx) return e.approx; const a = new Date(e.d + "T12:00"), b = e.e ? new Date(e.e + "T12:00") : null;
+    const dm = d => d.getDate() + "." + String(d.getMonth() + 1).padStart(2, "0"); return b ? a.getDate() + "–" + dm(b) : dm(a); };
+  let cur = "all", open = false;
+  [["all", "Kõik"], ["mine", "Ainult minu stardid"], ...Object.entries(FMT)].forEach(([k, label]) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label; b.setAttribute("aria-pressed", k === cur);
+    b.onclick = () => { cur = k; open = false; sec.classList.remove("is-open"); chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b)); draw(); };
+    chips.appendChild(b); });
+  more.onclick = () => { open = !open; sec.classList.toggle("is-open", open); draw(); };
+  function draw() {
+    const rows = EV.filter(e => cur === "all" || (cur === "mine" ? e.mine : e.f === cur)).sort((a, b) => a.d.localeCompare(b.d));
+    more.hidden = rows.length <= 8; more.textContent = open ? "Näita vähem" : "Näita kõiki " + rows.length;
+    ul.innerHTML = rows.slice(0, open ? rows.length : 8).map(e => {
+      const st = e.mine ? '<span class="st st--mine">sinu start</span>' : e.st === "ok" ? '<span class="st st--ok">kinnitatud</span>' : '<span class="st st--chk">kontrolli</span>';
+      return `<li class="ev${e.mine ? " is-mine" : ""}${e.tip ? " is-tip" : ""}${e.clash ? " is-clash" : ""}"><span class="ev__date">${esc(fmtDate(e))}</span><span class="ev__name"><span class="fmt">${esc(FMT[e.f] || e.f)}</span>${esc(e.n)}</span><span class="ev__place">${esc(e.p)} · ${esc(e.trip)}</span><span class="ev__rel">${esc(e.rel)}</span>${st}</li>`; }).join("");
+  }
+  draw();
+}
+
+function gearR(G) {
+  $("gearBody").innerHTML = G.rows.map(r => {
+    const sig = SIG[r.signal] || ["wait", "Oota"], label = r.signal_text || sig[1];
+    const price = r.price != null ? eur2(r.price) : "puudub";
+    const ship = r.skip || r.price == null ? "" : r.ship_included ? (r.pickup ? "järele Tallinnas" : "hinnas") : "lisandub";
+    const wk = r.week_change == null ? "—" : (r.week_change < 0 ? `<span class="down">${eur2(r.week_change)}</span>` : r.week_change > 0 ? `<span class="up">+${eur2(r.week_change)}</span>` : "0 €");
+    const sub = r.sub + (r.regular ? `, tavahind ${eur2(r.regular)}` : "");
+    return `<tr${r.skip ? ' class="is-skip"' : ""}><td class="item">${esc(r.item)}<small>${esc(sub)}</small></td><td>${esc(r.shop || "—")}</td><td class="r">${r.skip ? "—" : price}</td><td class="ship">${esc(ship)}</td><td class="r">${wk}</td><td><span class="sig sig--${sig[0]}">${esc(label)}</span></td></tr>`; }).join("");
+  const own = (G.owned || []).map(o => o.item + (o.what ? " (" + o.what + ")" : "")).join(", ");
+  $("gearOwned").innerHTML = own ? `<b>Juba olemas:</b> ${esc(own)}.` : "";
+  $("gearNote").textContent = `Hinnad kontrollitud 7.12.2026 poodide lehtedelt. Hinnaajalugu on kogunenud ${G.history_days} päeva; nädala muutus ja 30 päeva madalaim tulevad nähtavale, kui ajalugu on piisav.`;
+}
+
+function sources(src) {
+  $("srcRows").innerHTML = src.map(s => `<li class="src-row"><span class="rows__name"><span class="dot${s.ok ? "" : " dot--late"}" aria-hidden="true"></span>${esc(s.name)}</span><span class="mono muted">${esc(s.type)}</span><span class="mono num">${esc(s.ok ? s.at.slice(11) : "viga")}</span></li>`).join("");
+}
+
+function tg(changes) {
+  const msgs = changes.length ? changes.slice(0, 3) : [{ text: "Eilsega võrreldes muutusi pole." }];
+  $("tgDemo").innerHTML = `<div class="tg__head"><span class="mark mark--initial" aria-hidden="true" style="background:var(--orange);color:var(--ink)">T</span><span><b>Trenniradar</b><span class="muted"> · bot</span></span></div>` +
+    msgs.map(c => `<div class="tg__msg"><p>${esc(c.text)}</p><span class="tg__time mono">08:17</span></div>`).join("");
+}
+
+function start() {
+  const seed = JSON.parse($("seed").textContent);
+  fetch("data/latest.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(render).catch(() => render(seed));
+}
+start();
+}
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+</body>
+</html>

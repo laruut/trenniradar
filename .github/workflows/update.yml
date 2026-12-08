@@ -1,0 +1,44 @@
+name: Uuenda andmeid
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # iga tund, minutil 17
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Saada Telegrami proovisõnum"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pdftotext
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect public data
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_TEST: ${{ inputs.test }}
+          TZ: Europe/Tallinn
+        run: python fetch.py
+      - name: Commit data
+        run: |
+          git config user.name "trenniradar-bot"
+          git config user.email "trenniradar-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Andmed $(date +'%Y-%m-%d %H:%M')"
+          git push

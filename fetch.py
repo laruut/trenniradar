@@ -1,0 +1,562 @@
+#!/usr/bin/env python3
+"""Trenniradar: collects public data and writes data/latest.json.
+
+Sources: Open-Meteo forecast and archive (API), Terviseamet weekly report (PDF),
+curated race list and gear prices in config.json. Runs hourly in GitHub Actions.
+
+  python fetch.py                      live run
+  python fetch.py --offline            use fixtures/ (preview, marked as sample)
+  python fetch.py --now 2026-12-08T12:00
+"""
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+FIX = ROOT / "fixtures"
+CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+TZ = ZoneInfo(CFG["home"]["tz"])
+RULES = CFG["rules"]
+OFFLINE = "--offline" in sys.argv
+UA = "Trenniradar/1.0 (AI Dads OSINT dashboard; github.com/laruut/trenniradar)"
+WD = ["E", "T", "K", "N", "R", "L", "P"]
+
+
+def now_local():
+    if "--now" in sys.argv:
+        return dt.datetime.fromisoformat(sys.argv[sys.argv.index("--now") + 1]).replace(tzinfo=TZ)
+    return dt.datetime.now(TZ)
+
+
+NOW = now_local()
+TODAY = NOW.date()
+SOURCES = {}
+
+
+def mark(name, kind, ok, note=""):
+    SOURCES[name] = {"name": name, "type": kind, "ok": ok, "at": NOW.strftime("%Y-%m-%dT%H:%M"), "note": note}
+
+
+def http(url, binary=False, timeout=30):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        body = r.read()
+        return body if binary else body.decode("utf-8", "replace")
+
+
+def get_json(url, fixture):
+    if OFFLINE:
+        return json.loads((FIX / fixture).read_text(encoding="utf-8"))
+    return json.loads(http(url))
+
+
+def load(path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def save(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def hm(h):
+    """10.5 -> '10.30', 12 -> '12'."""
+    hh, mm = int(h), int(round((h - int(h)) * 60))
+    return f"{hh}" if mm == 0 else f"{hh}.{mm:02d}"
+
+
+def num(x, dec=0):
+    """Estonian number: comma decimals, real minus sign."""
+    s = f"{abs(x):.{dec}f}".replace(".", ",")
+    return ("−" if x < 0 and float(s.replace(",", ".")) != 0 else "") + s
+
+
+def day_label(d):
+    if d == TODAY:
+        return "täna"
+    if d == TODAY + dt.timedelta(days=1):
+        return "homme"
+    return f"{WD[d.weekday()]} {d.day}.{d.month:02d}"
+
+
+# ---------------------------------------------------------------- weather
+def weather():
+    h = CFG["home"]
+    q = {
+        "latitude": h["lat"], "longitude": h["lon"], "timezone": h["tz"], "wind_speed_unit": "ms",
+        "hourly": "temperature_2m,apparent_temperature,precipitation,wind_speed_10m,is_day,soil_temperature_0cm,relative_humidity_2m",
+        "daily": "sunrise,sunset", "past_days": 1, "forecast_days": 8,
+    }
+    raw = get_json("https://api.open-meteo.com/v1/forecast?" + urllib.parse.urlencode(q), "forecast.json")
+    H = raw["hourly"]
+    hours = []
+    for i, t in enumerate(H["time"]):
+        hours.append({
+            "t": dt.datetime.fromisoformat(t).replace(tzinfo=TZ),
+            "temp": H["temperature_2m"][i], "feels": H["apparent_temperature"][i],
+            "rain": H["precipitation"][i] or 0.0, "wind": H["wind_speed_10m"][i],
+            "day": bool(H["is_day"][i]), "surf": H["soil_temperature_0cm"][i], "rh": H["relative_humidity_2m"][i],
+        })
+    # ice: surface at or below threshold and wet in the last few hours (rain, or a thaw then refreeze)
+    lb = RULES["ice_wet_lookback_h"]
+    for i, x in enumerate(hours):
+        prev = hours[max(0, i - lb):i + 1]
+        wet = sum(p["rain"] for p in prev) >= 0.1 or (any(p["temp"] > 0 for p in prev) and x["temp"] <= 0 and x["rh"] >= 85)
+        x["ice"] = x["surf"] is not None and x["surf"] <= RULES["ice_surface_max_c"] and wet
+        x["good"] = (x["day"] and x["rain"] <= RULES["run_rain_max_mm"] and x["feels"] >= RULES["run_feels_min"]
+                     and x["wind"] <= RULES["run_wind_max_ms"] and not x["ice"])
+
+    def on(d):
+        return [x for x in hours if x["t"].date() == d]
+
+    def windows(day_hours):
+        runs, cur = [], []
+        for x in day_hours:
+            if x["good"]:
+                cur.append(x)
+            elif cur:
+                runs.append(cur); cur = []
+        if cur:
+            runs.append(cur)
+        return runs
+
+    daily = raw["daily"]
+    sunset = {dt.date.fromisoformat(daily["time"][i]): dt.datetime.fromisoformat(v) for i, v in enumerate(daily["sunset"])}
+
+    def best_window(d, after=None):
+        runs = windows(on(d))
+        if after is not None:
+            runs = [r for r in runs if r[-1]["t"].hour + 1 > after]
+        if not runs:
+            return None
+        r = max(runs, key=len)
+        a = r[0]["t"].hour if after is None else max(r[0]["t"].hour, int(after))
+        b = r[-1]["t"].hour + 1
+        if d in sunset:
+            b = min(b, round(sunset[d].hour + sunset[d].minute / 60, 2))
+        return {"from": a, "to": b, "minutes": int(round((b - a) * 60)),
+                "feels": round(min(x["feels"] for x in r)), "dry": all(x["rain"] == 0 for x in r)}
+
+    today = best_window(TODAY)
+    ahead = best_window(TODAY, after=NOW.hour + NOW.minute / 60)
+    yest = best_window(TODAY - dt.timedelta(days=1))
+
+    def ice_day(d, h0=6, h1=23):
+        ice = [x for x in on(d) if x["ice"] and h0 <= x["t"].hour <= h1]
+        lvl = "kõrge" if len(ice) >= 3 else "keskmine" if ice else "madal"
+        return {"level": lvl, "hours": len(ice), "first": ice[0]["t"].hour if ice else None}
+
+    ice_today, ice_yest = ice_day(TODAY), ice_day(TODAY - dt.timedelta(days=1))
+    ice_tomorrow_am = ice_day(TODAY + dt.timedelta(days=1), 6, 10)
+
+    # long run: best block of N daylight hours in the next 7 days
+    n = RULES["longrun_hours"]
+    days = []
+    for k in range(0, 7):
+        d = TODAY + dt.timedelta(days=k)
+        hs = [x for x in on(d) if x["day"] and (k > 0 or x["t"] > NOW)]
+        best = None
+        for i in range(len(hs) - n + 1):
+            blk = hs[i:i + n]
+            if blk[-1]["t"] - blk[0]["t"] != dt.timedelta(hours=n - 1):
+                continue
+            pen = sum(x["rain"] * 8 + max(0, -x["feels"] - 2) * 0.8 + max(0, x["wind"] - 5) * 0.6 + (6 if x["ice"] else 0) for x in blk)
+            if best is None or pen < best["pen"]:
+                end = blk[-1]["t"].hour + 1
+                if d in sunset:
+                    end = min(end, round(sunset[d].hour + sunset[d].minute / 60, 2))
+                best = {"pen": round(pen, 2), "from": blk[0]["t"].hour, "to": end,
+                        "feels": round(sum(x["feels"] for x in blk) / n), "rain": round(sum(x["rain"] for x in blk), 1),
+                        "ice": any(x["ice"] for x in blk)}
+        days.append({"date": d.isoformat(), "label": day_label(d), **(best or {"pen": None})})
+    ranked = sorted([x for x in days if x["pen"] is not None], key=lambda x: x["pen"])
+    for x in days:
+        p = x["pen"]
+        x["score"] = None if p is None else max(0, round(100 - p * 6))
+
+    def daylen(i):
+        a = dt.datetime.fromisoformat(daily["sunrise"][i]); b = dt.datetime.fromisoformat(daily["sunset"][i])
+        return round((b - a).total_seconds() / 60)
+    ti = daily["time"].index(TODAY.isoformat())
+    chart = [{"h": x["t"].hour, "feels": x["feels"], "rain": x["rain"], "ice": x["ice"], "good": x["good"]} for x in on(TODAY) if 6 <= x["t"].hour <= 23]
+    sr = dt.datetime.fromisoformat(daily["sunrise"][ti]); ss = dt.datetime.fromisoformat(daily["sunset"][ti])
+    mark("Open-Meteo prognoos", "API", True)
+    return {
+        "today": today, "ahead": ahead, "yesterday": yest,
+        "ice": ice_today, "ice_yesterday": ice_yest, "ice_tomorrow_am": ice_tomorrow_am,
+        "daylight": {"minutes": daylen(ti), "change": daylen(ti) - daylen(ti - 1),
+                     "sunrise": sr.hour + sr.minute / 60, "sunset": ss.hour + ss.minute / 60},
+        "chart": chart,
+        "longrun": {"best": ranked[0] if ranked else None, "second": ranked[1] if len(ranked) > 1 else None, "days": days},
+    }
+
+
+# ---------------------------------------------------------------- race-day climate
+def climate():
+    cache = load(DATA / "climate.json", {})
+    fresh = cache.get("built") and (TODAY - dt.date.fromisoformat(cache["built"])).days < 7
+    ids = [s["id"] + s["date"] for s in CFG["starts"]]
+    if fresh and cache.get("ids") == ids and not OFFLINE:
+        mark("Open-Meteo arhiiv", "API", True, "vahemälust")
+        return cache["starts"]
+    years, win = RULES["climate_years"], RULES["climate_window_days"]
+    y1 = TODAY.year - 1
+    out = []
+    for s in CFG["starts"]:
+        q = {"latitude": s["lat"], "longitude": s["lon"], "timezone": "auto", "wind_speed_unit": "ms",
+             "start_date": f"{y1 - years + 1}-01-01", "end_date": f"{y1}-12-31",
+             "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max"}
+        raw = get_json("https://archive-api.open-meteo.com/v1/archive?" + urllib.parse.urlencode(q), f"archive_{s['id']}.json")
+        D = raw["daily"]
+        race = dt.date.fromisoformat(s["date"])
+        pick, last = [], None
+        for i, t in enumerate(D["time"]):
+            d = dt.date.fromisoformat(t)
+            try:
+                same = race.replace(year=d.year)
+            except ValueError:
+                continue
+            if abs((d - same).days) <= win and D["temperature_2m_max"][i] is not None:
+                pick.append(i)
+                if d == same and d.year == y1:
+                    last = i
+        if not pick:
+            continue
+        mx = [D["temperature_2m_max"][i] for i in pick]; mn = [D["temperature_2m_min"][i] for i in pick]
+        pr = [D["precipitation_sum"][i] or 0 for i in pick]; wd = [D["wind_speed_10m_max"][i] or 0 for i in pick]
+        c = {"id": s["id"], "tmax": round(sum(mx) / len(mx), 1), "tmin": round(sum(mn) / len(mn), 1),
+             "wet_pct": round(100 * sum(1 for p in pr if p >= 1) / len(pr)), "wind": round(sum(wd) / len(wd), 1),
+             "years": years, "last": None}
+        if last is not None:
+            c["last"] = {"year": y1, "tmax": D["temperature_2m_max"][last], "rain": D["precipitation_sum"][last]}
+        c["hint"] = gear_hint(s, c)
+        out.append(c)
+    save(DATA / "climate.json", {"built": TODAY.isoformat(), "ids": ids, "starts": out})
+    mark("Open-Meteo arhiiv", "API", True)
+    return out
+
+
+def gear_hint(s, c):
+    if s.get("indoor"):
+        return "Siseüritus: ilm mõjutab ainult reisi ja soojendust."
+    if c["tmax"] < 10:
+        return "Külm stardiala: pikad püksid ja kindad soojenduseks."
+    if c["wet_pct"] >= 40:
+        if s.get("terrain") == "road":
+            return "Märg asfalt on tõenäoline: Pegasus sobib, võta vahetusriided."
+        return "Märg rada on tõenäoline: Pegasus libiseb, vaja haardega jalatsit."
+    if c["tmax"] >= 22:
+        return "Soe: joogiplaan ja sool enne starti."
+    return "Tavaline jooksuilm: võistlusriided, õhuke kiht stardiks."
+
+
+# ---------------------------------------------------------------- flu (Terviseamet)
+FLU_SEED = {"2025-W43": 57, "2025-W46": 125, "2025-W49": 800, "2026-W01": 1679, "2026-W03": 1570, "2026-W07": 978, "2026-W08": 723}
+TA = "https://www.terviseamet.ee"
+LIST = TA + "/nakkushaigused/statistika/ulemiste-hingamisteede-viirusnakkused"
+
+
+def flu():
+    hist = load(DATA / "flu.json", {})
+    for k, v in FLU_SEED.items():
+        hist.setdefault(k, v)
+    try:
+        if OFFLINE:
+            text, url = (FIX / "flu.txt").read_text(encoding="utf-8"), "fixture"
+        else:
+            url = find_flu_pdf()
+            pdf = http(url, binary=True)
+            with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+                f.write(pdf); f.flush()
+                text = subprocess.run(["pdftotext", "-q", f.name, "-"], capture_output=True, text=True).stdout
+        rep = parse_flu(text)
+    except Exception as e:  # keep last good value
+        mark("Terviseamet nädalaülevaade", "PDF", False, str(e)[:80])
+        prev = load(DATA / "latest.json", {}).get("flu")
+        return prev
+    key = f"{rep['year']}-W{rep['week']:02d}"
+    hist[key] = rep["cases"]
+    save(DATA / "flu.json", dict(sorted(hist.items())))
+    pk = iso_shift(rep["year"], rep["week"], -1)
+    if rep["change"] is None and pk in hist:
+        rep["change"] = round(100 * (rep["cases"] / hist[pk] - 1), 1)
+    ly = f"{rep['year'] - 1}-W{rep['week']:02d}"
+    rep["last_season"] = {"key": ly, "cases": hist.get(ly)}
+    ch = rep["change"] or 0
+    rep["trend"] = "tõus" if ch >= RULES["flu_rise_pct"] else "langus" if ch <= -10 else "stabiilne"
+    rep["series"] = [[k, v] for k, v in sorted(hist.items()) if k <= key][-8:]
+    rep["url"] = url
+    mark("Terviseamet nädalaülevaade", "PDF", True)
+    return rep
+
+
+def iso_shift(y, w, k):
+    d = dt.date.fromisocalendar(y, w, 1) + dt.timedelta(weeks=k)
+    iy, iw, _ = d.isocalendar()
+    return f"{iy}-W{iw:02d}"
+
+
+def find_flu_pdf():
+    html = http(LIST)
+    best = None
+    for href in re.findall(r'href="([^"]+\.pdf)"', html):
+        name = urllib.parse.unquote(href)
+        m = re.search(r"(\d{4}) nädal (\d+)", name)
+        if m and "levaade" in name:
+            k = (int(m.group(1)), int(m.group(2)))
+            if best is None or k > best[0]:
+                best = (k, href if href.startswith("http") else TA + href)
+    # the list page can lag: also probe this and the last 3 ISO weeks directly
+    y, w, _ = TODAY.isocalendar()
+    for back in range(0, 4):
+        d = dt.date.fromisocalendar(y, w, 1) - dt.timedelta(weeks=back)
+        yy, ww, _ = d.isocalendar()
+        if best and (yy, ww) <= best[0]:
+            break
+        for month in {(d + dt.timedelta(days=8)).strftime("%Y-%m"), (d + dt.timedelta(days=1)).strftime("%Y-%m")}:
+            for suffix in ("", "_0"):
+                u = f"{TA}/sites/default/files/documents/{month}/" + urllib.parse.quote(f"Epiidülevaade {yy} nädal {ww}{suffix}.pdf")
+                try:
+                    req = urllib.request.Request(u, headers={"User-Agent": UA}, method="HEAD")
+                    with urllib.request.urlopen(req, timeout=15) as r:
+                        if r.status == 200:
+                            return u
+                except Exception:
+                    pass
+    if not best:
+        raise RuntimeError("nädalaülevaadet ei leitud")
+    return best[1]
+
+
+def parse_flu(text):
+    t = re.sub(r"[ \t ]+", " ", text)
+    m = re.search(r"(\d{1,2})\.\s*nädalal\s+registreeriti\s+([\d ]+?)\s*gripijuhtu", t)
+    if not m:
+        raise ValueError("gripijuhtude rida puudub")
+    week, cases = int(m.group(1)), int(m.group(2).replace(" ", ""))
+    tail = t[m.end():m.end() + 400]
+    change = None
+    c = re.search(r"(juurdekasv|kasvas|suurenes|vähenes|langes)[^%]{0,80}?(\d+(?:[,.]\d+)?)\s*%", tail)
+    if c:
+        v = float(c.group(2).replace(",", "."))
+        change = -v if c.group(1) in ("vähenes", "langes") else v
+    d = re.search(r"seisuga (\d{2})\.(\d{2})\.(\d{4})", t)
+    year = int(d.group(3)) if d else TODAY.year
+    if d and week >= 40 and int(d.group(2)) <= 2:
+        year -= 1
+    return {"year": year, "week": week, "cases": cases, "change": change,
+            "date": f"{d.group(1)}.{d.group(2)}.{d.group(3)}" if d else None}
+
+
+# ---------------------------------------------------------------- training phase
+def phase():
+    starts = sorted([s for s in CFG["starts"] if not s.get("candidate")], key=lambda s: s["date"])
+    last = max(dt.date.fromisoformat(s.get("end", s["date"])) for s in starts)
+
+    goal = next((s for s in starts if s.get("goal")), starts[-1])
+    gdate = dt.date.fromisoformat(goal["date"])
+
+    def label(d):
+        # Peaeesmärk juhib faase; B-võistlused saavad ainult lühikese kergenduse ja taastumise.
+        for s in starts:
+            a, b = dt.date.fromisoformat(s["date"]), dt.date.fromisoformat(s.get("end", s["date"]))
+            if a <= d <= b:
+                return "Start"
+            if b < d <= b + dt.timedelta(days=7 if s is goal else 5):
+                return "Taastumine"
+            if s is not goal and 0 < (a - d).days <= 5:
+                return "Taper"
+        if d > gdate:
+            return "Puhkus"
+        k = (gdate - d).days
+        return "Taper" if k <= 14 else "Tipp" if k <= 56 else "Arendus" if k <= 140 else "Baas"
+
+    segs, d = [], TODAY
+    while d <= last:
+        lb = label(d)
+        if segs and segs[-1]["phase"] == lb:
+            segs[-1]["to"] = d.isoformat()
+        else:
+            segs.append({"phase": lb, "from": d.isoformat(), "to": d.isoformat()})
+        d += dt.timedelta(days=1)
+    cur = segs[0]
+    nxt = next((x for x in segs[1:] if x["phase"] != cur["phase"] and x["phase"] in ("Arendus", "Tipp", "Taper")
+                and (dt.date.fromisoformat(x["to"]) - dt.date.fromisoformat(x["from"])).days > 6), segs[1] if len(segs) > 1 else None)
+    ns = next(s for s in starts if dt.date.fromisoformat(s.get("end", s["date"])) >= TODAY)
+    days_to = (dt.date.fromisoformat(ns["date"]) - TODAY).days
+    g = next((s for s in starts if s.get("goal")), ns)
+    gd = (dt.date.fromisoformat(g["date"]) - TODAY).days
+    return {
+        "goal": {"id": g["id"], "name": g["name"], "date": g["date"], "end": g.get("end"), "days": gd, "weeks": gd // 7,
+                 "note": g.get("note"), "approx": g.get("approx", False)},
+        "current": cur["phase"], "until": cur["to"],
+        "next": nxt and {"phase": nxt["phase"], "from": nxt["from"], "in_days": (dt.date.fromisoformat(nxt["from"]) - TODAY).days},
+        "next_start": {"id": ns["id"], "name": ns["name"], "date": ns["date"], "days": days_to, "weeks": days_to // 7},
+        "segments": segs,
+        "starts": [{"id": s["id"], "name": s["name"], "date": s["date"], "weeks": (dt.date.fromisoformat(s["date"]) - TODAY).days // 7,
+                    "days": (dt.date.fromisoformat(s["date"]) - TODAY).days, "place": s["place"], "note": s.get("note"),
+                    "candidate": s.get("candidate", False), "approx": s.get("approx", False)} for s in CFG["starts"]],
+    }
+
+
+# ---------------------------------------------------------------- races and gear
+def events():
+    ev = [e for e in CFG["events"] if e.get("e", e["d"]) >= TODAY.isoformat() or e.get("approx")]
+    alts = [e for e in ev if not e.get("mine")]
+    mark("Võistlused, ametlikud lehed", "käsitsi 8.12", True, "kraapijad tulevad järgmises etapis")
+    return {"list": ev, "alts": len(alts), "clashes": sum(1 for e in ev if e.get("clash")), "tips": sum(1 for e in ev if e.get("tip"))}
+
+
+def gear():
+    hist = load(DATA / "prices.json", {})
+    today = {g["id"]: g["price"] for g in CFG["gear"] if g.get("price") is not None}
+    hist[TODAY.isoformat()] = today
+    hist = dict(sorted(hist.items())[-60:])
+    save(DATA / "prices.json", hist)
+    dates = sorted(hist)
+    wk = (TODAY - dt.timedelta(days=7)).isoformat()
+    base = hist.get(wk)
+    rows = []
+    for g in CFG["gear"]:
+        r = dict(g)
+        if g.get("price") is not None:
+            series = [hist[d][g["id"]] for d in dates if g["id"] in hist[d]]
+            r["week_change"] = round(g["price"] - base[g["id"]], 2) if base and g["id"] in base else None
+            r["low30"] = min(series[-30:]) if len(series) >= 30 else None
+        rows.append(r)
+    priced = [g for g in CFG["gear"] if g.get("price") is not None and not g.get("skip")]
+    total = round(sum(g["price"] for g in priced), 2)
+    base_total = round(sum(base.get(g["id"], 0) for g in priced), 2) if base else None
+    mark("Poodide hinnad", "käsitsi 7.12", True, "poekraapijad järgmises etapis")
+    return {"rows": rows, "owned": CFG.get("owned", []), "basket": total, "basket_week": base_total, "history_days": len(dates),
+            "unpriced": sum(1 for g in CFG["gear"] if g.get("price") is None and not g.get("skip")),
+            "ship_missing": sum(1 for g in priced if not g.get("ship_included"))}
+
+
+# ---------------------------------------------------------------- changes since yesterday
+def changes(cur, prev):
+    if not prev:
+        return []
+    out = []
+    pe = {e["id"]: e for e in prev.get("events", {}).get("list", [])}
+    ce = {e["id"]: e for e in cur["events"]["list"]}
+    for k, e in ce.items():
+        if k not in pe:
+            out.append({"cat": "start", "text": f"Uus võistlus kaardil: {e['n']}, {e['d'][8:10]}.{e['d'][5:7]}"})
+        else:
+            p = pe[k]
+            if p.get("st") == "chk" and e.get("st") == "ok" or p.get("d") != e.get("d") or p.get("rel") != e.get("rel") and e.get("mine"):
+                out.append({"cat": "start", "text": f"{e['n']}: andmed kinnitatud ({e['d'][8:10]}.{e['d'][5:7]})"})
+    for k, e in pe.items():
+        if k not in ce and e.get("d", "") >= TODAY.isoformat():
+            out.append({"cat": "start", "text": f"{e['n']} eemaldati kaardilt"})
+    f, pf = cur.get("flu") or {}, prev.get("flu") or {}
+    if f and (f.get("week"), f.get("year")) != (pf.get("week"), pf.get("year")):
+        ch = f.get("change")
+        out.append({"cat": "ilm", "text": f"Terviseamet: {f['week']}. nädalal {f['cases']} gripijuhtu" + (f" ({ch:+.0f} %)".replace(".", ",") if ch is not None else "")})
+    lr, plr = (cur["weather"]["longrun"] or {}).get("best"), (prev.get("weather", {}).get("longrun") or {}).get("best")
+    if lr and plr and lr["date"] != plr["date"]:
+        out.append({"cat": "ilm", "text": f"Pika jooksu parim aeg nihkus: {lr['label']} {hm(lr['from'])}–{hm(lr['to'])}"})
+    it = cur["weather"]["ice_tomorrow_am"]
+    if it["level"] != "madal" and (prev.get("weather", {}).get("ice_tomorrow_am") or {}).get("level") == "madal":
+        out.append({"cat": "ilm", "text": "Homme hommikul on kõnniteed libedad"})
+    g, pg = cur["gear"], prev.get("gear") or {}
+    if pg.get("basket") and abs(g["basket"] - pg["basket"]) >= 1:
+        d = g["basket"] - pg["basket"]
+        out.append({"cat": "raha", "text": f"Ostukorv {'odavnes' if d < 0 else 'kallines'} {abs(d):.0f} €".replace(".", ",")})
+    if cur["phase"]["current"] != (prev.get("phase") or {}).get("current"):
+        out.append({"cat": "start", "text": f"Treeningfaas vahetus: {cur['phase']['current']}"})
+    return out[:6]
+
+
+# ---------------------------------------------------------------- hero sentence
+def hero(cur):
+    w = cur["weather"]
+    a, t, ice = w["ahead"], w["today"], w["ice"]
+    late_ice = ice["first"] is not None and ice["first"] >= 15
+    if a:
+        started = a["from"] <= NOW.hour + NOW.minute / 60
+        span = f"kuni kell {hm(a['to'])}" if started else f"kell {hm(a['from'])}–{hm(a['to'])}"
+        h1 = f"Täna jookse õues {span}" + (", õhtul lindil" if late_ice else "")
+        lead = [f"Siis on {'kuiv' if a['dry'] else 'peaaegu kuiv'} ja valge, tuulekülm {num(a['feels'])} °C."]
+    elif t:
+        h1 = "Tänane õueaken on möödas, jookse lindil"
+        lead = [f"Õues oli hea kell {hm(t['from'])}–{hm(t['to'])}."]
+    else:
+        h1 = "Täna jookse lindil"
+        lead = ["Valgel ajal pole kuiva ja ohutut tundi."]
+    if ice["first"] is not None:
+        lead.append(f"Kõnniteed lähevad libedaks kell {ice['first']}.")
+    lr = w["longrun"]["best"]
+    if lr:
+        lead.append(f"Pikaks jooksuks on nädala parim aeg {lr['label']} kell {hm(lr['from'])}–{hm(lr['to'])}.")
+    f = cur.get("flu")
+    ns = cur["phase"]["next_start"]
+    if f and f.get("trend") == "tõus" and ns["days"] <= 21:
+        lead.append(f"Gripp on tõusus ja {ns['name']} on {ns['days']} päeva pärast: hoia distantsi.")
+    return {"h1": h1, "lead": " ".join(lead)}
+
+
+# ---------------------------------------------------------------- main
+def main():
+    DATA.mkdir(exist_ok=True)
+    prev_latest = load(DATA / "latest.json", {})
+    cur = {"generated": NOW.strftime("%Y-%m-%dT%H:%M"), "sample": OFFLINE}
+    try:
+        cur["weather"] = weather()
+    except Exception as e:
+        mark("Open-Meteo prognoos", "API", False, str(e)[:80])
+        cur["weather"] = prev_latest.get("weather")
+    try:
+        cur["climate"] = climate()
+    except Exception as e:
+        mark("Open-Meteo arhiiv", "API", False, str(e)[:80])
+        cur["climate"] = prev_latest.get("climate", [])
+    cur["flu"] = flu()
+    cur["phase"] = phase()
+    cur["events"] = events()
+    cur["gear"] = gear()
+    hist_dir = DATA / "history"
+    yday = sorted([p for p in hist_dir.glob("*.json") if p.stem < TODAY.isoformat()]) if hist_dir.exists() else []
+    base = load(yday[-1], {}) if yday else {}
+    cur["changes"] = changes(cur, base)
+    cur["hero"] = hero(cur)
+    cur["sources"] = list(SOURCES.values())
+    save(DATA / "latest.json", cur)
+    save(hist_dir / f"{TODAY.isoformat()}.json", cur)
+    alert(cur, prev_latest)
+    print(json.dumps({"hero": cur["hero"], "changes": cur["changes"], "sources": cur["sources"]}, ensure_ascii=False, indent=1))
+
+
+def alert(cur, prev):
+    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not tok or not chat or OFFLINE:
+        return
+    hello = not prev or os.environ.get("TELEGRAM_TEST", "").lower() == "true"
+    seen = {c["text"] for c in prev.get("changes", [])}
+    new = [c["text"] for c in cur["changes"] if c["text"] not in seen]
+    if not new and not hello:
+        return
+    head = ["Trenniradar töötab ✅", cur["hero"]["h1"], cur["hero"]["lead"]] if hello else ["Trenniradar"]
+    msg = "\n".join(head) + ("\n\n" + "\n".join("• " + t for t in new) if new else "")
+    data = urllib.parse.urlencode({"chat_id": chat, "text": msg}).encode()
+    try:
+        urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data), timeout=15)
+    except Exception as e:
+        print("telegram:", e, file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

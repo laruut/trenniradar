@@ -1,0 +1,472 @@
+{
+  "home": {
+    "name": "Tallinn",
+    "lat": 59.437,
+    "lon": 24.7536,
+    "tz": "Europe/Tallinn"
+  },
+  "rules": {
+    "run_feels_min": -10,
+    "run_rain_max_mm": 0.2,
+    "run_wind_max_ms": 10,
+    "longrun_hours": 3,
+    "ice_surface_max_c": 0.5,
+    "ice_wet_lookback_h": 6,
+    "flu_rise_pct": 20,
+    "climate_years": 20,
+    "climate_window_days": 3
+  },
+  "starts": [
+    {
+      "id": "hyrox-hel-2027",
+      "name": "HYROX Helsinki",
+      "date": "2027-04-16",
+      "end": "2027-04-18",
+      "place": "Helsinki, Messukeskus",
+      "lat": 60.2036,
+      "lon": 24.9366,
+      "format": "hyrox",
+      "indoor": true,
+      "note": "Men Open",
+      "terrain": "indoor"
+    },
+    {
+      "id": "tv-stadion-2027",
+      "name": "Tough Viking Stockholms Stadion",
+      "date": "2027-05-15",
+      "place": "Stockholm",
+      "lat": 59.3456,
+      "lon": 18.079,
+      "format": "ocr",
+      "note": "8 km, ~27 takistust",
+      "terrain": "ocr"
+    },
+    {
+      "id": "hel-trail-2027",
+      "name": "Helsinki Trail Run",
+      "date": "2027-06-19",
+      "place": "Helsinki, Maunula",
+      "lat": 60.2297,
+      "lon": 24.9256,
+      "format": "trail",
+      "candidate": true,
+      "note": "juunikuu traili kandidaat",
+      "terrain": "trail"
+    },
+    {
+      "id": "tallinn-mar-2027",
+      "name": "Tallinna Maraton 73,3 km",
+      "date": "2027-09-11",
+      "end": "2027-09-12",
+      "place": "Tallinn",
+      "lat": 59.437,
+      "lon": 24.7536,
+      "format": "road",
+      "approx": true,
+      "note": "L 10 + 21,1 km, P 42,2 km; 2027 kuupäev esialgne",
+      "terrain": "road",
+      "goal": true
+    }
+  ],
+  "events": [
+    {
+      "id": "hyrox-sto-2612",
+      "f": "hyrox",
+      "d": "2026-12-10",
+      "e": "2026-12-13",
+      "n": "HYROX Stockholm",
+      "p": "Stockholm",
+      "trip": "öölaev",
+      "rel": "Tulemused tulevad enne 13.12: värske võrdlusalus",
+      "st": "ok"
+    },
+    {
+      "id": "hyrox-hel-2612",
+      "f": "hyrox",
+      "d": "2026-12-18",
+      "e": "2026-12-20",
+      "n": "HYROX Helsinki (detsember)",
+      "p": "Helsinki",
+      "trip": "praam 2 h",
+      "rel": "Sama saal kui aprillis: proovistart",
+      "st": "ok",
+      "tip": true
+    },
+    {
+      "id": "hyrox-kat-2702",
+      "f": "hyrox",
+      "d": "2027-02-19",
+      "e": "2027-02-21",
+      "n": "HYROX Katowice",
+      "p": "Katowice",
+      "trip": "lend",
+      "rel": "8 nädalat enne Helsingit",
+      "st": "ok"
+    },
+    {
+      "id": "hyrox-cph-2703",
+      "f": "hyrox",
+      "d": "2027-03-25",
+      "e": "2027-03-28",
+      "n": "HYROX Copenhagen",
+      "p": "Kopenhaagen",
+      "trip": "lend",
+      "rel": "Varuvariant, kui Helsinki läheb välja",
+      "st": "ok"
+    },
+    {
+      "id": "hyrox-waw-2704",
+      "f": "hyrox",
+      "d": "2027-04-05",
+      "e": "2027-04-11",
+      "n": "HYROX Warsaw",
+      "p": "Varssavi",
+      "trip": "lend",
+      "rel": "Nädal enne Helsingit, mõlemat pole mõtet valida",
+      "st": "ok"
+    },
+    {
+      "id": "hyrox-hel-2027",
+      "f": "hyrox",
+      "d": "2027-04-16",
+      "e": "2027-04-18",
+      "n": "HYROX Helsinki",
+      "p": "Helsinki",
+      "trip": "praam 2 h",
+      "rel": "Sinu start, Men Open",
+      "mine": true
+    },
+    {
+      "id": "hyrox-krk-2705",
+      "f": "hyrox",
+      "d": "2027-05-07",
+      "e": "2027-05-09",
+      "n": "HYROX Krakow",
+      "p": "Kraków",
+      "trip": "lend",
+      "rel": "Teine HYROX 3 nädalat pärast Helsingit",
+      "st": "ok"
+    },
+    {
+      "id": "hyrox-rix-2705",
+      "f": "hyrox",
+      "d": "2027-05-28",
+      "e": "2027-05-30",
+      "n": "HYROX Riga",
+      "p": "Riia",
+      "trip": "auto 4 h",
+      "rel": "Lähim teine HYROX; piletiseis allikates vastuoluline",
+      "st": "chk"
+    },
+    {
+      "id": "tv-got-2704",
+      "f": "ocr",
+      "d": "2027-04-24",
+      "n": "Tough Viking Göteborg",
+      "p": "Göteborg",
+      "trip": "lend",
+      "rel": "3 nädalat enne sinu Tough Vikingut",
+      "st": "ok"
+    },
+    {
+      "id": "tv-stadion-2027",
+      "f": "ocr",
+      "d": "2027-05-15",
+      "n": "Tough Viking Stockholms Stadion",
+      "p": "Stockholm",
+      "trip": "öölaev",
+      "rel": "Sinu start: 8 km, umbes 27 takistust; 775–975 SEK, hind tõuseb kevadeks",
+      "mine": true
+    },
+    {
+      "id": "toughest-sto-2706",
+      "f": "ocr",
+      "d": "2027-06-05",
+      "n": "Toughest Stockholm",
+      "p": "Botkyrka",
+      "trip": "öölaev",
+      "rel": "8 või 16 km, 3 nädalat pärast Tough Vikingut",
+      "st": "ok"
+    },
+    {
+      "id": "ocr-em-tartu-2706",
+      "f": "ocr",
+      "d": "2027-06-30",
+      "n": "OCR Euroopa meistrivõistlused",
+      "p": "Tartu",
+      "trip": "auto 2,5 h",
+      "rel": "Tiitlivõistlus Eestis, 12 km",
+      "st": "ok",
+      "tip": true
+    },
+    {
+      "id": "spartan-lahti-2027",
+      "f": "ocr",
+      "d": "2027-08-20",
+      "e": "2027-08-22",
+      "n": "Spartan Lahti",
+      "p": "Lahti",
+      "trip": "praam + 1 h",
+      "rel": "Takistusjooks, Beast 168 €; 3 nädalat enne peaeesmärki",
+      "mine": false,
+      "st": "ok"
+    },
+    {
+      "id": "tv-djur-2708",
+      "f": "ocr",
+      "d": "2027-08-21",
+      "n": "Tough Viking Djurgården 15K",
+      "p": "Stockholm",
+      "trip": "öölaev",
+      "rel": "Kattub Spartan Lahtiga",
+      "st": "ok",
+      "clash": true
+    },
+    {
+      "id": "bodom-2705",
+      "f": "trail",
+      "d": "2027-05-05",
+      "e": "2027-05-06",
+      "n": "Bodom Trail",
+      "p": "Espoo",
+      "trip": "praam 2 h",
+      "rel": "6–21 km",
+      "st": "ok"
+    },
+    {
+      "id": "tartu-maastik-2705",
+      "f": "trail",
+      "d": "2027-05-08",
+      "n": "Tartu Maastikumaraton",
+      "p": "Elva",
+      "trip": "auto 2,5 h",
+      "rel": "42, 21, 10 või 5 km; nädal enne Tough Vikingut",
+      "st": "ok"
+    },
+    {
+      "id": "nuts-2705",
+      "f": "trail",
+      "d": "2027-05-28",
+      "n": "NUTS Karhunkierros",
+      "p": "Kuusamo",
+      "trip": "lend",
+      "rel": "13–166 km",
+      "st": "ok"
+    },
+    {
+      "id": "seiklus-tartu-2705",
+      "f": "trail",
+      "d": "2027-05-29",
+      "n": "Seiklus x Tartu",
+      "p": "Tartu",
+      "trip": "auto 2,5 h",
+      "rel": "35–90 km seiklusrada",
+      "st": "ok"
+    },
+    {
+      "id": "hel-trail-2027",
+      "f": "trail",
+      "d": "2027-06-19",
+      "n": "Helsinki Trail Run",
+      "p": "Helsinki",
+      "trip": "praam 2 h",
+      "rel": "10–21 km: sobib sinu juunikuu trailiks",
+      "st": "ok",
+      "tip": true
+    },
+    {
+      "id": "ultrax-fin-2706",
+      "f": "trail",
+      "d": "2027-06-26",
+      "n": "Ultra X Finland",
+      "p": "Salpausselkä",
+      "trip": "praam + 1 h",
+      "rel": "25–110 km; kuupäev esialgne",
+      "st": "chk"
+    },
+    {
+      "id": "nuuksio-2709",
+      "f": "trail",
+      "d": "2027-09-04",
+      "n": "Nuuksio Classic",
+      "p": "Espoo",
+      "trip": "praam 2 h",
+      "rel": "42 või 70 km; kuupäev esialgne",
+      "st": "chk"
+    },
+    {
+      "id": "riga-mar-2705",
+      "f": "road",
+      "d": "2027-05-16",
+      "n": "Rimi Riia maraton",
+      "p": "Riia",
+      "trip": "auto 4 h",
+      "rel": "42,2, 21,1 või 10 km",
+      "st": "ok"
+    },
+    {
+      "id": "hel-half-2706",
+      "f": "road",
+      "d": "2027-06-12",
+      "n": "Helsingi poolmaraton",
+      "p": "Helsinki",
+      "trip": "praam 2 h",
+      "rel": "21,1 km",
+      "st": "ok"
+    },
+    {
+      "id": "tallinn-mar-2027",
+      "f": "road",
+      "d": "2027-09-11",
+      "n": "Swedbank Tallinna Maraton",
+      "p": "Tallinn",
+      "trip": "kodus",
+      "rel": "Peaeesmärk: laupäeval 10 + 21,1 km, pühapäeval 42,2 km",
+      "mine": true,
+      "approx": "11.–12.09, esialgne",
+      "e": "2027-09-12"
+    },
+    {
+      "id": "tartu-linna-2710",
+      "f": "road",
+      "d": "2027-10-01",
+      "e": "2027-10-02",
+      "n": "Tartu Linnamaraton",
+      "p": "Tartu",
+      "trip": "auto 2,5 h",
+      "rel": "3 nädalat pärast septembrit",
+      "st": "ok"
+    },
+    {
+      "id": "wflwr-2705",
+      "f": "rb",
+      "d": "2027-05-09",
+      "n": "Wings for Life World Run",
+      "p": "Äpiga kõikjal",
+      "trip": "kodus",
+      "rel": "Finišijoon püüab sind kinni; sama nädalavahetus kui Tartu Maastikumaraton",
+      "st": "ok"
+    },
+    {
+      "id": "rb400-lahti-27",
+      "f": "rb",
+      "d": "2027-06-01",
+      "n": "Red Bull 400 Lahti",
+      "p": "Lahti hüppemägi",
+      "trip": "praam + 1 h",
+      "rel": "400 m tõusu hüppemäest üles; 2027 kuupäev leidmata",
+      "st": "chk",
+      "approx": "kuupäev puudub"
+    }
+  ],
+  "gear": [
+    {
+      "id": "grips",
+      "item": "Libedusetõkised",
+      "sub": "Springyard Sportgrip Runsafe",
+      "shop": "Varuste.net",
+      "price": 18.76,
+      "regular": 24.9,
+      "ship_included": false,
+      "checked": "2026-12-07",
+      "signal": "buy"
+    },
+    {
+      "id": "icebug",
+      "item": "Naastudega jooksujalats",
+      "sub": "Icebug Pytho6 BUGrip; Pegasus ei pea jääl ega mudas",
+      "shop": "Varuste.net",
+      "price": 149.25,
+      "regular": 199.0,
+      "ship_included": false,
+      "checked": "2026-12-07",
+      "signal": "wait",
+      "signal_text": "Oota jaanuari"
+    },
+    {
+      "id": "kb24",
+      "item": "Sangpomm 24 kg, 2 tk",
+      "sub": "Farmers carry, Men Open; saalis raskemad raskused, koju alles siis, kui 16 kg jääb kergeks",
+      "shop": "Sportfever",
+      "price": 252.0,
+      "ship_included": true,
+      "pickup": true,
+      "checked": "2026-12-07",
+      "signal": "wait",
+      "signal_text": "Oota"
+    },
+    {
+      "id": "wallball",
+      "item": "Wall ball 6 kg",
+      "sub": "Tunturi",
+      "shop": "Smartech",
+      "price": null,
+      "ship_included": false,
+      "checked": null,
+      "signal": "wait"
+    },
+    {
+      "id": "sandbag",
+      "item": "Sandbag 20 kg",
+      "sub": "Lunges, Men Open",
+      "shop": "Atletica",
+      "price": 69.0,
+      "ship_included": false,
+      "checked": "2026-12-07",
+      "signal": "buy"
+    },
+    {
+      "id": "skierg",
+      "item": "SkiErg koos alusega",
+      "sub": "24-7 Fitnessis on SkiErg ja 2 C2 sõudeergomeetrit",
+      "shop": null,
+      "price": null,
+      "ship_included": true,
+      "checked": "2026-12-07",
+      "signal": "no",
+      "skip": true,
+      "signal_text": "Ära osta",
+      "regular": null
+    },
+    {
+      "id": "sled",
+      "item": "Kelk",
+      "sub": "Kelgutöö jõusaalis 8–12 nädalat enne starti",
+      "shop": null,
+      "price": null,
+      "skip": true,
+      "signal": "no"
+    }
+  ],
+  "owned": [
+    {
+      "item": "Jooksujalats",
+      "what": "Nike Pegasus",
+      "note": "maanteejalats"
+    },
+    {
+      "item": "Lühikesed jooksupüksid",
+      "what": "Nike"
+    },
+    {
+      "item": "Pikad jooksupüksid",
+      "what": "Decathlon"
+    },
+    {
+      "item": "Jooksusärgid",
+      "what": ""
+    },
+    {
+      "item": "Sangpomm 16 kg",
+      "what": "1 tk"
+    },
+    {
+      "item": "Jõusaal 24-7 Fitness",
+      "what": "jooksurajad, SkiErg, sõudeergomeetrid, vabaraskused"
+    }
+  ],
+  "athlete": {
+    "hyrox_target": null,
+    "hyrox_note": "Eesmärk: HYROX Helsinki läbida, sihtaeg määramata"
+  }
+}
