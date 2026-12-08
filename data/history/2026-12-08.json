@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T20:50",
+ "generated": "2026-12-08T21:14",
  "sample": false,
  "weather": {
   "today": {
@@ -179,15 +179,15 @@
     "score": 81
    },
    "second": {
-    "date": "2026-12-10",
-    "label": "N 10.12",
-    "pen": 15.22,
-    "from": 10,
-    "to": 13,
+    "date": "2026-12-11",
+    "label": "R 11.12",
+    "pen": 12.83,
+    "from": 13,
+    "to": 15.33,
     "feels": -7,
     "rain": 0.0,
     "ice": false,
-    "score": 9
+    "score": 23
    },
    "days": [
     {
@@ -221,44 +221,44 @@
     {
      "date": "2026-12-11",
      "label": "R 11.12",
-     "pen": 33.7,
+     "pen": 12.83,
      "from": 13,
      "to": 15.33,
      "feels": -7,
-     "rain": 0.2,
-     "ice": true,
-     "score": 0
+     "rain": 0.0,
+     "ice": false,
+     "score": 23
     },
     {
      "date": "2026-12-12",
      "label": "L 12.12",
-     "pen": 34.73,
+     "pen": 35.42,
      "from": 12,
      "to": 15,
-     "feels": -8,
-     "rain": 0.3,
+     "feels": -7,
+     "rain": 0.6,
      "ice": true,
      "score": 0
     },
     {
      "date": "2026-12-13",
      "label": "P 13.12",
-     "pen": 26.48,
+     "pen": 38.24,
      "from": 13,
      "to": 15.32,
-     "feels": -8,
-     "rain": 0.0,
+     "feels": -9,
+     "rain": 0.5,
      "ice": true,
      "score": 0
     },
     {
      "date": "2026-12-14",
      "label": "E 14.12",
-     "pen": 44.4,
-     "from": 13,
-     "to": 15.32,
+     "pen": 33.84,
+     "from": 12,
+     "to": 15,
      "feels": -8,
-     "rain": 1.4,
+     "rain": 0.3,
      "ice": true,
      "score": 0
     }
@@ -879,44 +879,45 @@
   "ship_missing": 3
  },
  "changes": [],
+ "changes_base": null,
  "hero": {
-  "h1": "Tänane õueaken on möödas, jookse lindil",
-  "lead": "Õues oli hea kell 10–15.21. Pikaks jooksuks on nädala parim aeg homme kell 13–15.21."
+  "h1": "Tänane jooksuaken on möödas, jookse lindil",
+  "lead": "Õues oli hea joosta vahemikus 10:00–15:21. Pikaks jooksuks on nädala parim aeg homme kell 13:00–15:21."
  },
  "sources": [
   {
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-08T20:50",
+   "at": "2026-12-08T21:14",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-08T20:50",
-   "note": ""
+   "at": "2026-12-08T21:14",
+   "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-08T20:50",
+   "at": "2026-12-08T21:14",
    "note": "uut ülevaadet pole, viimane 2026 nädal 13"
   },
   {
    "name": "Võistlused, ametlikud lehed",
    "type": "käsitsi 8.12",
    "ok": true,
-   "at": "2026-12-08T20:50",
+   "at": "2026-12-08T21:14",
    "note": "kraapijad tulevad järgmises etapis"
   },
   {
    "name": "Poodide hinnad",
    "type": "käsitsi 7.12",
    "ok": true,
-   "at": "2026-12-08T20:50",
+   "at": "2026-12-08T21:14",
    "note": "poekraapijad järgmises etapis"
   }
  ]
