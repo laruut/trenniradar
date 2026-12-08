@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T20:33",
+ "generated": "2026-12-08T20:39",
  "sample": false,
  "weather": {
   "today": {
@@ -139,14 +139,14 @@
    },
    {
     "h": 20,
-    "feels": -4.4,
+    "feels": -4.1,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 21,
-    "feels": -4.5,
+    "feels": -4.3,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -160,7 +160,7 @@
    },
    {
     "h": 23,
-    "feels": -4.4,
+    "feels": -4.3,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -181,13 +181,13 @@
    "second": {
     "date": "2026-12-10",
     "label": "N 10.12",
-    "pen": 15.64,
-    "from": 11,
-    "to": 14,
+    "pen": 14.74,
+    "from": 10,
+    "to": 13,
     "feels": -7,
     "rain": 0.0,
     "ice": false,
-    "score": 6
+    "score": 12
    },
    "days": [
     {
@@ -210,13 +210,13 @@
     {
      "date": "2026-12-10",
      "label": "N 10.12",
-     "pen": 15.64,
-     "from": 11,
-     "to": 14,
+     "pen": 14.74,
+     "from": 10,
+     "to": 13,
      "feels": -7,
      "rain": 0.0,
      "ice": false,
-     "score": 6
+     "score": 12
     },
     {
      "date": "2026-12-11",
@@ -828,35 +828,35 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-08T20:33",
+   "at": "2026-12-08T20:39",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": false,
-   "at": "2026-12-08T20:33",
+   "at": "2026-12-08T20:39",
    "note": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-08T20:33",
+   "at": "2026-12-08T20:39",
    "note": "gripijuhtude rida puudub"
   },
   {
    "name": "Võistlused, ametlikud lehed",
    "type": "käsitsi 8.12",
    "ok": true,
-   "at": "2026-12-08T20:33",
+   "at": "2026-12-08T20:39",
    "note": "kraapijad tulevad järgmises etapis"
   },
   {
    "name": "Poodide hinnad",
    "type": "käsitsi 7.12",
    "ok": true,
-   "at": "2026-12-08T20:33",
+   "at": "2026-12-08T20:39",
    "note": "poekraapijad järgmises etapis"
   }
  ]
