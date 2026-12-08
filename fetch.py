@@ -209,7 +209,7 @@ def weather():
 def climate():
     cache = load(DATA / "climate.json", {})
     fresh = cache.get("built") and (TODAY - dt.date.fromisoformat(cache["built"])).days < 7
-    ids = [s["id"] + s["date"] for s in CFG["starts"]]
+    ids = ["v2"] + [s["id"] + s["date"] for s in CFG["starts"]]
     if fresh and cache.get("ids") == ids and not OFFLINE:
         mark("Open-Meteo arhiiv", "API", True, "vahemälust")
         return cache["starts"]
@@ -218,6 +218,7 @@ def climate():
     out, failed = [], []
     for s in CFG["starts"]:
         race = dt.date.fromisoformat(s["date"])
+        y1 = TODAY.year if race.replace(year=TODAY.year) + dt.timedelta(days=win + 6) < TODAY else TODAY.year - 1  # „mullu“ = viimane toimunud kord
         try:
             D = archive_windows(s, race, y1 - years + 1, y1, win)
         except Exception as e:
