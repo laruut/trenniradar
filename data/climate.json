@@ -1,6 +1,7 @@
 {
  "built": "2026-12-08",
  "ids": [
+  "v2",
   "hyrox-hel-20272027-04-16",
   "tv-stadion-20272027-05-15",
   "hel-trail-20272027-06-19",
@@ -9,15 +10,15 @@
  "starts": [
   {
    "id": "hyrox-hel-2027",
-   "tmax": 7.5,
-   "tmin": 0.5,
+   "tmax": 7.7,
+   "tmin": 0.6,
    "wet_pct": 29,
    "wind": 5.1,
    "years": 20,
    "last": {
-    "year": 2025,
-    "tmax": 14.7,
-    "rain": 0.0
+    "year": 2026,
+    "tmax": 12.2,
+    "rain": 1.2
    },
    "hint": "Siseüritus: ilm mõjutab ainult reisi ja soojendust."
   },
@@ -29,39 +30,39 @@
    "wind": 4.6,
    "years": 20,
    "last": {
-    "year": 2025,
-    "tmax": 13.4,
-    "rain": 1.1
+    "year": 2026,
+    "tmax": 14.7,
+    "rain": 0.3
    },
    "hint": "Tavaline jooksuilm: võistlusriided, õhuke kiht stardiks."
   },
   {
    "id": "hel-trail-2027",
-   "tmax": 19.3,
-   "tmin": 11.5,
-   "wet_pct": 41,
+   "tmax": 19.2,
+   "tmin": 11.4,
+   "wet_pct": 43,
    "wind": 5.1,
    "years": 20,
    "last": {
-    "year": 2025,
-    "tmax": 15.3,
-    "rain": 14.8
+    "year": 2026,
+    "tmax": 21.8,
+    "rain": 0.1
    },
    "hint": "Märg rada on tõenäoline: Pegasus libiseb, vaja haardega jalatsit."
   },
   {
    "id": "tallinn-mar-2027",
-   "tmax": 17.5,
-   "tmin": 11.3,
-   "wet_pct": 39,
-   "wind": 5.5,
+   "tmax": 17.4,
+   "tmin": 11.2,
+   "wet_pct": 42,
+   "wind": 5.4,
    "years": 20,
    "last": {
-    "year": 2025,
-    "tmax": 22.9,
-    "rain": 0.0
+    "year": 2026,
+    "tmax": 15.7,
+    "rain": 3.9
    },
-   "hint": "Tavaline jooksuilm: võistlusriided, õhuke kiht stardiks."
+   "hint": "Märg asfalt on tõenäoline: Pegasus sobib, võta vahetusriided."
   }
  ]
 }
