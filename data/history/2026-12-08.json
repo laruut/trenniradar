@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T20:44",
+ "generated": "2026-12-08T20:47",
  "sample": false,
  "weather": {
   "today": {
@@ -265,7 +265,64 @@
    ]
   }
  },
- "climate": [],
+ "climate": [
+  {
+   "id": "hyrox-hel-2027",
+   "tmax": 7.5,
+   "tmin": 0.5,
+   "wet_pct": 29,
+   "wind": 5.1,
+   "years": 20,
+   "last": {
+    "year": 2025,
+    "tmax": 14.7,
+    "rain": 0.0
+   },
+   "hint": "Siseüritus: ilm mõjutab ainult reisi ja soojendust."
+  },
+  {
+   "id": "tv-stadion-2027",
+   "tmax": 14.4,
+   "tmin": 5.9,
+   "wet_pct": 34,
+   "wind": 4.6,
+   "years": 20,
+   "last": {
+    "year": 2025,
+    "tmax": 13.4,
+    "rain": 1.1
+   },
+   "hint": "Tavaline jooksuilm: võistlusriided, õhuke kiht stardiks."
+  },
+  {
+   "id": "hel-trail-2027",
+   "tmax": 19.3,
+   "tmin": 11.5,
+   "wet_pct": 41,
+   "wind": 5.1,
+   "years": 20,
+   "last": {
+    "year": 2025,
+    "tmax": 15.3,
+    "rain": 14.8
+   },
+   "hint": "Märg rada on tõenäoline: Pegasus libiseb, vaja haardega jalatsit."
+  },
+  {
+   "id": "tallinn-mar-2027",
+   "tmax": 17.5,
+   "tmin": 11.3,
+   "wet_pct": 39,
+   "wind": 5.5,
+   "years": 20,
+   "last": {
+    "year": 2025,
+    "tmax": 22.9,
+    "rain": 0.0
+   },
+   "hint": "Tavaline jooksuilm: võistlusriided, õhuke kiht stardiks."
+  }
+ ],
  "flu": {
   "pending": true,
   "last": "13. nädal 2026"
@@ -831,35 +888,35 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-08T20:44",
+   "at": "2026-12-08T20:47",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
-   "ok": false,
-   "at": "2026-12-08T20:44",
-   "note": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+   "ok": true,
+   "at": "2026-12-08T20:47",
+   "note": ""
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-08T20:44",
+   "at": "2026-12-08T20:47",
    "note": "uut ülevaadet pole, viimane 2026 nädal 13"
   },
   {
    "name": "Võistlused, ametlikud lehed",
    "type": "käsitsi 8.12",
    "ok": true,
-   "at": "2026-12-08T20:44",
+   "at": "2026-12-08T20:47",
    "note": "kraapijad tulevad järgmises etapis"
   },
   {
    "name": "Poodide hinnad",
    "type": "käsitsi 7.12",
    "ok": true,
-   "at": "2026-12-08T20:44",
+   "at": "2026-12-08T20:47",
    "note": "poekraapijad järgmises etapis"
   }
  ]
