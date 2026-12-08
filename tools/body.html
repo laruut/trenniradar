@@ -338,12 +338,12 @@ function cards(D, S) {
   const bars = `<div class="bars" aria-hidden="true">${lr.days.map(d => `<span class="${b && d.date === b.date ? "is-best" : ""}" style="height:${Math.max(4, d.score || 0) * .44}px"></span>`).join("")}</div><div class="bars-l" aria-hidden="true">${lr.days.map(d => `<span>${esc(d.label.split(" ")[0].replace("täna", "T").replace("homme", "H"))}</span>`).join("")}</div>`;
   out.push(card("ilm", "Pikk jooks, parim aeg" + S, b ? esc(b.label) : "pole",
     b ? `Kell ${hm(b.from)}–${hm(b.to)}, tuulekülm ${num(b.feels)}&nbsp;°C. <span class="muted">Teine parim ${esc(lr.second ? lr.second.label : "–")}.</span>` : "Järgmise 7 päeva jooksul pole kuiva valget akent.", "Open-Meteo, 7 päeva", bars));
-  if (f) {
+  if (f && !f.pending) {
     const ls = f.last_season && f.last_season.cases;
     out.push(card("ilm", "Gripp Eestis" + S, f.cases + " juhtu",
       `${f.change != null ? (f.change > 0 ? "+" : "") + num(f.change) + "&nbsp;% nädalaga, " : ""}${f.week}. nädal. <span class="muted">${ls ? "Mullu samal nädalal " + ls + "." : ""} ${ns.days <= 21 && f.trend === "tõus" ? "Start on lähedal: hoia distantsi." : "Trend: " + esc(f.trend) + "."}</span>`, "Terviseamet, nädalaülevaade"));
   } else {
-    out.push(card("ilm", "Gripp Eestis", "ootel", "Selle hooaja nädalaülevaadet pole veel avaldatud.", "Terviseamet"));
+    out.push(card("ilm", "Gripp Eestis", "ootel", `Selle hooaja nädalaülevaadet pole veel avaldatud.${f && f.last ? ' <span class="muted">Viimane: ' + esc(f.last) + '.</span>' : ""}`, "Terviseamet, kontrollib iga tund"));
   }
   out.push(card("start", "Sama formaati mujal", ev.alts + " võistlust",
     `${ev.clashes} kattub sinu stardiga. <span class="muted">${ev.tips} sobivad tühja kohta.</span>`, "Ametlikud lehed, kontrollitud 8.12"));

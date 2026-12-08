@@ -15,6 +15,8 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -215,12 +217,8 @@ def climate():
     y1 = TODAY.year - 1
     out = []
     for s in CFG["starts"]:
-        q = {"latitude": s["lat"], "longitude": s["lon"], "timezone": "auto", "wind_speed_unit": "ms",
-             "start_date": f"{y1 - years + 1}-01-01", "end_date": f"{y1}-12-31",
-             "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max"}
-        raw = get_json("https://archive-api.open-meteo.com/v1/archive?" + urllib.parse.urlencode(q), f"archive_{s['id']}.json")
-        D = raw["daily"]
         race = dt.date.fromisoformat(s["date"])
+        D = archive_windows(s, race, y1 - years + 1, y1, win)
         pick, last = [], None
         for i, t in enumerate(D["time"]):
             d = dt.date.fromisoformat(t)
@@ -245,6 +243,35 @@ def climate():
         out.append(c)
     save(DATA / "climate.json", {"built": TODAY.isoformat(), "ids": ids, "starts": out})
     mark("Open-Meteo arhiiv", "API", True)
+    return out
+
+
+def archive_windows(s, race, y0, y1, win):
+    """Ainult võistluse ümbruse päevad igal aastal: 20 väikest päringut ühe 20-aastase asemel (Open-Meteo kaalub päringuid mahu järgi)."""
+    daily = "temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max"
+    base = {"latitude": s["lat"], "longitude": s["lon"], "timezone": "auto", "wind_speed_unit": "ms", "daily": daily}
+    if OFFLINE:
+        q = dict(base, start_date=f"{y0}-01-01", end_date=f"{y1}-12-31")
+        return get_json("https://archive-api.open-meteo.com/v1/archive?" + urllib.parse.urlencode(q), f"archive_{s['id']}.json")["daily"]
+    out = {k: [] for k in ["time"] + daily.split(",")}
+    for y in range(y0, y1 + 1):
+        try:
+            mid = race.replace(year=y)
+        except ValueError:
+            continue
+        q = dict(base, start_date=(mid - dt.timedelta(days=win)).isoformat(), end_date=(mid + dt.timedelta(days=win)).isoformat())
+        url = "https://archive-api.open-meteo.com/v1/archive?" + urllib.parse.urlencode(q)
+        for attempt in range(3):
+            try:
+                D = get_json(url, None)["daily"]
+                break
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or attempt == 2:
+                    raise
+                time.sleep(10 * (attempt + 1))
+        for k in out:
+            out[k].extend(D[k])
+        time.sleep(0.3)
     return out
 
 
@@ -277,6 +304,12 @@ def flu():
             text, url = (FIX / "flu.txt").read_text(encoding="utf-8"), "fixture"
         else:
             url = find_flu_pdf()
+            m = re.search(r"(\d{4}) nädal (\d+)", urllib.parse.unquote(url))
+            if m:
+                age = (TODAY - dt.date.fromisocalendar(int(m.group(1)), int(m.group(2)), 1)).days
+                if age > 21:  # hooaja vahel on viimane ülevaade kuude vanune: ära näita seda tänase numbrina
+                    mark("Terviseamet nädalaülevaade", "PDF", True, f"uut ülevaadet pole, viimane {m.group(1)} nädal {m.group(2)}")
+                    return {"pending": True, "last": f"{m.group(2)}. nädal {m.group(1)}"}
             pdf = http(url, binary=True)
             with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
                 f.write(pdf); f.flush()
@@ -463,7 +496,7 @@ def changes(cur, prev):
         if k not in ce and e.get("d", "") >= TODAY.isoformat():
             out.append({"cat": "start", "text": f"{e['n']} eemaldati kaardilt"})
     f, pf = cur.get("flu") or {}, prev.get("flu") or {}
-    if f and (f.get("week"), f.get("year")) != (pf.get("week"), pf.get("year")):
+    if f.get("week") and (f.get("week"), f.get("year")) != (pf.get("week"), pf.get("year")):
         ch = f.get("change")
         out.append({"cat": "ilm", "text": f"Terviseamet: {f['week']}. nädalal {f['cases']} gripijuhtu" + (f" ({ch:+.0f} %)".replace(".", ",") if ch is not None else "")})
     lr, plr = (cur["weather"]["longrun"] or {}).get("best"), (prev.get("weather", {}).get("longrun") or {}).get("best")
