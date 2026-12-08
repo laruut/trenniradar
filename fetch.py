@@ -215,10 +215,18 @@ def climate():
         return cache["starts"]
     years, win = RULES["climate_years"], RULES["climate_window_days"]
     y1 = TODAY.year - 1
-    out = []
+    out, failed = [], []
     for s in CFG["starts"]:
         race = dt.date.fromisoformat(s["date"])
-        D = archive_windows(s, race, y1 - years + 1, y1, win)
+        try:
+            D = archive_windows(s, race, y1 - years + 1, y1, win)
+        except Exception as e:
+            print(e, file=sys.stderr)
+            old = next((c for c in cache.get("starts", []) if c["id"] == s["id"]), None)
+            if old:
+                out.append(old)
+            failed.append(s["id"])
+            continue
         pick, last = [], None
         for i, t in enumerate(D["time"]):
             d = dt.date.fromisoformat(t)
@@ -241,8 +249,11 @@ def climate():
             c["last"] = {"year": y1, "tmax": D["temperature_2m_max"][last], "rain": D["precipitation_sum"][last]}
         c["hint"] = gear_hint(s, c)
         out.append(c)
-    save(DATA / "climate.json", {"built": TODAY.isoformat(), "ids": ids, "starts": out})
-    mark("Open-Meteo arhiiv", "API", True)
+    if failed and len(failed) == len(CFG["starts"]):
+        raise RuntimeError("arhiiv ei vastanud")
+    if not failed:
+        save(DATA / "climate.json", {"built": TODAY.isoformat(), "ids": ids, "starts": out})
+    mark("Open-Meteo arhiiv", "API", True, ("osaliselt: " + ", ".join(failed)) if failed else "")
     return out
 
 
@@ -261,17 +272,20 @@ def archive_windows(s, race, y0, y1, win):
             continue
         q = dict(base, start_date=(mid - dt.timedelta(days=win)).isoformat(), end_date=(mid + dt.timedelta(days=win)).isoformat())
         url = "https://archive-api.open-meteo.com/v1/archive?" + urllib.parse.urlencode(q)
+        D = None
         for attempt in range(3):
             try:
                 D = get_json(url, None)["daily"]
                 break
-            except urllib.error.HTTPError as e:
-                if e.code != 429 or attempt == 2:
-                    raise
-                time.sleep(10 * (attempt + 1))
-        for k in out:
-            out[k].extend(D[k])
+            except Exception as e:  # 429 või võrgutõrge: oota ja proovi uuesti, siis jäta see aasta vahele
+                print(f"arhiiv {s['id']} {y}: {e}", file=sys.stderr)
+                time.sleep(10 * (attempt + 1) if "429" in str(e) else 3)
+        if D:
+            for k in out:
+                out[k].extend(D[k])
         time.sleep(0.3)
+    if len(out["time"]) < (y1 - y0 + 1) * (2 * win + 1) // 2:
+        raise RuntimeError(f"arhiiv: liiga vähe aastaid ({s['id']})")
     return out
 
 
