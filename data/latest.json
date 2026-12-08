@@ -1,0 +1,863 @@
+{
+ "generated": "2026-12-08T20:33",
+ "sample": false,
+ "weather": {
+  "today": {
+   "from": 10,
+   "to": 15.35,
+   "minutes": 321,
+   "feels": -4,
+   "dry": true
+  },
+  "ahead": null,
+  "yesterday": {
+   "from": 10,
+   "to": 15.37,
+   "minutes": 322,
+   "feels": 0,
+   "dry": true
+  },
+  "ice": {
+   "level": "madal",
+   "hours": 0,
+   "first": null
+  },
+  "ice_yesterday": {
+   "level": "madal",
+   "hours": 0,
+   "first": null
+  },
+  "ice_tomorrow_am": {
+   "level": "madal",
+   "hours": 0,
+   "first": null
+  },
+  "daylight": {
+   "minutes": 378,
+   "change": -2,
+   "sunrise": 9.05,
+   "sunset": 15.35
+  },
+  "chart": [
+   {
+    "h": 6,
+    "feels": -2.5,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 7,
+    "feels": -2.3,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 8,
+    "feels": -2.8,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 9,
+    "feels": -3.0,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 10,
+    "feels": -2.5,
+    "rain": 0.0,
+    "ice": false,
+    "good": true
+   },
+   {
+    "h": 11,
+    "feels": -3.0,
+    "rain": 0.0,
+    "ice": false,
+    "good": true
+   },
+   {
+    "h": 12,
+    "feels": -2.7,
+    "rain": 0.0,
+    "ice": false,
+    "good": true
+   },
+   {
+    "h": 13,
+    "feels": -3.1,
+    "rain": 0.0,
+    "ice": false,
+    "good": true
+   },
+   {
+    "h": 14,
+    "feels": -2.8,
+    "rain": 0.0,
+    "ice": false,
+    "good": true
+   },
+   {
+    "h": 15,
+    "feels": -3.5,
+    "rain": 0.0,
+    "ice": false,
+    "good": true
+   },
+   {
+    "h": 16,
+    "feels": -3.8,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 17,
+    "feels": -3.4,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 18,
+    "feels": -4.0,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 19,
+    "feels": -4.0,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 20,
+    "feels": -4.4,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 21,
+    "feels": -4.5,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 22,
+    "feels": -4.4,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 23,
+    "feels": -4.4,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   }
+  ],
+  "longrun": {
+   "best": {
+    "date": "2026-12-09",
+    "label": "homme",
+    "pen": 3.36,
+    "from": 13,
+    "to": 15.35,
+    "feels": -3,
+    "rain": 0.0,
+    "ice": false,
+    "score": 80
+   },
+   "second": {
+    "date": "2026-12-10",
+    "label": "N 10.12",
+    "pen": 15.64,
+    "from": 11,
+    "to": 14,
+    "feels": -7,
+    "rain": 0.0,
+    "ice": false,
+    "score": 6
+   },
+   "days": [
+    {
+     "date": "2026-12-08",
+     "label": "täna",
+     "pen": null,
+     "score": null
+    },
+    {
+     "date": "2026-12-09",
+     "label": "homme",
+     "pen": 3.36,
+     "from": 13,
+     "to": 15.35,
+     "feels": -3,
+     "rain": 0.0,
+     "ice": false,
+     "score": 80
+    },
+    {
+     "date": "2026-12-10",
+     "label": "N 10.12",
+     "pen": 15.64,
+     "from": 11,
+     "to": 14,
+     "feels": -7,
+     "rain": 0.0,
+     "ice": false,
+     "score": 6
+    },
+    {
+     "date": "2026-12-11",
+     "label": "R 11.12",
+     "pen": 33.7,
+     "from": 13,
+     "to": 15.33,
+     "feels": -7,
+     "rain": 0.2,
+     "ice": true,
+     "score": 0
+    },
+    {
+     "date": "2026-12-12",
+     "label": "L 12.12",
+     "pen": 34.73,
+     "from": 12,
+     "to": 15,
+     "feels": -8,
+     "rain": 0.3,
+     "ice": true,
+     "score": 0
+    },
+    {
+     "date": "2026-12-13",
+     "label": "P 13.12",
+     "pen": 26.48,
+     "from": 13,
+     "to": 15.32,
+     "feels": -8,
+     "rain": 0.0,
+     "ice": true,
+     "score": 0
+    },
+    {
+     "date": "2026-12-14",
+     "label": "E 14.12",
+     "pen": 44.4,
+     "from": 13,
+     "to": 15.32,
+     "feels": -8,
+     "rain": 1.4,
+     "ice": true,
+     "score": 0
+    }
+   ]
+  }
+ },
+ "climate": [],
+ "flu": null,
+ "phase": {
+  "goal": {
+   "id": "tallinn-mar-2027",
+   "name": "Tallinna Maraton 73,3 km",
+   "date": "2027-09-11",
+   "end": "2027-09-12",
+   "days": 277,
+   "weeks": 39,
+   "note": "L 10 + 21,1 km, P 42,2 km; 2027 kuupäev esialgne",
+   "approx": true
+  },
+  "current": "Baas",
+  "until": "2027-04-10",
+  "next": {
+   "phase": "Arendus",
+   "from": "2027-04-24",
+   "in_days": 137
+  },
+  "next_start": {
+   "id": "hyrox-hel-2027",
+   "name": "HYROX Helsinki",
+   "date": "2027-04-16",
+   "days": 129,
+   "weeks": 18
+  },
+  "segments": [
+   {
+    "phase": "Baas",
+    "from": "2026-12-08",
+    "to": "2027-04-10"
+   },
+   {
+    "phase": "Taper",
+    "from": "2027-04-11",
+    "to": "2027-04-15"
+   },
+   {
+    "phase": "Start",
+    "from": "2027-04-16",
+    "to": "2027-04-18"
+   },
+   {
+    "phase": "Taastumine",
+    "from": "2027-04-19",
+    "to": "2027-04-23"
+   },
+   {
+    "phase": "Arendus",
+    "from": "2027-04-24",
+    "to": "2027-05-09"
+   },
+   {
+    "phase": "Taper",
+    "from": "2027-05-10",
+    "to": "2027-05-14"
+   },
+   {
+    "phase": "Start",
+    "from": "2027-05-15",
+    "to": "2027-05-15"
+   },
+   {
+    "phase": "Taastumine",
+    "from": "2027-05-16",
+    "to": "2027-05-20"
+   },
+   {
+    "phase": "Arendus",
+    "from": "2027-05-21",
+    "to": "2027-07-16"
+   },
+   {
+    "phase": "Tipp",
+    "from": "2027-07-17",
+    "to": "2027-08-27"
+   },
+   {
+    "phase": "Taper",
+    "from": "2027-08-28",
+    "to": "2027-09-10"
+   },
+   {
+    "phase": "Start",
+    "from": "2027-09-11",
+    "to": "2027-09-12"
+   }
+  ],
+  "starts": [
+   {
+    "id": "hyrox-hel-2027",
+    "name": "HYROX Helsinki",
+    "date": "2027-04-16",
+    "weeks": 18,
+    "days": 129,
+    "place": "Helsinki, Messukeskus",
+    "note": "Men Open",
+    "candidate": false,
+    "approx": false
+   },
+   {
+    "id": "tv-stadion-2027",
+    "name": "Tough Viking Stockholms Stadion",
+    "date": "2027-05-15",
+    "weeks": 22,
+    "days": 158,
+    "place": "Stockholm",
+    "note": "8 km, ~27 takistust",
+    "candidate": false,
+    "approx": false
+   },
+   {
+    "id": "hel-trail-2027",
+    "name": "Helsinki Trail Run",
+    "date": "2027-06-19",
+    "weeks": 27,
+    "days": 193,
+    "place": "Helsinki, Maunula",
+    "note": "juunikuu traili kandidaat",
+    "candidate": true,
+    "approx": false
+   },
+   {
+    "id": "tallinn-mar-2027",
+    "name": "Tallinna Maraton 73,3 km",
+    "date": "2027-09-11",
+    "weeks": 39,
+    "days": 277,
+    "place": "Tallinn",
+    "note": "L 10 + 21,1 km, P 42,2 km; 2027 kuupäev esialgne",
+    "candidate": false,
+    "approx": true
+   }
+  ]
+ },
+ "events": {
+  "list": [
+   {
+    "id": "hyrox-sto-2612",
+    "f": "hyrox",
+    "d": "2026-12-10",
+    "e": "2026-12-13",
+    "n": "HYROX Stockholm",
+    "p": "Stockholm",
+    "trip": "öölaev",
+    "rel": "Tulemused tulevad enne 13.12: värske võrdlusalus",
+    "st": "ok"
+   },
+   {
+    "id": "hyrox-hel-2612",
+    "f": "hyrox",
+    "d": "2026-12-18",
+    "e": "2026-12-20",
+    "n": "HYROX Helsinki (detsember)",
+    "p": "Helsinki",
+    "trip": "praam 2 h",
+    "rel": "Sama saal kui aprillis: proovistart",
+    "st": "ok",
+    "tip": true
+   },
+   {
+    "id": "hyrox-kat-2702",
+    "f": "hyrox",
+    "d": "2027-02-19",
+    "e": "2027-02-21",
+    "n": "HYROX Katowice",
+    "p": "Katowice",
+    "trip": "lend",
+    "rel": "8 nädalat enne Helsingit",
+    "st": "ok"
+   },
+   {
+    "id": "hyrox-cph-2703",
+    "f": "hyrox",
+    "d": "2027-03-25",
+    "e": "2027-03-28",
+    "n": "HYROX Copenhagen",
+    "p": "Kopenhaagen",
+    "trip": "lend",
+    "rel": "Varuvariant, kui Helsinki läheb välja",
+    "st": "ok"
+   },
+   {
+    "id": "hyrox-waw-2704",
+    "f": "hyrox",
+    "d": "2027-04-05",
+    "e": "2027-04-11",
+    "n": "HYROX Warsaw",
+    "p": "Varssavi",
+    "trip": "lend",
+    "rel": "Nädal enne Helsingit, mõlemat pole mõtet valida",
+    "st": "ok"
+   },
+   {
+    "id": "hyrox-hel-2027",
+    "f": "hyrox",
+    "d": "2027-04-16",
+    "e": "2027-04-18",
+    "n": "HYROX Helsinki",
+    "p": "Helsinki",
+    "trip": "praam 2 h",
+    "rel": "Sinu start, Men Open",
+    "mine": true
+   },
+   {
+    "id": "hyrox-krk-2705",
+    "f": "hyrox",
+    "d": "2027-05-07",
+    "e": "2027-05-09",
+    "n": "HYROX Krakow",
+    "p": "Kraków",
+    "trip": "lend",
+    "rel": "Teine HYROX 3 nädalat pärast Helsingit",
+    "st": "ok"
+   },
+   {
+    "id": "hyrox-rix-2705",
+    "f": "hyrox",
+    "d": "2027-05-28",
+    "e": "2027-05-30",
+    "n": "HYROX Riga",
+    "p": "Riia",
+    "trip": "auto 4 h",
+    "rel": "Lähim teine HYROX; piletiseis allikates vastuoluline",
+    "st": "chk"
+   },
+   {
+    "id": "tv-got-2704",
+    "f": "ocr",
+    "d": "2027-04-24",
+    "n": "Tough Viking Göteborg",
+    "p": "Göteborg",
+    "trip": "lend",
+    "rel": "3 nädalat enne sinu Tough Vikingut",
+    "st": "ok"
+   },
+   {
+    "id": "tv-stadion-2027",
+    "f": "ocr",
+    "d": "2027-05-15",
+    "n": "Tough Viking Stockholms Stadion",
+    "p": "Stockholm",
+    "trip": "öölaev",
+    "rel": "Sinu start: 8 km, umbes 27 takistust; 775–975 SEK, hind tõuseb kevadeks",
+    "mine": true
+   },
+   {
+    "id": "toughest-sto-2706",
+    "f": "ocr",
+    "d": "2027-06-05",
+    "n": "Toughest Stockholm",
+    "p": "Botkyrka",
+    "trip": "öölaev",
+    "rel": "8 või 16 km, 3 nädalat pärast Tough Vikingut",
+    "st": "ok"
+   },
+   {
+    "id": "ocr-em-tartu-2706",
+    "f": "ocr",
+    "d": "2027-06-30",
+    "n": "OCR Euroopa meistrivõistlused",
+    "p": "Tartu",
+    "trip": "auto 2,5 h",
+    "rel": "Tiitlivõistlus Eestis, 12 km",
+    "st": "ok",
+    "tip": true
+   },
+   {
+    "id": "spartan-lahti-2027",
+    "f": "ocr",
+    "d": "2027-08-20",
+    "e": "2027-08-22",
+    "n": "Spartan Lahti",
+    "p": "Lahti",
+    "trip": "praam + 1 h",
+    "rel": "Takistusjooks, Beast 168 €; 3 nädalat enne peaeesmärki",
+    "mine": false,
+    "st": "ok"
+   },
+   {
+    "id": "tv-djur-2708",
+    "f": "ocr",
+    "d": "2027-08-21",
+    "n": "Tough Viking Djurgården 15K",
+    "p": "Stockholm",
+    "trip": "öölaev",
+    "rel": "Kattub Spartan Lahtiga",
+    "st": "ok",
+    "clash": true
+   },
+   {
+    "id": "bodom-2705",
+    "f": "trail",
+    "d": "2027-05-05",
+    "e": "2027-05-06",
+    "n": "Bodom Trail",
+    "p": "Espoo",
+    "trip": "praam 2 h",
+    "rel": "6–21 km",
+    "st": "ok"
+   },
+   {
+    "id": "tartu-maastik-2705",
+    "f": "trail",
+    "d": "2027-05-08",
+    "n": "Tartu Maastikumaraton",
+    "p": "Elva",
+    "trip": "auto 2,5 h",
+    "rel": "42, 21, 10 või 5 km; nädal enne Tough Vikingut",
+    "st": "ok"
+   },
+   {
+    "id": "nuts-2705",
+    "f": "trail",
+    "d": "2027-05-28",
+    "n": "NUTS Karhunkierros",
+    "p": "Kuusamo",
+    "trip": "lend",
+    "rel": "13–166 km",
+    "st": "ok"
+   },
+   {
+    "id": "seiklus-tartu-2705",
+    "f": "trail",
+    "d": "2027-05-29",
+    "n": "Seiklus x Tartu",
+    "p": "Tartu",
+    "trip": "auto 2,5 h",
+    "rel": "35–90 km seiklusrada",
+    "st": "ok"
+   },
+   {
+    "id": "hel-trail-2027",
+    "f": "trail",
+    "d": "2027-06-19",
+    "n": "Helsinki Trail Run",
+    "p": "Helsinki",
+    "trip": "praam 2 h",
+    "rel": "10–21 km: sobib sinu juunikuu trailiks",
+    "st": "ok",
+    "tip": true
+   },
+   {
+    "id": "ultrax-fin-2706",
+    "f": "trail",
+    "d": "2027-06-26",
+    "n": "Ultra X Finland",
+    "p": "Salpausselkä",
+    "trip": "praam + 1 h",
+    "rel": "25–110 km; kuupäev esialgne",
+    "st": "chk"
+   },
+   {
+    "id": "nuuksio-2709",
+    "f": "trail",
+    "d": "2027-09-04",
+    "n": "Nuuksio Classic",
+    "p": "Espoo",
+    "trip": "praam 2 h",
+    "rel": "42 või 70 km; kuupäev esialgne",
+    "st": "chk"
+   },
+   {
+    "id": "riga-mar-2705",
+    "f": "road",
+    "d": "2027-05-16",
+    "n": "Rimi Riia maraton",
+    "p": "Riia",
+    "trip": "auto 4 h",
+    "rel": "42,2, 21,1 või 10 km",
+    "st": "ok"
+   },
+   {
+    "id": "hel-half-2706",
+    "f": "road",
+    "d": "2027-06-12",
+    "n": "Helsingi poolmaraton",
+    "p": "Helsinki",
+    "trip": "praam 2 h",
+    "rel": "21,1 km",
+    "st": "ok"
+   },
+   {
+    "id": "tallinn-mar-2027",
+    "f": "road",
+    "d": "2027-09-11",
+    "n": "Swedbank Tallinna Maraton",
+    "p": "Tallinn",
+    "trip": "kodus",
+    "rel": "Peaeesmärk: laupäeval 10 + 21,1 km, pühapäeval 42,2 km",
+    "mine": true,
+    "approx": "11.–12.09, esialgne",
+    "e": "2027-09-12"
+   },
+   {
+    "id": "tartu-linna-2710",
+    "f": "road",
+    "d": "2027-10-01",
+    "e": "2027-10-02",
+    "n": "Tartu Linnamaraton",
+    "p": "Tartu",
+    "trip": "auto 2,5 h",
+    "rel": "3 nädalat pärast septembrit",
+    "st": "ok"
+   },
+   {
+    "id": "wflwr-2705",
+    "f": "rb",
+    "d": "2027-05-09",
+    "n": "Wings for Life World Run",
+    "p": "Äpiga kõikjal",
+    "trip": "kodus",
+    "rel": "Finišijoon püüab sind kinni; sama nädalavahetus kui Tartu Maastikumaraton",
+    "st": "ok"
+   },
+   {
+    "id": "rb400-lahti-27",
+    "f": "rb",
+    "d": "2027-06-01",
+    "n": "Red Bull 400 Lahti",
+    "p": "Lahti hüppemägi",
+    "trip": "praam + 1 h",
+    "rel": "400 m tõusu hüppemäest üles; 2027 kuupäev leidmata",
+    "st": "chk",
+    "approx": "kuupäev puudub"
+   }
+  ],
+  "alts": 24,
+  "clashes": 1,
+  "tips": 3
+ },
+ "gear": {
+  "rows": [
+   {
+    "id": "grips",
+    "item": "Libedusetõkised",
+    "sub": "Springyard Sportgrip Runsafe",
+    "shop": "Varuste.net",
+    "price": 18.76,
+    "regular": 24.9,
+    "ship_included": false,
+    "checked": "2026-12-07",
+    "signal": "buy",
+    "week_change": null,
+    "low30": null
+   },
+   {
+    "id": "icebug",
+    "item": "Naastudega jooksujalats",
+    "sub": "Icebug Pytho6 BUGrip; Pegasus ei pea jääl ega mudas",
+    "shop": "Varuste.net",
+    "price": 149.25,
+    "regular": 199.0,
+    "ship_included": false,
+    "checked": "2026-12-07",
+    "signal": "wait",
+    "signal_text": "Oota jaanuari",
+    "week_change": null,
+    "low30": null
+   },
+   {
+    "id": "kb24",
+    "item": "Sangpomm 24 kg, 2 tk",
+    "sub": "Farmers carry, Men Open; saalis raskemad raskused, koju alles siis, kui 16 kg jääb kergeks",
+    "shop": "Sportfever",
+    "price": 252.0,
+    "ship_included": true,
+    "pickup": true,
+    "checked": "2026-12-07",
+    "signal": "wait",
+    "signal_text": "Oota",
+    "week_change": null,
+    "low30": null
+   },
+   {
+    "id": "wallball",
+    "item": "Wall ball 6 kg",
+    "sub": "Tunturi",
+    "shop": "Smartech",
+    "price": null,
+    "ship_included": false,
+    "checked": null,
+    "signal": "wait"
+   },
+   {
+    "id": "sandbag",
+    "item": "Sandbag 20 kg",
+    "sub": "Lunges, Men Open",
+    "shop": "Atletica",
+    "price": 69.0,
+    "ship_included": false,
+    "checked": "2026-12-07",
+    "signal": "buy",
+    "week_change": null,
+    "low30": null
+   },
+   {
+    "id": "skierg",
+    "item": "SkiErg koos alusega",
+    "sub": "24-7 Fitnessis on SkiErg ja 2 C2 sõudeergomeetrit",
+    "shop": null,
+    "price": null,
+    "ship_included": true,
+    "checked": "2026-12-07",
+    "signal": "no",
+    "skip": true,
+    "signal_text": "Ära osta",
+    "regular": null
+   },
+   {
+    "id": "sled",
+    "item": "Kelk",
+    "sub": "Kelgutöö jõusaalis 8–12 nädalat enne starti",
+    "shop": null,
+    "price": null,
+    "skip": true,
+    "signal": "no"
+   }
+  ],
+  "owned": [
+   {
+    "item": "Jooksujalats",
+    "what": "Nike Pegasus",
+    "note": "maanteejalats"
+   },
+   {
+    "item": "Lühikesed jooksupüksid",
+    "what": "Nike"
+   },
+   {
+    "item": "Pikad jooksupüksid",
+    "what": "Decathlon"
+   },
+   {
+    "item": "Jooksusärgid",
+    "what": ""
+   },
+   {
+    "item": "Sangpomm 16 kg",
+    "what": "1 tk"
+   },
+   {
+    "item": "Jõusaal 24-7 Fitness",
+    "what": "jooksurajad, SkiErg, sõudeergomeetrid, vabaraskused"
+   }
+  ],
+  "basket": 489.01,
+  "basket_week": null,
+  "history_days": 1,
+  "unpriced": 1,
+  "ship_missing": 3
+ },
+ "changes": [],
+ "hero": {
+  "h1": "Tänane õueaken on möödas, jookse lindil",
+  "lead": "Õues oli hea kell 10–15.21. Pikaks jooksuks on nädala parim aeg homme kell 13–15.21."
+ },
+ "sources": [
+  {
+   "name": "Open-Meteo prognoos",
+   "type": "API",
+   "ok": true,
+   "at": "2026-12-08T20:33",
+   "note": ""
+  },
+  {
+   "name": "Open-Meteo arhiiv",
+   "type": "API",
+   "ok": false,
+   "at": "2026-12-08T20:33",
+   "note": "HTTP Error 429: Too Many Requests"
+  },
+  {
+   "name": "Terviseamet nädalaülevaade",
+   "type": "PDF",
+   "ok": false,
+   "at": "2026-12-08T20:33",
+   "note": "gripijuhtude rida puudub"
+  },
+  {
+   "name": "Võistlused, ametlikud lehed",
+   "type": "käsitsi 8.12",
+   "ok": true,
+   "at": "2026-12-08T20:33",
+   "note": "kraapijad tulevad järgmises etapis"
+  },
+  {
+   "name": "Poodide hinnad",
+   "type": "käsitsi 7.12",
+   "ok": true,
+   "at": "2026-12-08T20:33",
+   "note": "poekraapijad järgmises etapis"
+  }
+ ]
+}
