@@ -10,7 +10,7 @@ Leht annab iga päev vastuse küsimusele: kas täna saab õues joosta, millal on
 - `.github/workflows/update.yml` käivitab `fetch.py` iga tund ja salvestab muudatused reposse.
 - `index.html` on leht, mis loeb faili `data/latest.json` (GitHub Pages).
 - `config.json` sisaldab starte, võistlusi, varustust ja reegleid. Andmeid muuda ainult siin.
-- Telegram: iga uus „Muutus eilsega“ rida saadetakse ühe korra.
+- Telegram: iga uus „Mis muutus eilsest“ rida saadetakse ühe korra.
 
 ## Seadistus
 

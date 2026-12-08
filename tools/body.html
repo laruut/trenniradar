@@ -89,7 +89,7 @@
           <h1 id="hero-h">Trenniradar</h1>
           <p class="t-lead" id="heroLead"></p>
           <div>
-            <ul class="chg" id="changes" aria-labelledby="chgT"><li class="chg__t" id="chgT" style="display:block">Muutus eilsega</li></ul>
+            <ul class="chg" id="changes" aria-labelledby="chgT"><li class="chg__t" id="chgT" style="display:block">Mis muutus eilsest</li></ul>
           </div>
           <div class="btn-row" style="margin-top: var(--s-5)">
             <a class="btn btn--primary" href="#hooaeg">Vaata hooaega<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -232,7 +232,7 @@
   <section class="section band-cobalt" id="teavitused" aria-labelledby="teavitused-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="teavitused-h">Teavitused Telegrami. <span class="muted">Iga muutus eilsega jõuab telefoni üks kord.</span></h2>
+        <h2 id="teavitused-h">Teavitused Telegrami. <span class="muted">Iga muutus eilsest jõuab telefoni üks kord.</span></h2>
       </div>
       <div class="grid">
         <div class="span-6">
@@ -271,18 +271,20 @@ const $ = id => document.getElementById(id);
 const num = (x, d = 0) => { const s = Math.abs(x).toFixed(d).replace(".", ","); return (x < 0 && +Math.abs(x).toFixed(d) !== 0 ? "−" : "") + s; };
 const eur = x => num(x, 0).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €";
 const eur2 = x => { const [a, b] = Math.abs(x).toFixed(2).split("."); return (x < 0 ? "−" : "") + a.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + "," + b + " €"; };
-const hm = h => { const H = Math.floor(h), M = Math.round((h - H) * 60); return M ? H + "." + String(M).padStart(2, "0") : String(H); };
+const hm = h => { const t = Math.round(h * 60); return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); };
 const dmy = iso => { const d = new Date(iso + "T12:00"); return d.getDate() + "." + String(d.getMonth() + 1).padStart(2, "0"); };
 const mins = m => { const h = Math.floor(m / 60), r = m % 60; return h ? h + " h" + (r ? " " + r + " min" : "") : r + " min"; };
 
 function render(D) {
   const S = D.sample ? '<span class="badge-s">näidis</span>' : "";
   const g = new Date(D.generated);
-  $("heroNotice").innerHTML = `Uuendatud ${g.getDate()}.${String(g.getMonth() + 1).padStart(2, "0")} kell ${g.getHours()}.${String(g.getMinutes()).padStart(2, "0")}` + (D.sample ? " · <b>eelvaade näidisilmaga</b>" : "");
+  $("heroNotice").innerHTML = `Uuendatud ${g.getDate()}.${String(g.getMonth() + 1).padStart(2, "0")} kell ${String(g.getHours()).padStart(2, "0")}:${String(g.getMinutes()).padStart(2, "0")}` + (D.sample ? " · <b>eelvaade näidisilmaga</b>" : "");
   $("hero-h").textContent = D.hero.h1;
   $("heroLead").textContent = D.hero.lead;
   const ch = $("changes");
-  if (!D.changes.length) ch.insertAdjacentHTML("beforeend", '<li class="chg__none">Eilsega võrreldes muutusi pole.</li>');
+  if (!D.changes.length) ch.insertAdjacentHTML("beforeend", D.changes_base || D.sample
+    ? '<li class="chg__none">Eilsest pole midagi olulist muutunud.</li>'
+    : '<li class="chg__none">Võrdlus algab homme. Siia tulevad uued võistlused, hinnamuutused, homne libedus, pika jooksu parima päeva nihe ja uus gripinädal.</li>');
   D.changes.slice(0, 4).forEach(c => ch.insertAdjacentHTML("beforeend", `<li data-cat="${esc(c.cat)}">${esc(c.text)}</li>`));
   day(D.weather);
   cards(D, S);
@@ -313,7 +315,7 @@ function day(w) {
     txt(svg, { x: L - 6, y: yT(t) + 4, "text-anchor": "end", "font-size": 11, fill: "#c9d3fb", "font-family": "Martian Mono, monospace" }, num(t) + "°"); }
   w.chart.forEach(c => { if (c.rain) el("rect", { x: x(c.h + .5) - 5, y: H - B - 8 - c.rain * 40, width: 10, height: c.rain * 40, fill: "#fff", opacity: .45, rx: 2 }, svg); });
   el("path", { d: w.chart.map((c, i) => (i ? "L" : "M") + x(c.h + .5).toFixed(1) + " " + yT(c.feels).toFixed(1)).join(" "), fill: "none", stroke: "#fff", "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
-  [6, 9, 12, 15, 18, 21].forEach(h => txt(svg, { x: x(h), y: H - 10, "text-anchor": "middle", "font-size": 11, fill: "#c9d3fb", "font-family": "Martian Mono, monospace" }, h + ":00"));
+  [6, 9, 12, 15, 18, 21].forEach(h => txt(svg, { x: x(h), y: H - 10, "text-anchor": "middle", "font-size": 11, fill: "#c9d3fb", "font-family": "Martian Mono, monospace" }, hm(h)));
 }
 
 function card(cat, label, stat, cmp, src, extra = "") {
@@ -332,7 +334,7 @@ function cards(D, S) {
   out.push(card("ilm", "Jooksuaken täna" + S, t ? mins(t.minutes) : "pole",
     `${t ? "Kell " + hm(t.from) + "–" + hm(t.to) + (w.ahead && w.ahead.from > t.from ? ", alles " + mins(w.ahead.minutes) : "") + ". " : ""}<span class="muted">Eile ${y ? mins(y.minutes) : "polnud"}. Päeva pikkus ${mins(w.daylight.minutes)}.</span>`, "Open-Meteo"));
   const iz = w.ice, lvl = s => s.charAt(0).toUpperCase() + s.slice(1);
-  out.push(card("ilm", "Libeduse risk" + S, lvl(iz.level) + (iz.first != null ? " kl " + iz.first : ""),
+  out.push(card("ilm", "Libeduse risk" + S, lvl(iz.level) + (iz.first != null ? " kl " + hm(iz.first) : ""),
     `Eile ${esc(w.ice_yesterday.level)}. <span class="muted">Homme hommikul ${esc(w.ice_tomorrow_am.level)}.</span>`, "Open-Meteo, teepinna temperatuur"));
   const lr = w.longrun, b = lr.best;
   const bars = `<div class="bars" aria-hidden="true">${lr.days.map(d => `<span class="${b && d.date === b.date ? "is-best" : ""}" style="height:${Math.max(4, d.score || 0) * .44}px"></span>`).join("")}</div><div class="bars-l" aria-hidden="true">${lr.days.map(d => `<span>${esc(d.label.split(" ")[0].replace("täna", "T").replace("homme", "H"))}</span>`).join("")}</div>`;

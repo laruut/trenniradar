@@ -74,9 +74,9 @@ def save(path, obj):
 
 
 def hm(h):
-    """10.5 -> '10.30', 12 -> '12'."""
-    hh, mm = int(h), int(round((h - int(h)) * 60))
-    return f"{hh}" if mm == 0 else f"{hh}.{mm:02d}"
+    """10.5 -> '10:30', 9 -> '09:00' (HH:MM)."""
+    total = int(round(h * 60))
+    return f"{total // 60:02d}:{total % 60:02d}"
 
 
 def num(x, dec=0):
@@ -505,8 +505,13 @@ def changes(cur, prev):
             out.append({"cat": "start", "text": f"Uus võistlus kaardil: {e['n']}, {e['d'][8:10]}.{e['d'][5:7]}"})
         else:
             p = pe[k]
-            if p.get("st") == "chk" and e.get("st") == "ok" or p.get("d") != e.get("d") or p.get("rel") != e.get("rel") and e.get("mine"):
-                out.append({"cat": "start", "text": f"{e['n']}: andmed kinnitatud ({e['d'][8:10]}.{e['d'][5:7]})"})
+            dd = lambda x: f"{x[8:10]}.{x[5:7]}"
+            if p.get("d") != e.get("d"):
+                out.append({"cat": "start", "text": f"{e['n']}: kuupäev muutus {dd(p.get('d', ''))} → {dd(e['d'])}"})
+            elif p.get("st") == "chk" and e.get("st") == "ok":
+                out.append({"cat": "start", "text": f"{e['n']}: kuupäev kinnitatud ({dd(e['d'])})"})
+            elif p.get("rel") != e.get("rel") and e.get("mine"):
+                out.append({"cat": "start", "text": f"{e['n']}: info uuendatud"})
     for k, e in pe.items():
         if k not in ce and e.get("d", "") >= TODAY.isoformat():
             out.append({"cat": "start", "text": f"{e['n']} eemaldati kaardilt"})
@@ -540,13 +545,13 @@ def hero(cur):
         h1 = f"Täna jookse õues {span}" + (", õhtul lindil" if late_ice else "")
         lead = [f"Siis on {'kuiv' if a['dry'] else 'peaaegu kuiv'} ja valge, tuulekülm {num(a['feels'])} °C."]
     elif t:
-        h1 = "Tänane õueaken on möödas, jookse lindil"
-        lead = [f"Õues oli hea kell {hm(t['from'])}–{hm(t['to'])}."]
+        h1 = "Tänane jooksuaken on möödas, jookse lindil"
+        lead = [f"Õues oli hea joosta vahemikus {hm(t['from'])}–{hm(t['to'])}."]
     else:
         h1 = "Täna jookse lindil"
         lead = ["Valgel ajal pole kuiva ja ohutut tundi."]
     if ice["first"] is not None:
-        lead.append(f"Kõnniteed lähevad libedaks kell {ice['first']}.")
+        lead.append(f"Kõnniteed lähevad libedaks kell {hm(ice['first'])}.")
     lr = w["longrun"]["best"]
     if lr:
         lead.append(f"Pikaks jooksuks on nädala parim aeg {lr['label']} kell {hm(lr['from'])}–{hm(lr['to'])}.")
@@ -580,6 +585,7 @@ def main():
     yday = sorted([p for p in hist_dir.glob("*.json") if p.stem < TODAY.isoformat()]) if hist_dir.exists() else []
     base = load(yday[-1], {}) if yday else {}
     cur["changes"] = changes(cur, base)
+    cur["changes_base"] = base.get("generated")
     cur["hero"] = hero(cur)
     cur["sources"] = list(SOURCES.values())
     save(DATA / "latest.json", cur)
