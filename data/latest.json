@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T20:39",
+ "generated": "2026-12-08T20:44",
  "sample": false,
  "weather": {
   "today": {
@@ -139,28 +139,28 @@
    },
    {
     "h": 20,
-    "feels": -4.1,
+    "feels": -4.2,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 21,
-    "feels": -4.3,
-    "rain": 0.0,
+    "feels": -4.2,
+    "rain": 0.1,
     "ice": false,
     "good": false
    },
    {
     "h": 22,
-    "feels": -4.4,
+    "feels": -4.5,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 23,
-    "feels": -4.3,
+    "feels": -4.4,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -170,24 +170,24 @@
    "best": {
     "date": "2026-12-09",
     "label": "homme",
-    "pen": 3.36,
+    "pen": 3.2,
     "from": 13,
     "to": 15.35,
     "feels": -3,
     "rain": 0.0,
     "ice": false,
-    "score": 80
+    "score": 81
    },
    "second": {
     "date": "2026-12-10",
     "label": "N 10.12",
-    "pen": 14.74,
+    "pen": 15.22,
     "from": 10,
     "to": 13,
     "feels": -7,
     "rain": 0.0,
     "ice": false,
-    "score": 12
+    "score": 9
    },
    "days": [
     {
@@ -199,24 +199,24 @@
     {
      "date": "2026-12-09",
      "label": "homme",
-     "pen": 3.36,
+     "pen": 3.2,
      "from": 13,
      "to": 15.35,
      "feels": -3,
      "rain": 0.0,
      "ice": false,
-     "score": 80
+     "score": 81
     },
     {
      "date": "2026-12-10",
      "label": "N 10.12",
-     "pen": 14.74,
+     "pen": 15.22,
      "from": 10,
      "to": 13,
      "feels": -7,
      "rain": 0.0,
      "ice": false,
-     "score": 12
+     "score": 9
     },
     {
      "date": "2026-12-11",
@@ -266,7 +266,10 @@
   }
  },
  "climate": [],
- "flu": null,
+ "flu": {
+  "pending": true,
+  "last": "13. nädal 2026"
+ },
  "phase": {
   "goal": {
    "id": "tallinn-mar-2027",
@@ -828,35 +831,35 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-08T20:39",
+   "at": "2026-12-08T20:44",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": false,
-   "at": "2026-12-08T20:39",
-   "note": "HTTP Error 429: Too Many Requests"
+   "at": "2026-12-08T20:44",
+   "note": "<urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
-   "ok": false,
-   "at": "2026-12-08T20:39",
-   "note": "gripijuhtude rida puudub"
+   "ok": true,
+   "at": "2026-12-08T20:44",
+   "note": "uut ülevaadet pole, viimane 2026 nädal 13"
   },
   {
    "name": "Võistlused, ametlikud lehed",
    "type": "käsitsi 8.12",
    "ok": true,
-   "at": "2026-12-08T20:39",
+   "at": "2026-12-08T20:44",
    "note": "kraapijad tulevad järgmises etapis"
   },
   {
    "name": "Poodide hinnad",
    "type": "käsitsi 7.12",
    "ok": true,
-   "at": "2026-12-08T20:39",
+   "at": "2026-12-08T20:44",
    "note": "poekraapijad järgmises etapis"
   }
  ]
