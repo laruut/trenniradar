@@ -78,7 +78,11 @@
       "p": "Stockholm",
       "trip": "öölaev",
       "rel": "Tulemused tulevad enne 13.12: värske võrdlusalus",
-      "st": "ok"
+      "st": "ok",
+      "url": "https://hyrox.com/event/intersport-hyrox-stockholm-arena/",
+      "url_kind": "ametlik",
+      "price": "alates 1 530 SEK",
+      "price_checked": "8.12"
     },
     {
       "id": "hyrox-hel-2612",
@@ -90,7 +94,11 @@
       "trip": "praam 2 h",
       "rel": "Sama saal kui aprillis: proovistart",
       "st": "ok",
-      "tip": true
+      "tip": true,
+      "url": "https://hyrox.com/event/hyrox-helsinki-2/",
+      "url_kind": "ametlik",
+      "price": "alates 125 €",
+      "price_checked": "8.12"
     },
     {
       "id": "hyrox-kat-2702",
@@ -101,7 +109,11 @@
       "p": "Katowice",
       "trip": "lend",
       "rel": "8 nädalat enne Helsingit",
-      "st": "ok"
+      "st": "ok",
+      "url": "https://hyrox.com/event/hyrox-katowice/",
+      "url_kind": "ametlik",
+      "price": "alates 550 PLN",
+      "price_checked": "8.12"
     },
     {
       "id": "hyrox-cph-2703",
@@ -112,7 +124,11 @@
       "p": "Kopenhaagen",
       "trip": "lend",
       "rel": "Varuvariant, kui Helsinki läheb välja",
-      "st": "ok"
+      "st": "ok",
+      "url": "https://hyrox.com/event/hyrox-copenhagen/",
+      "url_kind": "ametlik",
+      "price": "1 045 DKK · Men välja müüdud",
+      "price_checked": "8.12"
     },
     {
       "id": "hyrox-waw-2704",
@@ -123,7 +139,11 @@
       "p": "Varssavi",
       "trip": "lend",
       "rel": "Nädal enne Helsingit, mõlemat pole mõtet valida",
-      "st": "ok"
+      "st": "ok",
+      "url": "https://hyrox.com/event/hyrox-warsaw-26-27/",
+      "url_kind": "ametlik",
+      "price": "alates 575 PLN",
+      "price_checked": "8.12"
     },
     {
       "id": "hyrox-hel-2027",
@@ -133,8 +153,12 @@
       "n": "HYROX Helsinki",
       "p": "Helsinki",
       "trip": "praam 2 h",
-      "rel": "Sinu start, Men Open",
-      "mine": true
+      "rel": "Sinu start, Men Open; piletid müügil",
+      "mine": true,
+      "url": "https://hyrox.com/event/hyrox-helsinki/",
+      "url_kind": "ametlik",
+      "price": "alates 125 €",
+      "price_checked": "8.12"
     },
     {
       "id": "hyrox-krk-2705",
@@ -145,7 +169,11 @@
       "p": "Kraków",
       "trip": "lend",
       "rel": "Teine HYROX 3 nädalat pärast Helsingit",
-      "st": "ok"
+      "st": "ok",
+      "url": "https://hyrox.com/event/hyrox-krakow-26-27/",
+      "url_kind": "ametlik",
+      "price": "alates 550 PLN",
+      "price_checked": "8.12"
     },
     {
       "id": "hyrox-rix-2705",
@@ -156,7 +184,11 @@
       "p": "Riia",
       "trip": "auto 4 h",
       "rel": "Lähim teine HYROX; piletiseis allikates vastuoluline",
-      "st": "chk"
+      "st": "chk",
+      "url": "https://www.roxradar.com/events/hyrox-riga-2027",
+      "url_kind": "kalender",
+      "price": "100 € · Men välja müüdud",
+      "price_checked": "8.12"
     },
     {
       "id": "tv-got-2704",
@@ -166,7 +198,10 @@
       "p": "Göteborg",
       "trip": "lend",
       "rel": "3 nädalat enne sinu Tough Vikingut",
-      "st": "ok"
+      "st": "ok",
+      "url": "https://toughviking.se/",
+      "url_kind": "ametlik",
+      "price": null
     },
     {
       "id": "tv-stadion-2027",
@@ -176,7 +211,11 @@
       "p": "Stockholm",
       "trip": "öölaev",
       "rel": "Sinu start: 8 km, umbes 27 takistust; 775–975 SEK, hind tõuseb kevadeks",
-      "mine": true
+      "mine": true,
+      "url": "https://toughviking.se/stockholms-stadion-9-maj/",
+      "url_kind": "ametlik",
+      "price": "775–975 SEK",
+      "price_checked": "8.12"
     },
     {
       "id": "toughest-sto-2706",
@@ -186,7 +225,11 @@
       "p": "Botkyrka",
       "trip": "öölaev",
       "rel": "8 või 16 km, 3 nädalat pärast Tough Vikingut",
-      "st": "ok"
+      "st": "ok",
+      "url": "https://www.toughest.se/en/obstacle-courses/stockholm/",
+      "url_kind": "ametlik",
+      "price": "899 SEK · 1.01 → 999 SEK",
+      "price_checked": "8.12"
     },
     {
       "id": "ocr-em-tartu-2706",
@@ -197,7 +240,10 @@
       "trip": "auto 2,5 h",
       "rel": "Tiitlivõistlus Eestis, 12 km",
       "st": "ok",
-      "tip": true
+      "tip": true,
+      "url": "https://seiklushunt.ee/en/ocrec2027-2",
+      "url_kind": "ametlik",
+      "price": null
     },
     {
       "id": "spartan-lahti-2027",
@@ -207,9 +253,13 @@
       "n": "Spartan Lahti",
       "p": "Lahti",
       "trip": "praam + 1 h",
-      "rel": "Takistusjooks, Beast 168 €; 3 nädalat enne peaeesmärki",
+      "rel": "Takistusjooks; 3 nädalat enne peaeesmärki",
       "mine": false,
-      "st": "ok"
+      "st": "ok",
+      "url": "https://www.spartan.com/en/race/detail/11544/overview",
+      "url_kind": "ametlik",
+      "price": "Beast alates 184,99 €",
+      "price_checked": "8.12"
     },
     {
       "id": "tv-djur-2708",
@@ -220,7 +270,10 @@
       "trip": "öölaev",
       "rel": "Kattub Spartan Lahtiga",
       "st": "ok",
-      "clash": true
+      "clash": true,
+      "url": "https://toughviking.se/",
+      "url_kind": "ametlik",
+      "price": null
     },
     {
       "id": "bodom-2705",
@@ -231,7 +284,10 @@
       "p": "Espoo",
       "trip": "praam 2 h",
       "rel": "6–21 km",
-      "st": "ok"
+      "st": "ok",
+      "url": "https://gotrail.run/en/event/bodom-trail",
+      "url_kind": "kalender",
+      "price": null
     },
     {
       "id": "tartu-maastik-2705",
@@ -241,7 +297,10 @@
       "p": "Elva",
       "trip": "auto 2,5 h",
       "rel": "42, 21, 10 või 5 km; nädal enne Tough Vikingut",
-      "st": "ok"
+      "st": "ok",
+      "url": "https://tartumaraton.ee/en/",
+      "url_kind": "ametlik",
+      "price": null
     },
     {
       "id": "nuts-2705",
@@ -251,7 +310,10 @@
       "p": "Kuusamo",
       "trip": "lend",
       "rel": "13–166 km",
-      "st": "ok"
+      "st": "ok",
+      "url": "https://nutskarhunkierros.fi/en",
+      "url_kind": "ametlik",
+      "price": null
     },
     {
       "id": "seiklus-tartu-2705",
@@ -261,7 +323,10 @@
       "p": "Tartu",
       "trip": "auto 2,5 h",
       "rel": "35–90 km seiklusrada",
-      "st": "ok"
+      "st": "ok",
+      "url": null,
+      "url_kind": null,
+      "price": null
     },
     {
       "id": "hel-trail-2027",
@@ -272,7 +337,10 @@
       "trip": "praam 2 h",
       "rel": "10–21 km: sobib sinu juunikuu trailiks",
       "st": "ok",
-      "tip": true
+      "tip": true,
+      "url": "https://www.myhelsinki.fi/fi/events/helsinki-trail-run-2027-2/",
+      "url_kind": "kalender",
+      "price": null
     },
     {
       "id": "ultrax-fin-2706",
@@ -282,7 +350,10 @@
       "p": "Salpausselkä",
       "trip": "praam + 1 h",
       "rel": "25–110 km; kuupäev esialgne",
-      "st": "chk"
+      "st": "chk",
+      "url": "https://www.finishers.com/en/e/ultra-x-finland",
+      "url_kind": "kalender",
+      "price": null
     },
     {
       "id": "nuuksio-2709",
@@ -292,7 +363,10 @@
       "p": "Espoo",
       "trip": "praam 2 h",
       "rel": "42 või 70 km; kuupäev esialgne",
-      "st": "chk"
+      "st": "chk",
+      "url": "https://gotrail.run/en/event/nuuksio-classic-trail-marathon",
+      "url_kind": "kalender",
+      "price": null
     },
     {
       "id": "riga-mar-2705",
@@ -302,7 +376,10 @@
       "p": "Riia",
       "trip": "auto 4 h",
       "rel": "42,2, 21,1 või 10 km",
-      "st": "ok"
+      "st": "ok",
+      "url": "https://rimirigamarathon.com/en",
+      "url_kind": "ametlik",
+      "price": null
     },
     {
       "id": "hel-half-2706",
@@ -312,7 +389,10 @@
       "p": "Helsinki",
       "trip": "praam 2 h",
       "rel": "21,1 km",
-      "st": "ok"
+      "st": "ok",
+      "url": "https://www.finishers.com/cs/e/pulmaraton-helsinky",
+      "url_kind": "kalender",
+      "price": null
     },
     {
       "id": "tallinn-mar-2027",
@@ -321,10 +401,14 @@
       "n": "Swedbank Tallinna Maraton",
       "p": "Tallinn",
       "trip": "kodus",
-      "rel": "Peaeesmärk: laupäeval 10 + 21,1 km, pühapäeval 42,2 km",
+      "rel": "Peaeesmärk: L 11.09 kell 09:00 21,1 km ja kell 14:00 10 km, P 12.09 kell 09:00 42,2 km",
       "mine": true,
       "approx": "11.–12.09, esialgne",
-      "e": "2027-09-12"
+      "e": "2027-09-12",
+      "url": "https://www.jooks.ee/en/tallinn-marathon/42-2",
+      "url_kind": "ametlik",
+      "price": "10 + 21,1 + 42,2 km kokku 135 € kuni 31.12, siis 160 €",
+      "price_checked": "8.12"
     },
     {
       "id": "tartu-linna-2710",
@@ -335,7 +419,10 @@
       "p": "Tartu",
       "trip": "auto 2,5 h",
       "rel": "3 nädalat pärast septembrit",
-      "st": "ok"
+      "st": "ok",
+      "url": "https://jooks.ee/en/linnajooksud",
+      "url_kind": "ametlik",
+      "price": null
     },
     {
       "id": "wflwr-2705",
@@ -345,7 +432,10 @@
       "p": "Äpiga kõikjal",
       "trip": "kodus",
       "rel": "Finišijoon püüab sind kinni; sama nädalavahetus kui Tartu Maastikumaraton",
-      "st": "ok"
+      "st": "ok",
+      "url": "https://www.redbull.com/us-en/wings-for-life-world-run-event-date-how-to-enter",
+      "url_kind": "ametlik",
+      "price": null
     },
     {
       "id": "rb400-lahti-27",
@@ -356,7 +446,10 @@
       "trip": "praam + 1 h",
       "rel": "400 m tõusu hüppemäest üles; 2027 kuupäev leidmata",
       "st": "chk",
-      "approx": "kuupäev puudub"
+      "approx": "kuupäev puudub",
+      "url": null,
+      "url_kind": null,
+      "price": null
     }
   ],
   "gear": [

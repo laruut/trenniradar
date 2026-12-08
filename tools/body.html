@@ -43,6 +43,10 @@
   .sc .clim b { font-weight: 700; }
   .sc .hint { font-size: 14px; color: var(--muted); line-height: 1.4; }
   .gear .ship { font-size: 14px; color: var(--muted); }
+  .ev__link { color: inherit; text-decoration: underline; text-decoration-color: rgba(14,21,48,.3); text-underline-offset: 3px; }
+  .ev__link:hover { text-decoration-color: var(--orange); }
+  .ev__kind { display: inline-block; margin-left: 6px; font: 500 12px/1 var(--font-text); color: var(--muted); text-decoration: none; }
+  .ev__price { display: block; margin-top: 2px; font-weight: 600; color: var(--ink); font-size: 14px; }
   .gear-foot { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-5); align-items: start; margin-top: var(--s-4); }
   .gear-foot .gear-note { margin: 0; }
   .gear td { padding-block: 10px; }
@@ -410,7 +414,7 @@ function races(EV) {
     more.hidden = rows.length <= 8; more.textContent = open ? "Näita vähem" : "Näita kõiki " + rows.length;
     ul.innerHTML = rows.slice(0, open ? rows.length : 8).map(e => {
       const st = e.mine ? '<span class="st st--mine">sinu start</span>' : e.st === "ok" ? '<span class="st st--ok">kinnitatud</span>' : '<span class="st st--chk">kontrolli</span>';
-      return `<li class="ev${e.mine ? " is-mine" : ""}${e.tip ? " is-tip" : ""}${e.clash ? " is-clash" : ""}"><span class="ev__date">${esc(fmtDate(e))}</span><span class="ev__name"><span class="fmt">${esc(FMT[e.f] || e.f)}</span>${esc(e.n)}</span><span class="ev__place">${esc(e.p)} · ${esc(e.trip)}</span><span class="ev__rel">${esc(e.rel)}</span>${st}</li>`; }).join("");
+      return `<li class="ev${e.mine ? " is-mine" : ""}${e.tip ? " is-tip" : ""}${e.clash ? " is-clash" : ""}"><span class="ev__date">${esc(fmtDate(e))}</span><span class="ev__name"><span class="fmt">${esc(FMT[e.f] || e.f)}</span>${e.url ? `<a class="ev__link" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.n)}<span class="ev__kind">${e.url_kind === "kalender" ? "kalender" : "ametlik leht"} ↗</span></a>` : esc(e.n)}</span><span class="ev__place">${esc(e.p)} · ${esc(e.trip)}<b class="ev__price">${e.price ? "Pilet: " + esc(e.price) : "Hind: vaata lehelt"}</b></span><span class="ev__rel">${esc(e.rel)}</span>${st}</li>`; }).join("");
   }
   draw();
 }
