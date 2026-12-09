@@ -594,22 +594,50 @@ def main():
     print(json.dumps({"hero": cur["hero"], "changes": cur["changes"], "sources": cur["sources"]}, ensure_ascii=False, indent=1))
 
 
-def alert(cur, prev):
+PAGE = "https://laruut.github.io/trenniradar/"
+DAYS = ["E", "T", "K", "N", "R", "L", "P"]
+
+
+def tg_send(msg):
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if not tok or not chat or OFFLINE:
-        return
-    hello = not prev or os.environ.get("TELEGRAM_TEST", "").lower() == "true"
-    seen = {c["text"] for c in prev.get("changes", [])}
-    new = [c["text"] for c in cur["changes"] if c["text"] not in seen]
-    if not new and not hello:
-        return
-    head = ["Trenniradar töötab ✅", cur["hero"]["h1"], cur["hero"]["lead"]] if hello else ["Trenniradar"]
-    msg = "\n".join(head) + ("\n\n" + "\n".join("• " + t for t in new) if new else "")
-    data = urllib.parse.urlencode({"chat_id": chat, "text": msg}).encode()
+    data = urllib.parse.urlencode({"chat_id": chat, "text": msg, "disable_web_page_preview": "true"}).encode()
     try:
         urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data), timeout=15)
+        return True
     except Exception as e:
         print("telegram:", e, file=sys.stderr)
+        return False
+
+
+def digest(cur, new):
+    """Hommikune kokkuvõte: tänane otsus, libedus, peaeesmärk ja muutused eilsest."""
+    w, ph = cur.get("weather") or {}, cur.get("phase") or {}
+    lines = [f"☀️ Trenniradar · {DAYS[TODAY.weekday()]} {TODAY.day:02d}.{TODAY.month:02d}", "", cur["hero"]["h1"], cur["hero"]["lead"]]
+    ice = (w.get("ice_tomorrow_am") or {}).get("level")
+    if ice and ice != "madal":
+        lines.append(f"Homme hommikul libedus: {ice}.")
+    g = ph.get("goal")
+    if g:
+        lines.append(f"{g['name']}: {g['days']} päeva. Faas: {ph.get('current', '')}.")
+    if new:
+        lines += ["", "Mis muutus eilsest:"] + ["• " + t for t in new]
+    return "\n".join(lines + ["", PAGE])
+
+
+def alert(cur, prev):
+    if not os.environ.get("TELEGRAM_BOT_TOKEN") or not os.environ.get("TELEGRAM_CHAT_ID") or OFFLINE:
+        return
+    state = load(DATA / "state.json", {})
+    test = os.environ.get("TELEGRAM_TEST", "").lower() == "true"
+    seen = {c["text"] for c in prev.get("changes", [])}
+    new = [c["text"] for c in cur["changes"] if c["text"] not in seen]
+    due = state.get("digest") != TODAY.isoformat() and NOW.hour >= 5
+    if due or test or not prev:
+        if tg_send(digest(cur, [c["text"] for c in cur["changes"]] if due else new)):
+            state["digest"] = TODAY.isoformat()
+    elif new:
+        tg_send("Trenniradar\n" + "\n".join("• " + t for t in new) + "\n\n" + PAGE)
+    save(DATA / "state.json", state)
 
 
 if __name__ == "__main__":

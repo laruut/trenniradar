@@ -2,7 +2,7 @@ name: Uuenda andmeid
 
 on:
   schedule:
-    - cron: "17 * * * *"   # iga tund, minutil 17
+    - cron: "*/20 * * * *"   # iga 20 min; GitHub jätab ajastatud käivitusi vahele, välise äratuse jaoks vt README
   workflow_dispatch:
     inputs:
       test:
