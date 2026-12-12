@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T19:26",
+ "generated": "2026-12-12T19:47",
  "sample": false,
  "weather": {
   "today": null,
@@ -1057,47 +1057,48 @@
   "h1": "Täna jookse lindil",
   "lead": "Valgel ajal pole kuiva ja ohutut tundi. Kõnniteed on terve päeva libedad. Pikaks jooksuks on nädala parim aeg K 16.12 kell 10:00–13:00."
  },
+ "telegram_channel": "https://t.me/trenniradar",
  "sources": [
   {
    "name": "Open-Meteo prognoos",
    "type": "API",
-   "ok": false,
-   "at": "2026-12-12T19:26",
-   "note": "HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "at": "2026-12-12T19:47",
+   "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T19:26",
+   "at": "2026-12-12T19:47",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-12T19:26",
+   "at": "2026-12-12T19:47",
    "note": ""
   },
   {
    "name": "Võistlused, ametlikud lehed",
    "type": "käsitsi 8.12",
    "ok": true,
-   "at": "2026-12-12T19:26",
+   "at": "2026-12-12T19:47",
    "note": "manual"
   },
   {
    "name": "Poodide hinnad (hind.ee, poed)",
    "type": "käsitsi 12.12",
    "ok": true,
-   "at": "2026-12-12T19:26",
+   "at": "2026-12-12T19:47",
    "note": "manual"
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-12T19:26",
+   "at": "2026-12-12T19:47",
    "note": ""
   }
  ]
