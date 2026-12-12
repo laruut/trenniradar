@@ -643,7 +643,7 @@ def gear():
     for name, kind, (ok, n) in (("hinnavaatlus.ee (hinnavõrdlus)", "kraabitud leht", cnt["hv"]), ("varuste.net (pood)", "kraabitud leht", cnt["varuste"])):
         mark(name, kind, ok > 0, "" if ok == n else f"{n - ok}/{n} lehte vahemälust")
     priced = [r for r in rows if r.get("price") is not None and not r.get("skip")]
-    hist = load(DATA / "prices.json", {})
+    hist = {d: v for d, v in load(DATA / "prices.json", {}).items() if d >= "2026-12-12"}  # varasemad olid käsitsi
     hist[TODAY.isoformat()] = {r["id"]: r["price"] for r in priced}
     hist = dict(sorted(hist.items())[-60:])
     save(DATA / "prices.json", hist)
