@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T06:42",
+ "generated": "2026-12-12T18:30",
  "sample": false,
  "weather": {
   "today": null,
@@ -49,14 +49,14 @@
    },
    {
     "h": 8,
-    "feels": -5.8,
+    "feels": -5.9,
     "rain": 0.1,
     "ice": true,
     "good": false
    },
    {
     "h": 9,
-    "feels": -5.9,
+    "feels": -6.0,
     "rain": 0.1,
     "ice": true,
     "good": false
@@ -70,35 +70,35 @@
    },
    {
     "h": 11,
-    "feels": -6.0,
-    "rain": 0.1,
-    "ice": true,
-    "good": false
-   },
-   {
-    "h": 12,
-    "feels": -5.9,
+    "feels": -5.7,
     "rain": 0.0,
     "ice": true,
     "good": false
    },
    {
+    "h": 12,
+    "feels": -5.7,
+    "rain": 0.1,
+    "ice": true,
+    "good": false
+   },
+   {
     "h": 13,
-    "feels": -5.8,
+    "feels": -5.7,
     "rain": 0.0,
     "ice": true,
     "good": false
    },
    {
     "h": 14,
-    "feels": -5.8,
+    "feels": -5.6,
     "rain": 0.0,
     "ice": true,
     "good": false
    },
    {
     "h": 15,
-    "feels": -5.9,
+    "feels": -6.0,
     "rain": 0.0,
     "ice": true,
     "good": false
@@ -112,49 +112,49 @@
    },
    {
     "h": 17,
-    "feels": -5.9,
+    "feels": -6.0,
     "rain": 0.1,
     "ice": true,
     "good": false
    },
    {
     "h": 18,
-    "feels": -6.0,
+    "feels": -5.9,
     "rain": 0.1,
     "ice": true,
     "good": false
    },
    {
     "h": 19,
-    "feels": -6.3,
+    "feels": -6.1,
     "rain": 0.1,
     "ice": true,
     "good": false
    },
    {
     "h": 20,
-    "feels": -6.2,
+    "feels": -6.1,
     "rain": 0.1,
     "ice": true,
     "good": false
    },
    {
     "h": 21,
-    "feels": -6.0,
+    "feels": -6.3,
     "rain": 0.1,
     "ice": true,
     "good": false
    },
    {
     "h": 22,
-    "feels": -5.6,
-    "rain": 0.2,
+    "feels": -6.3,
+    "rain": 0.3,
     "ice": true,
     "good": false
    },
    {
     "h": 23,
-    "feels": -5.2,
+    "feels": -6.3,
     "rain": 0.3,
     "ice": true,
     "good": false
@@ -173,35 +173,30 @@
     "score": 100
    },
    "second": {
-    "date": "2026-12-18",
-    "label": "R 18.12",
-    "pen": 1.37,
+    "date": "2026-12-17",
+    "label": "N 17.12",
+    "pen": 0.0,
     "from": 10,
     "to": 13,
     "feels": -1,
     "rain": 0.0,
     "ice": false,
-    "score": 92
+    "score": 100
    },
    "days": [
     {
      "date": "2026-12-12",
      "label": "täna",
-     "pen": 27.2,
-     "from": 12,
-     "to": 15,
-     "feels": -6,
-     "rain": 0.0,
-     "ice": true,
-     "score": 0
+     "pen": null,
+     "score": null
     },
     {
      "date": "2026-12-13",
      "label": "homme",
-     "pen": 16.8,
-     "from": 13,
-     "to": 15.32,
-     "feels": -6,
+     "pen": 28.96,
+     "from": 12,
+     "to": 15,
+     "feels": -7,
      "rain": 0.0,
      "ice": true,
      "score": 0
@@ -209,21 +204,21 @@
     {
      "date": "2026-12-14",
      "label": "E 14.12",
-     "pen": 32.16,
+     "pen": 22.32,
      "from": 10,
      "to": 13,
-     "feels": -5,
-     "rain": 0.8,
+     "feels": -6,
+     "rain": 0.2,
      "ice": true,
      "score": 0
     },
     {
      "date": "2026-12-15",
      "label": "T 15.12",
-     "pen": 26.16,
+     "pen": 21.32,
      "from": 13,
      "to": 15.32,
-     "feels": -13,
+     "feels": -11,
      "rain": 0.0,
      "ice": false,
      "score": 0
@@ -242,24 +237,24 @@
     {
      "date": "2026-12-17",
      "label": "N 17.12",
-     "pen": 2.39,
-     "from": 10,
-     "to": 13,
-     "feels": -2,
-     "rain": 0.0,
-     "ice": false,
-     "score": 86
-    },
-    {
-     "date": "2026-12-18",
-     "label": "R 18.12",
-     "pen": 1.37,
+     "pen": 0.0,
      "from": 10,
      "to": 13,
      "feels": -1,
      "rain": 0.0,
      "ice": false,
-     "score": 92
+     "score": 100
+    },
+    {
+     "date": "2026-12-18",
+     "label": "R 18.12",
+     "pen": 4.64,
+     "from": 13,
+     "to": 15.32,
+     "feels": -2,
+     "rain": 0.5,
+     "ice": false,
+     "score": 72
     }
    ]
   }
@@ -981,35 +976,35 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T06:42",
+   "at": "2026-12-12T18:30",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T06:42",
+   "at": "2026-12-12T18:30",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-12T06:42",
+   "at": "2026-12-12T18:30",
    "note": "gripijuhtude rida puudub"
   },
   {
    "name": "Võistlused, ametlikud lehed",
    "type": "käsitsi 8.12",
    "ok": true,
-   "at": "2026-12-12T06:42",
+   "at": "2026-12-12T18:30",
    "note": "kraapijad tulevad järgmises etapis"
   },
   {
    "name": "Poodide hinnad",
    "type": "käsitsi 7.12",
    "ok": true,
-   "at": "2026-12-12T06:42",
+   "at": "2026-12-12T18:30",
    "note": "poekraapijad järgmises etapis"
   }
  ]
