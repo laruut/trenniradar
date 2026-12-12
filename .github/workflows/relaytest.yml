@@ -1,0 +1,18 @@
+name: Teatepulga test
+on:
+  workflow_dispatch:
+    inputs:
+      hop:
+        default: "0"
+permissions:
+  actions: write
+jobs:
+  hop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: echo "hop ${{ inputs.hop }}"
+      - if: inputs.hop == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run relaytest.yml --ref main -R "$GITHUB_REPOSITORY" -f hop=1
