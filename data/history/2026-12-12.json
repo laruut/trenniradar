@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T18:54",
+ "generated": "2026-12-12T19:07",
  "sample": false,
  "weather": {
   "today": null,
@@ -927,14 +927,16 @@
    {
     "id": "kb24",
     "item": "Sangpomm 24 kg, 2 tk",
-    "sub": "Farmers carry, Men Open; saalis raskemad raskused, koju alles siis, kui 16 kg jääb kergeks",
-    "shop": "Sportfever",
-    "price": 252.0,
-    "ship_included": true,
-    "pickup": true,
-    "checked": "2026-12-07",
+    "sub": "Rebel Active malm 59,80 €/tk (hind.ee madalaim 12.12). Decathlon Domyos 88,95 €/tk, saab poest järele. Farmers carry, Men Open",
+    "shop": "01.ee",
+    "price": 119.6,
+    "ship_included": false,
+    "pickup": false,
+    "checked": "12.12",
     "signal": "wait",
     "signal_text": "Oota",
+    "regular": null,
+    "url": "https://www.hind.ee/s/kettlebell-24/",
     "week_change": null,
     "low30": null
    },
@@ -992,12 +994,12 @@
    "SkiErg (24-7 Fitnessis on SkiErg ja 2 C2 sõudeergomeetrit)",
    "kelk (kelgutöö jõusaalis 8–12 nädalat enne starti)"
   ],
-  "basket": 489.01,
-  "basket_regular": 544.9,
+  "basket": 356.61,
+  "basket_regular": 412.5,
   "basket_week": null,
   "history_days": 5,
   "unpriced": 1,
-  "ship_missing": 3
+  "ship_missing": 4
  },
  "fees": {
   "name": "Tallinna Maraton",
@@ -1038,6 +1040,10 @@
   {
    "cat": "ilm",
    "text": "Terviseamet: 49. nädalal 529 gripijuhtu (+80 %)"
+  },
+  {
+   "cat": "raha",
+   "text": "Ostukorv odavnes 132 €"
   }
  ],
  "changes_base": "2026-12-11T13:52",
@@ -1050,42 +1056,42 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T18:54",
+   "at": "2026-12-12T19:07",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T18:54",
+   "at": "2026-12-12T19:07",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-12T18:54",
+   "at": "2026-12-12T19:07",
    "note": ""
   },
   {
    "name": "Võistlused, ametlikud lehed",
    "type": "käsitsi 8.12",
    "ok": true,
-   "at": "2026-12-12T18:54",
+   "at": "2026-12-12T19:07",
    "note": "manual"
   },
   {
-   "name": "Poodide hinnad",
-   "type": "käsitsi 7.12",
+   "name": "Poodide hinnad (hind.ee, poed)",
+   "type": "käsitsi 12.12",
    "ok": true,
-   "at": "2026-12-12T18:54",
+   "at": "2026-12-12T19:07",
    "note": "manual"
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-12T18:54",
+   "at": "2026-12-12T19:07",
    "note": ""
   }
  ]
