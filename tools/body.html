@@ -288,7 +288,8 @@ const mins = m => { const h = Math.floor(m / 60), r = m % 60; return h ? h + " 
 function render(D) {
   const S = D.sample ? '<span class="badge-s">näidis</span>' : "";
   const g = new Date(D.generated);
-  $("heroNotice").innerHTML = `Uuendatud ${g.getDate()}.${String(g.getMonth() + 1).padStart(2, "0")} kell ${String(g.getHours()).padStart(2, "0")}:${String(g.getMinutes()).padStart(2, "0")}` + (D.sample ? " · <b>eelvaade näidisilmaga</b>" : "");
+  const ageH = (Date.now() - g.getTime()) / 36e5;
+  $("heroNotice").innerHTML = `Uuendatud ${g.getDate()}.${String(g.getMonth() + 1).padStart(2, "0")} kell ${String(g.getHours()).padStart(2, "0")}:${String(g.getMinutes()).padStart(2, "0")}` + (D.sample ? " · <b>eelvaade näidisilmaga</b>" : ageH > 2.5 ? ` · <b>andmed on ${Math.floor(ageH)} h vanad, uuendus hilineb</b>` : " · uueneb ise iga tund");
   $("hero-h").textContent = D.hero.h1;
   $("heroLead").textContent = D.hero.lead;
   const ch = $("changes");
@@ -376,7 +377,7 @@ function cards(D, S) {
   }
   const known = G.history_days;
   out.push(card("raha", "Ostukorv", eur(G.basket),
-    `${G.basket_regular && G.basket_regular > G.basket ? eur(G.basket_regular - G.basket) + " alla tavahinna (" + eur(G.basket_regular) + ")." : "Tavahinnaga sama."} <span class="muted">Tarne lisandub ${G.ship_missing} tootele${G.unpriced ? ", " + G.unpriced + " hind puudub" : ""}.</span>`, "Poodide lehed ja hind.ee, 12.12"));
+    `${G.basket_regular && G.basket_regular > G.basket ? eur(G.basket_regular - G.basket) + " odavam kui tavahind või järgmine pood (" + eur(G.basket_regular) + ")." : "Järgmise poega sama hind."}${G.basket_yday != null && Math.abs(G.basket - G.basket_yday) >= 0.5 ? " Eilega " + (G.basket > G.basket_yday ? "+" : "−") + eur(Math.abs(G.basket - G.basket_yday)) + "." : ""} <span class="muted">Tarne lisandub ${G.ship_missing} tootele${G.unpriced ? ", " + G.unpriced + " hind puudub" : ""}.</span>`, "hinnavaatlus.ee ja varuste.net, iga tund"));
   $("cards").insertAdjacentHTML("beforeend", out.join(""));
 }
 
@@ -435,7 +436,7 @@ function races(EV) {
     more.hidden = rows.length <= 8; more.textContent = open ? "Näita vähem" : "Näita kõiki " + rows.length;
     ul.innerHTML = rows.slice(0, open ? rows.length : 8).map(e => {
       const st = e.mine ? '<span class="st st--mine">sinu start</span>' : e.st === "ok" ? '<span class="st st--ok">kinnitatud</span>' : '<span class="st st--chk">kontrolli</span>';
-      return `<li class="ev${e.mine ? " is-mine" : ""}${e.tip ? " is-tip" : ""}${e.clash ? " is-clash" : ""}"><span class="ev__date">${esc(fmtDate(e))}</span><span class="ev__name"><span class="fmt">${esc(FMT[e.f] || e.f)}</span>${e.url ? `<a class="ev__link" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.n)}<span class="ev__kind">${e.url_kind === "kalender" ? "kalender" : "ametlik leht"} ↗</span></a>` : esc(e.n)}</span><span class="ev__place">${esc(e.p)} · ${esc(e.trip)}<b class="ev__price">${e.price ? "Pilet: " + esc(e.price) : "Hind: vaata lehelt"}</b></span><span class="ev__rel">${esc(e.rel)}</span>${st}</li>`; }).join("");
+      return `<li class="ev${e.mine ? " is-mine" : ""}${e.tip ? " is-tip" : ""}${e.clash ? " is-clash" : ""}"><span class="ev__date">${esc(fmtDate(e))}</span><span class="ev__name"><span class="fmt">${esc(FMT[e.f] || e.f)}</span>${e.url ? `<a class="ev__link" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.n)}<span class="ev__kind">${e.url_kind === "kalender" ? "kalender" : "ametlik leht"} ↗</span></a>` : esc(e.n)}</span><span class="ev__place">${esc(e.p)} · ${esc(e.trip)}<b class="ev__price">${e.price ? "Pilet" + (e.price_checked ? " (" + esc(e.price_checked) + ")" : "") + ": " + esc(e.price) : "Hind: vaata lehelt"}</b></span><span class="ev__rel">${esc(e.rel)}</span>${st}</li>`; }).join("");
   }
   draw();
 }
@@ -451,7 +452,7 @@ function gearR(G) {
   const own = (G.owned || []).map(o => o.item + (o.what ? " (" + o.what + ")" : "")).join(", ");
   const nb = (G.not_buying || []).join(", ");
   $("gearOwned").innerHTML = (own ? `<b>Juba olemas:</b> ${esc(own)}.` : "") + (nb ? `<br><b>Ära osta:</b> ${esc(nb)}.` : "");
-  $("gearNote").textContent = `Hinnad on käsitsi kontrollitud poodide lehtedelt ja hind.ee-st (7.–12.12.2026). Automaatne hinnajälgimine tuleb hiljem.`;
+  $("gearNote").textContent = `Hinnad loeb skript iga tund hinnavõrdlusest hinnavaatlus.ee (odavaim pood) ja varuste.net-ist. Poe nimi viib tootelehele.`;
 }
 
 function sources(src) {

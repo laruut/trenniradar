@@ -1,8 +1,10 @@
 name: Uuenda andmeid
 
+# Põhiajakava: tools/loop.sh uuendab iga tunni 5. minutil ja annab ~5,5 h pärast
+# teatepulga uuele käivitusele. schedule on ainult taaskäivitaja, kui ahel peaks katkema.
 on:
   schedule:
-    - cron: "*/20 * * * *"   # iga 20 min; GitHub jätab ajastatud käivitusi vahele, välise äratuse jaoks vt README
+    - cron: "17,47 * * * *"
   workflow_dispatch:
     inputs:
       test:
@@ -12,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: update-data
@@ -20,7 +23,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - name: Install pdftotext
@@ -28,18 +31,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Collect public data
+      - name: Uuenda iga tund ja anna teatepulk edasi
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
-          TELEGRAM_TEST: ${{ inputs.test }}
+          TELEGRAM_TEST_INPUT: ${{ inputs.test }}
+          GH_TOKEN: ${{ github.token }}
           TZ: Europe/Tallinn
-        run: python fetch.py
-      - name: Commit data
-        run: |
-          git config user.name "trenniradar-bot"
-          git config user.email "trenniradar-bot@users.noreply.github.com"
-          git add data/
-          git diff --cached --quiet || git commit -m "Andmed $(date +'%Y-%m-%d %H:%M')"
-          git push
+        run: bash tools/loop.sh

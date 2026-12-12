@@ -2,7 +2,8 @@
 """Trenniradar: collects public data and writes data/latest.json.
 
 Sources: Open-Meteo forecast and archive (API), Terviseamet weekly report (PDF),
-curated race list and gear prices in config.json. Runs hourly in GitHub Actions.
+jooks.ee fee tables, shop prices from hinnavaatlus.ee and varuste.net (scraped pages),
+curated race list in config.json (official pages checked daily). Runs hourly in GitHub Actions.
 
   python fetch.py                      live run
   python fetch.py --offline            use fixtures/ (preview, marked as sample)
@@ -525,6 +526,53 @@ def phase():
 
 
 # ---------------------------------------------------------------- races and gear
+MONTHS = [
+    ["jan", "veebr", "märts", "apr", "mai", "juuni", "juuli", "aug", "sept", "okt", "nov", "dets"],
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"],
+    ["tammi", "helmi", "maalis", "huhti", "touko", "kesä", "heinä", "elo", "syys", "loka", "marras", "joulu"],
+    ["jan", "feb", "mars", "apr", "maj", "juni", "juli", "aug", "sep", "okt", "nov", "dec"],
+]
+
+
+def date_on_page(text, iso):
+    d = dt.date.fromisoformat(iso)
+    t = text.lower()
+    pats = [rf"\b0?{d.day}\.\s?0?{d.month}\.(\s?{d.year}|\s?{d.year % 100}\b)?", rf"\b{d.year}-{d.month:02d}-{d.day:02d}\b"]
+    for lang in MONTHS:
+        m = re.escape(lang[d.month - 1])
+        pats += [rf"\b0?{d.day}\.?(\s*[–-]\s*\d{{1,2}}\.?)?\s+{m}", rf"{m}[a-zäöõü]*\.?\s+0?{d.day}\b"]
+    return any(re.search(p, t) for p in pats)
+
+
+def check_event_pages(ev):
+    """Korra päevas: kas ürituse ametlik leht vastab ja kas kuupäev on lehel kirjas."""
+    st = load(DATA / "event_pages.json", {})
+    if st.get("date") != TODAY.isoformat() and not OFFLINE:
+        res = {}
+        for e in ev:
+            if not e.get("url"):
+                continue
+            try:
+                body = http(e["url"], timeout=20)
+                text = htmlmod.unescape(re.sub(r"<[^>]+>", " ", body))
+                res[e["id"]] = {"ok": True, "seen": date_on_page(text, e["d"])}
+            except Exception as ex:
+                print(f"üritus {e['id']}: {ex}", file=sys.stderr)
+                res[e["id"]] = {"ok": False, "seen": False}
+        st = {"date": TODAY.isoformat(), "at": NOW.strftime("%Y-%m-%dT%H:%M"), "res": res}
+        save(DATA / "event_pages.json", st)
+    res = st.get("res", {})
+    for e in ev:
+        r = res.get(e["id"])
+        if r:
+            e["page_ok"] = r["ok"]
+            if r["seen"] and e.get("st") == "chk":
+                e["st"] = "ok"
+    n, ok, seen = len(res), sum(r["ok"] for r in res.values()), sum(r["seen"] for r in res.values())
+    SOURCES["Võistluste ametlikud lehed"] = {"name": "Võistluste ametlikud lehed", "type": "kraabitud leht", "ok": ok > 0,
+                                             "at": st.get("at", NOW.strftime("%Y-%m-%dT%H:%M")), "note": f"{ok}/{n} lehte vastas, kuupäev leitud {seen}"}
+
+
 def events():
     ev = [dict(e) for e in CFG["events"] if e.get("e", e["d"]) >= TODAY.isoformat() or e.get("approx")]
     mine = [(dt.date.fromisoformat(e["d"]), dt.date.fromisoformat(e.get("e", e["d"]))) for e in ev if e.get("mine")]
@@ -532,36 +580,84 @@ def events():
         if not e.get("mine") and e.get("approx") != "kuupäev puudub":
             a, b = dt.date.fromisoformat(e["d"]), dt.date.fromisoformat(e.get("e", e["d"]))
             e["clash"] = any(a <= m1 + dt.timedelta(days=2) and b >= m0 - dt.timedelta(days=2) for m0, m1 in mine)
+    check_event_pages(ev)
     alts = [e for e in ev if not e.get("mine")]
-    mark("Võistlused, ametlikud lehed", "käsitsi 8.12", True, "manual")
     return {"list": ev, "alts": len(alts), "clashes": sum(1 for e in ev if e.get("clash")), "tips": sum(1 for e in ev if e.get("tip"))}
 
 
+def _eur(x):
+    return f"{x:.2f}".replace(".", ",") + " €"
+
+
 def gear():
-    hist = load(DATA / "prices.json", {})
-    today = {g["id"]: g["price"] for g in CFG["gear"] if g.get("price") is not None}
-    hist[TODAY.isoformat()] = today
-    hist = dict(sorted(hist.items())[-60:])
-    save(DATA / "prices.json", hist)
-    dates = sorted(hist)
-    wk = (TODAY - dt.timedelta(days=7)).isoformat()
-    base = hist.get(wk)
+    """Hinnad kraabitakse igal käivitusel: hinnavaatlus.ee (odavaim pakkuja) ja varuste.net.
+    Kui leht ei vasta, kasutatakse kuni 3 päeva vana vahemälu (märgitud)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import prices
+    cache = load(DATA / "gear_cache.json", {})
+    cnt = {"hv": [0, 0], "varuste": [0, 0]}
     rows = []
     for g in CFG["gear"]:
-        r = dict(g)
-        if g.get("price") is not None:
-            series = [hist[d][g["id"]] for d in dates if g["id"] in hist[d]]
-            r["week_change"] = round(g["price"] - base[g["id"]], 2) if base and g["id"] in base else None
-            r["low30"] = min(series[-30:]) if len(series) >= 30 else None
+        r = {k: v for k, v in g.items() if k != "sources"}
+        qty = g.get("qty", 1)
+        cands = []
+        for s in g.get("sources", []):
+            u, kind = s["url"], s["kind"]
+            cnt[kind][1] += 1
+            try:
+                if OFFLINE:
+                    raise RuntimeError("offline")
+                if kind == "hv":
+                    offers = prices.hv_offers(u)
+                    if not offers:
+                        raise ValueError("pakkumisi pole")
+                    c = {"unit": offers[0][1], "shop": offers[0][0], "via": "hinnavaatlus.ee", "next": offers[1][1] if len(offers) > 1 else None, "regular": None, "n": len(offers)}
+                else:
+                    p, reg, sold = prices.varuste(u)
+                    if sold:
+                        cnt[kind][0] += 1
+                        continue
+                    c = {"unit": p, "shop": "Varuste.net", "via": None, "next": None, "regular": reg if reg and reg > p else None, "n": 1}
+                cnt[kind][0] += 1
+                c.update(url=u, label=s["label"], at=TODAY.isoformat())
+                cache[u] = c
+            except Exception as e:
+                print(f"hind: {u}: {e}", file=sys.stderr)
+                c = cache.get(u)
+                if not c or (TODAY - dt.date.fromisoformat(c["at"])).days > 3:
+                    continue
+                c = dict(c, stale=True)
+            cands.append(c)
+        if cands:
+            b = min(cands, key=lambda c: c["unit"])
+            r.update(price=round(b["unit"] * qty, 2), shop=b["shop"], url=b["url"], product=b["label"], stale=bool(b.get("stale")),
+                     regular=round(b["regular"] * qty, 2) if b.get("regular") else None,
+                     alt=round(b["next"] * qty, 2) if b.get("next") else None)
+            how = f"{qty} × {_eur(b['unit'])}, " if qty > 1 else ""
+            src = f"hinnavaatlus.ee odavaim {b['n']} poest" if b.get("via") else "poe leht"
+            r["sub"] = f"{b['label']}, {how}{src}" + (", vahemälust" if b.get("stale") else "") + f". {g.get('sub', '')}".rstrip(". ")
+        else:
+            r["price"] = None
         rows.append(r)
-    priced = [g for g in CFG["gear"] if g.get("price") is not None and not g.get("skip")]
-    total = round(sum(g["price"] for g in priced), 2)
-    base_total = round(sum(base.get(g["id"], 0) for g in priced), 2) if base else None
-    mark("Poodide hinnad (hind.ee, poed)", "käsitsi 12.12", True, "manual")
-    regular = round(sum((g.get("regular") or g["price"]) for g in CFG["gear"] if g.get("price") is not None and not g.get("skip")), 2)
-    return {"rows": rows, "owned": CFG.get("owned", []), "not_buying": CFG.get("not_buying", []), "basket": total, "basket_regular": regular, "basket_week": base_total, "history_days": len(dates),
-            "unpriced": sum(1 for g in CFG["gear"] if g.get("price") is None and not g.get("skip")),
-            "ship_missing": sum(1 for g in priced if not g.get("ship_included"))}
+    save(DATA / "gear_cache.json", cache)
+    for name, kind, (ok, n) in (("hinnavaatlus.ee (hinnavõrdlus)", "kraabitud leht", cnt["hv"]), ("varuste.net (pood)", "kraabitud leht", cnt["varuste"])):
+        mark(name, kind, ok > 0, "" if ok == n else f"{n - ok}/{n} lehte vahemälust")
+    priced = [r for r in rows if r.get("price") is not None and not r.get("skip")]
+    hist = load(DATA / "prices.json", {})
+    hist[TODAY.isoformat()] = {r["id"]: r["price"] for r in priced}
+    hist = dict(sorted(hist.items())[-60:])
+    save(DATA / "prices.json", hist)
+    wk = hist.get((TODAY - dt.timedelta(days=7)).isoformat())
+    yd = hist.get((TODAY - dt.timedelta(days=1)).isoformat())
+    for r in priced:
+        r["week_change"] = round(r["price"] - wk[r["id"]], 2) if wk and r["id"] in wk else None
+    total = round(sum(r["price"] for r in priced), 2)
+    alt = round(sum(r.get("regular") or r.get("alt") or r["price"] for r in priced), 2)
+    sum_of = lambda h: round(sum(h[r["id"]] for r in priced), 2) if h and all(r["id"] in h for r in priced) else None
+    return {"rows": rows, "owned": CFG.get("owned", []), "not_buying": CFG.get("not_buying", []), "basket": total, "basket_regular": alt,
+            "basket_yday": sum_of(yd), "basket_week": sum_of(wk), "history_days": len(hist),
+            "unpriced": sum(1 for r in rows if r.get("price") is None and not r.get("skip")),
+            "ship_missing": sum(1 for r in priced if not r.get("ship_included"))}
 
 
 # ---------------------------------------------------------------- changes since yesterday
