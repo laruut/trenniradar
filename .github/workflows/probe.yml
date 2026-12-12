@@ -1,0 +1,14 @@
+name: Proovi hinnalehti
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "URLid tühikuga"
+        required: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/probe.py ${{ inputs.urls }}
