@@ -490,11 +490,11 @@ def phase():
             if b < d <= b + dt.timedelta(days=7 if s is goal else 5):
                 return "Taastumine"
             if s is not goal and 0 < (a - d).days <= 5:
-                return "Taper"
+                return "Kergendus"
         if d > gdate:
             return "Puhkus"
         k = (gdate - d).days
-        return "Taper" if k <= 14 else "Tipp" if k <= 56 else "Arendus" if k <= 140 else "Baas"
+        return "Kergendus" if k <= 14 else "Tipp" if k <= 56 else "Arendus" if k <= 140 else "Baas"
 
     segs, d = [], TODAY
     while d <= last:
@@ -505,7 +505,7 @@ def phase():
             segs.append({"phase": lb, "from": d.isoformat(), "to": d.isoformat()})
         d += dt.timedelta(days=1)
     cur = segs[0]
-    nxt = next((x for x in segs[1:] if x["phase"] != cur["phase"] and x["phase"] in ("Arendus", "Tipp", "Taper")
+    nxt = next((x for x in segs[1:] if x["phase"] != cur["phase"] and x["phase"] in ("Arendus", "Tipp", "Kergendus")
                 and (dt.date.fromisoformat(x["to"]) - dt.date.fromisoformat(x["from"])).days > 6), segs[1] if len(segs) > 1 else None)
     ns = next(s for s in starts if dt.date.fromisoformat(s.get("end", s["date"])) >= TODAY)
     days_to = (dt.date.fromisoformat(ns["date"]) - TODAY).days

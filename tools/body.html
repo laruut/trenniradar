@@ -20,7 +20,7 @@
   .pbar .ph-Baas { background: var(--cobalt-tint); color: var(--cobalt-deep); }
   .pbar .ph-Arendus { background: var(--cobalt); color: #fff; }
   .pbar .ph-Tipp { background: #ffb28f; }
-  .pbar .ph-Taper { background: var(--green-tint); color: var(--green-deep); }
+  .pbar .ph-Kergendus { background: var(--green-tint); color: var(--green-deep); }
   .pbar .ph-Start { background: var(--orange); }
   .pbar .ph-Taastumine { background: var(--green); }
   .pbar .ph-Puhkus { background: var(--surface); }
@@ -28,7 +28,12 @@
   .pbar-m span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
   .pkey { display: flex; gap: var(--s-2) var(--s-4); flex-wrap: wrap; list-style: none; margin: var(--s-3) 0 0; padding: 0; font-size: 13px; color: var(--muted); }
   .pkey li { display: flex; align-items: center; gap: 6px; }
-  .pkey i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .pkey i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+  .pkey--def { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2) var(--s-5); font-size: 13px; line-height: 1.4; }
+  .pkey--def li { align-items: flex-start; }
+  .pkey--def i { margin-top: 3px; }
+  .pkey--def b { color: var(--ink); font-weight: 700; }
+  @media (max-width: 639px) { .pkey--def { grid-template-columns: minmax(0, 1fr); } }
   .starts { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-7); list-style: none; padding: 0; }
   .sc { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-5); border-radius: var(--r-lg); background: var(--orange-tint); }
   .sc.is-cand { background: var(--surface); }
@@ -153,13 +158,13 @@
         <div>
           <div class="pbar" id="pbar" role="img" aria-label="Treeningfaasid tänasest viimase stardini"></div>
           <div class="pbar-m" id="pbarM"></div>
-          <ul class="pkey">
-            <li><i style="background:var(--cobalt-tint)"></i>Baas</li>
-            <li><i style="background:var(--cobalt)"></i>Arendus</li>
-            <li><i style="background:#ffb28f"></i>Tipp</li>
-            <li><i style="background:var(--green-tint);border:1px solid var(--green)"></i>Taper</li>
-            <li><i style="background:var(--orange)"></i>Start</li>
-            <li><i style="background:var(--green)"></i>Taastumine</li>
+          <ul class="pkey pkey--def">
+            <li><i style="background:var(--cobalt-tint);border:1px solid #c9d3fb"></i><span><b>Baas</b> rahulikud jooksud, pikk jooks kasvab, jõutrenn. Vundament.</span></li>
+            <li><i style="background:var(--cobalt)"></i><span><b>Arendus</b> rohkem kilomeetreid ja tempotrenne, pikk jooks 21 → 30 km.</span></li>
+            <li><i style="background:#ffb28f"></i><span><b>Tipp</b> kõige raskemad nädalad: pikimad jooksud, kaks pikka järjest.</span></li>
+            <li><i style="background:var(--green-tint);border:1px solid var(--green)"></i><span><b>Kergendus</b> maht väheneb, tempo jääb. Stardiks puhanud jalad.</span></li>
+            <li><i style="background:var(--orange)"></i><span><b>Start</b> võistluspäev.</span></li>
+            <li><i style="background:var(--green)"></i><span><b>Taastumine</b> 5–7 päeva kergelt.</span></li>
           </ul>
         </div>
       </div>
