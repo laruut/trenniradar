@@ -1,5 +1,7 @@
 # Trenniradar
 
+Live: https://laruut.github.io/trenniradar/ · Deslop-diff: https://laruut.github.io/trenniradar/deslop/
+
 Iseuuenev spordi-dashboard Tallinna jooksjale ja HYROX-i sportlasele. AI Dads ülesanne nr 7.
 
 Leht annab iga päev vastuse küsimusele: kas täna saab õues joosta, millal on nädala parim aeg pikaks jooksuks ja kui palju jäänud on peaeesmärgini (Tallinna Maraton, september 2027).

@@ -664,6 +664,7 @@ def main():
     cur["changes"] = changes(cur, base)
     cur["changes_base"] = base.get("generated")
     cur["hero"] = hero(cur)
+    cur["telegram_channel"] = CFG.get("telegram_channel")
     cur["sources"] = list(SOURCES.values())
     save(DATA / "latest.json", cur)
     save(hist_dir / f"{TODAY.isoformat()}.json", cur)
@@ -676,14 +677,18 @@ DAYS = ["E", "T", "K", "N", "R", "L", "P"]
 
 
 def tg_send(msg):
-    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    data = urllib.parse.urlencode({"chat_id": chat, "text": msg, "disable_web_page_preview": "true"}).encode()
-    try:
-        urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data), timeout=15)
-        return True
-    except Exception as e:
-        print("telegram:", e, file=sys.stderr)
-        return False
+    """Saadab Lauri vestlusesse ja (kui TELEGRAM_CHANNEL on seatud) avalikku kanalisse."""
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chats = [c for c in (os.environ.get("TELEGRAM_CHAT_ID"), os.environ.get("TELEGRAM_CHANNEL")) if c]
+    ok = False
+    for chat in chats:
+        data = urllib.parse.urlencode({"chat_id": chat.strip(), "text": msg, "disable_web_page_preview": "true"}).encode()
+        try:
+            urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data), timeout=15)
+            ok = True
+        except Exception as e:
+            print("telegram:", chat[:4], e, file=sys.stderr)
+    return ok
 
 
 def digest(cur, new):

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trenniradar: deslop-diff</title>
+<meta name="description" content="Trenniradari esimene AI-versioon ja praegune live-leht kõrvuti: mis oli valetatud, mis visati välja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,62..125,800&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --cobalt:#1736c9; --cobalt-tint:#eef3ff; --orange:#ff5a1f; --orange-deep:#c63d08; --orange-tint:#fff0e8; --green:#14b884; --green-deep:#087454; --green-tint:#e6f8f1; --ink:#0e1530; --muted:#55607a; --line:rgba(14,21,48,.12); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 17px/1.55 Archivo, system-ui, sans-serif; color: var(--ink); background: #fff; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  header { background: var(--cobalt); color: #fff; padding: 56px 0 48px; }
+  .kicker { font: 500 13px/1 "Martian Mono", monospace; letter-spacing: .02em; color: #c9d3fb; margin: 0 0 16px; }
+  h1 { margin: 0; font: italic 800 clamp(40px, 5vw + 12px, 76px)/.95 Archivo; font-stretch: 72%; max-width: 15ch; }
+  .lead { margin: 20px 0 0; font-size: 20px; line-height: 1.45; max-width: 60ch; color: #fff; }
+  .lead b { color: #ffd0bd; }
+  .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; }
+  .btn--o { background: var(--orange); color: var(--ink); }
+  .btn--w { background: rgba(255,255,255,.14); color: #fff; }
+  section { padding: 56px 0; }
+  h2 { margin: 0 0 8px; font: 700 clamp(26px, 2vw + 12px, 38px)/1.1 Archivo; letter-spacing: -.01em; }
+  .sub { margin: 0 0 28px; color: var(--muted); font-size: 18px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); }
+  figcaption { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 15px; color: var(--muted); }
+  .tag { font: 600 12px/1 Archivo; padding: 5px 8px; border-radius: 6px; }
+  .tag--v0 { background: var(--orange-tint); color: var(--orange-deep); }
+  .tag--now { background: var(--green-tint); color: var(--green-deep); }
+  .diff { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
+  .diff li { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr); gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .n { font: italic 800 22px/1.1 Archivo; font-stretch: 75%; color: var(--cobalt); }
+  .was, .is { font-size: 16px; line-height: 1.5; }
+  .was::before, .is::before { display: block; font: 600 12px/1 "Martian Mono", monospace; margin-bottom: 6px; }
+  .was::before { content: "Enne"; color: var(--orange-deep); }
+  .is::before { content: "Praegu"; color: var(--green-deep); }
+  .was s { text-decoration-color: rgba(198,61,8,.5); }
+  .rule { background: var(--cobalt-tint); border-radius: 16px; padding: 28px; margin-top: 36px; }
+  .rule h3 { margin: 0 0 10px; font: 700 22px/1.2 Archivo; }
+  .rule ul { margin: 0; padding-left: 20px; }
+  .rule li { margin: 6px 0; }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  footer a { color: var(--cobalt); }
+  @media (max-width: 760px) {
+    .pair { grid-template-columns: 1fr; }
+    .diff li { grid-template-columns: 28px minmax(0, 1fr); }
+    .is { grid-column: 2; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">AI Dads ülesanne nr 7 · deslop-diff</p>
+    <h1>Esimene versioon nägi hea välja. Ta valetas.</h1>
+    <p class="lead">Vasakul on AI esimene eelvaade 7. detsembrist, paremal praegune live-leht. Kujundus jäi samaks. Välja läks kõik, mis polnud päris: <b>väljamõeldud kuupäev, 9 „avalikku allikat“, millest ühtegi polnud ühendatud, ja graafikud ilma ajaloota.</b></p>
+    <div class="links">
+      <a class="btn btn--o" href="../">Ava live-leht</a>
+      <a class="btn btn--w" href="https://github.com/laruut/trenniradar">Kood GitHubis</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>Avavaade</h2>
+      <p class="sub">Pealkiri peab ütlema päeva otsuse ja tulema ainult andmetest.</p>
+      <div class="pair">
+        <figure><img src="v0-hero.jpg" alt="Esimene versioon: pealkiri ja väljamõeldud lause Spartan Lahti hinnatõusust" loading="lazy"><figcaption><span class="tag tag--v0">7.12</span>„Spartan Lahti hind tõuseb 4 päeva pärast.“ Seda kuupäeva polnud kuskil.</figcaption></figure>
+        <figure><img src="nyyd-hero.jpg" alt="Praegune versioon: pealkiri tänasest ilmast, muutused eilsest" loading="lazy"><figcaption><span class="tag tag--now">12.12</span>Pealkiri tuleb Open-Meteo andmetest, kast näitab, mis eilsest muutus.</figcaption></figure>
+      </div>
+      <h2>Numbrid</h2>
+      <p class="sub">Reegel oli kuni 8 numbrit, igaühel päris võrdlus.</p>
+      <div class="pair">
+        <figure><img src="v0-numbrid.jpg" alt="Esimene versioon: kaheksa kaarti väljamõeldud graafikutega" loading="lazy"><figcaption><span class="tag tag--v0">7.12</span>Kõigil kaartidel graafik, kuigi ajalugu polnud. „Meie ajalugu: 21 päeva“ päeval 0.</figcaption></figure>
+        <figure><img src="nyyd-numbrid.jpg" alt="Praegune versioon: seitse kaarti päris andmetega" loading="lazy"><figcaption><span class="tag tag--now">12.12</span>7 numbrit, igaühel päris võrdlus ja allikas. Tulbad ainult seal, kus andmed on.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0">
+    <div class="wrap">
+      <h2>Mis välja visati</h2>
+      <p class="sub">Kaksteist asja, mis nägid usutavad välja, aga polnud tõsi. Osa oli esimeses versioonis, osa tuli välja alles live-andmetega.</p>
+      <ol class="diff">
+        <li><span class="n">1</span><div class="was">„Spartan Lahti hind tõuseb 4 päeva pärast“, järgmine aste 11.12.</div><div class="is">Kuupäev oli välja mõeldud. Pealkiri ja juhtlõik tulevad nüüd ainult andmetest.</div></li>
+        <li><span class="n">2</span><div class="was">„9 avalikku allikat“ ja „Uuendatud 20:40“.</div><div class="is">Ühendatud oli 0 allikat. Nüüd on 4 päris allikat: Open-Meteo prognoos ja arhiiv, Terviseamet, jooks.ee. Uuendus käib iga tund.</div></li>
+        <li><span class="n">3</span><div class="was">14 nähtavat numbrit (8 kaarti + 3 fakti + 3 varustuse statistikat).</div><div class="is">7 numbrit.</div></li>
+        <li><span class="n">4</span><div class="was">Igal kaardil graafik. SkiErgi joon lame, „eelmisel nädalal samuti“.</div><div class="is">Võltsgraafikud eemaldatud. Tulbad on ainult pika jooksu 7 päeva prognoosil.</div></li>
+        <li><span class="n">5</span><div class="was">„Päris allahindlusi 2/3, meie ajalugu 21 päeva.“</div><div class="is">Ajalugu polnud. Nüüd on võrdlus tavahinnaga.</div></li>
+        <li><span class="n">6</span><div class="was">„Lõpphind koos tarnega.“</div><div class="is">Kahel poel tarne polnud hinnas. Nüüd on eraldi veerg „Tarne“.</div></li>
+        <li><span class="n">7</span><div class="was">2 × 24 kg sangpommi: 252 €.</div><div class="is">119,60 € (hinnavõrdluse madalaim). Ostukorv 1 695 € → 414 €.</div></li>
+        <li><span class="n">8</span><div class="was">„Kattub sinu stardiga“ võistlusel, mis polnud enam sinu start.</div><div class="is">Kattuvus arvutatakse praeguste startide järgi. Leidis päris kattuvuse: Riia maraton päev pärast Tough Vikingut.</div></li>
+        <li><span class="n">9</span><div class="was">Gripikaart: „ootel“, kuigi Terviseamet oli uue nädala avaldanud.</div><div class="is">Parser tunneb uue hooaja lausevormi. 529 juhtu, +80 %, mullu 800. Vana numbrit tänasena ei näidata.</div></li>
+        <li><span class="n">10</span><div class="was">„Telli teavitused“ nupp.</div><div class="is">Tellida polnud kuhugi. Nüüd on päris Telegrami kokkuvõte iga päev 05:05.</div></li>
+        <li><span class="n">11</span><div class="was">„Iga tund“, aga GitHub käivitas töövoo umbes korra päevas.</div><div class="is">Väline äratus (cron-job.org) käivitab päriselt iga tund.</div></li>
+        <li><span class="n">12</span><div class="was">„Õueaken“, „Taper“, „kell 12.15“, „Muutus eilsega“.</div><div class="is">„Jooksuaken“, „Kergendus“, „12:15“, „Mis muutus eilsest“ koos selgitusega.</div></li>
+      </ol>
+      <div class="rule">
+        <h3>Reeglid, mis jäid alles</h3>
+        <ul>
+          <li>Iga number tuleb andmetest. Kui andmeid pole, on kirjas „ootel“, mitte arvatud arv.</li>
+          <li>Ajalugu ja graafik ainult siis, kui ajalugu on päriselt kogunenud.</li>
+          <li>Hind on hinnavõrdluse madalaim ja selle juures on poe link.</li>
+          <li>Ametlik leht on tähtsam kui kolmanda osapoole kalender.</li>
+          <li>Loomulik eesti keel, kellaajad HH:MM, iga mõiste lehel lahti seletatud.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Trenniradar 2026 · <a href="../">live-leht</a> · <a href="https://github.com/laruut/trenniradar">kood</a> · ainult avalik info, eraisikute andmeid ei koguta.</div></footer>
+</body>
+</html>

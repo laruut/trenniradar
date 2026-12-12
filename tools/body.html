@@ -253,7 +253,7 @@
             <li><span class="rows__name">Terviseameti uus gripinädal</span><span class="rows__value">kohe</span></li>
             
           </ul>
-          <p style="margin: var(--s-5) 0 0; color: var(--p-inv-muted); font-size: 15px;">Uuendus käib iga tund. Teavitused tulevad sinu Telegrami botist.</p>
+          <div id="tgJoin"><p style="margin: var(--s-5) 0 0; color: var(--p-inv-muted); font-size: 15px;">Uuendus käib iga tund. Teavitused tulevad sinu Telegrami botist.</p></div>
         </div>
         <div class="span-5 start-8">
           <p class="t-label" style="color:var(--p-inv-muted);margin:0 0 var(--s-3)">Tänane hommikune kokkuvõte</p>
@@ -303,6 +303,11 @@ function render(D) {
   gearR(D.gear);
   sources(D.sources);
   tg(D);
+  if (D.telegram_channel) {
+    const u = esc(D.telegram_channel);
+    $("tgJoin").innerHTML = `<div class="btn-row" style="margin-top: var(--s-6)"><a class="btn btn--primary" href="${u}" target="_blank" rel="noopener">Liitu Telegrami kanaliga</a></div><p style="margin: var(--s-3) 0 0; color: var(--p-inv-muted); font-size: 15px;">Hommikune kokkuvõte iga päev 05:05. Tasuta, lahkumine ühe klikiga.</p>`;
+    document.querySelector(".nav__actions").innerHTML = `<a class="btn btn--primary" href="${u}" target="_blank" rel="noopener">Liitu Telegramis</a>`;
+  }
 }
 
 function day(w) {
