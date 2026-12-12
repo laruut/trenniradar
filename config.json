@@ -62,8 +62,7 @@
       "lat": 59.437,
       "lon": 24.7536,
       "format": "road",
-      "approx": true,
-      "note": "L 10 + 21,1 km, P 42,2 km; 2027 kuupäev esialgne",
+      "note": "L 10 + 21,1 km, P 42,2 km",
       "terrain": "road",
       "goal": true
     }
@@ -270,7 +269,6 @@
       "trip": "öölaev",
       "rel": "Kattub Spartan Lahtiga",
       "st": "ok",
-      "clash": true,
       "url": "https://toughviking.se/",
       "url_kind": "ametlik",
       "price": null
@@ -403,12 +401,12 @@
       "trip": "kodus",
       "rel": "Peaeesmärk: L 11.09 kell 09:00 21,1 km ja kell 14:00 10 km, P 12.09 kell 09:00 42,2 km",
       "mine": true,
-      "approx": "11.–12.09, esialgne",
       "e": "2027-09-12",
       "url": "https://www.jooks.ee/en/tallinn-marathon/42-2",
       "url_kind": "ametlik",
       "price": "10 + 21,1 + 42,2 km kokku 135 € kuni 31.12, siis 160 €",
-      "price_checked": "8.12"
+      "price_checked": "8.12",
+      "st": "ok"
     },
     {
       "id": "tartu-linna-2710",

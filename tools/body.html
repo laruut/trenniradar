@@ -77,7 +77,7 @@
       <div class="nav__item"><a class="nav__link" href="#varustus">Varustus</a></div>
       <div class="nav__item"><a class="nav__link" href="#allikad">Allikad</a></div>
     </nav>
-    <div class="nav__actions"><a class="btn btn--primary" href="#teavitused">Telli teavitused</a></div>
+    <div class="nav__actions"><a class="btn btn--primary" href="#hooaeg">Vaata hooaega</a></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menüü">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
@@ -130,7 +130,7 @@
         <article class="bib" aria-labelledby="bibName">
           <div class="bib__top" id="bibTop">Järgmine start</div>
           <p class="bib__n sport num" id="bibDays">–</p>
-          <p class="bib__unit">päeva stardini</p>
+          <p class="bib__unit" id="bibUnit">päeva stardini</p>
           <p class="bib__name" id="bibName"></p>
           <p class="bib__meta" id="bibMeta"></p>
           <div class="pins" aria-hidden="true"><i></i><i></i></div>
@@ -242,15 +242,16 @@
         <div class="span-6">
           <ul class="rows rows--spec">
             <li><span class="rows__name">Uus või kinnitatud võistlus kaardil</span><span class="rows__value">kohe</span></li>
-            <li><span class="rows__name">Homme hommikul on libe</span><span class="rows__value">õhtul</span></li>
+            <li><span class="rows__name">Hommikune kokkuvõte: jooksuaken, pikk jooks, päevi peaeesmärgini</span><span class="rows__value">iga päev 05:05</span></li>
+            <li><span class="rows__name">Homme hommikul on libe</span><span class="rows__value">kokkuvõttes</span></li>
             <li><span class="rows__name">Pika jooksu parim päev nihkus</span><span class="rows__value">kohe</span></li>
             <li><span class="rows__name">Terviseameti uus gripinädal</span><span class="rows__value">kohe</span></li>
-            <li><span class="rows__name">Ostukorvi hind muutus</span><span class="rows__value">kohe</span></li>
+            
           </ul>
-          <div class="btn-row" style="margin-top: var(--s-6)"><a class="btn btn--primary" href="#teavitused">Telli teavitused</a></div>
+          <p style="margin: var(--s-5) 0 0; color: var(--p-inv-muted); font-size: 15px;">Uuendus käib iga tund. Teavitused tulevad sinu Telegrami botist.</p>
         </div>
         <div class="span-5 start-8">
-          <p class="t-label" style="color:var(--p-inv-muted);margin:0 0 var(--s-3)">Näide, kuidas teavitus välja näeb</p>
+          <p class="t-label" style="color:var(--p-inv-muted);margin:0 0 var(--s-3)">Tänane hommikune kokkuvõte</p>
           <div class="tg" id="tgDemo" aria-label="Näide teavitusest"></div>
         </div>
       </div>
@@ -296,7 +297,7 @@ function render(D) {
   races(D.events.list);
   gearR(D.gear);
   sources(D.sources);
-  tg(D.changes);
+  tg(D);
 }
 
 function day(w) {
@@ -331,6 +332,7 @@ function cards(D, S) {
   const ns = p.next_start, gl = p.goal || ns;
   $("bibTop").textContent = gl.id === ns.id ? "Järgmine start" : "Peaeesmärk";
   $("bibDays").textContent = gl.days;
+  $("bibUnit").textContent = gl.id === ns.id ? "päeva stardini" : "päeva peaeesmärgini";
   $("bibName").textContent = gl.name;
   $("bibMeta").innerHTML = `${esc(dmy(gl.date))}${gl.end ? "–" + esc(dmy(gl.end)) : ""}${gl.approx ? " (esialgne)" : ""} · ${gl.weeks} nädalat<br>${gl.id === ns.id ? "" : "Enne seda " + esc(ns.name) + ", " + ns.days + " p<br>"}<span class="bib__ticket">Faas: ${esc(p.current)}</span>`;
   const out = [];
@@ -341,7 +343,7 @@ function cards(D, S) {
   out.push(card("ilm", "Libeduse risk" + S, lvl(iz.level) + (iz.first != null ? " kl " + hm(iz.first) : ""),
     `Eile ${esc(w.ice_yesterday.level)}. <span class="muted">Homme hommikul ${esc(w.ice_tomorrow_am.level)}.</span>`, "Open-Meteo, teepinna temperatuur"));
   const lr = w.longrun, b = lr.best;
-  const bars = `<div class="bars" aria-hidden="true">${lr.days.map(d => `<span class="${b && d.date === b.date ? "is-best" : ""}" style="height:${Math.max(4, d.score || 0) * .44}px"></span>`).join("")}</div><div class="bars-l" aria-hidden="true">${lr.days.map(d => `<span>${esc(d.label.split(" ")[0].replace("täna", "T").replace("homme", "H"))}</span>`).join("")}</div>`;
+  const bars = `<div class="bars" aria-hidden="true">${lr.days.map(d => `<span class="${b && d.date === b.date ? "is-best" : ""}" style="height:${Math.max(4, d.score || 0) * .44}px"></span>`).join("")}</div><div class="bars-l" aria-hidden="true">${lr.days.map(d => `<span>${"ETKNRLP"[(new Date(d.date + "T12:00").getDay() + 6) % 7]}</span>`).join("")}</div>`;
   out.push(card("ilm", "Pikk jooks, parim aeg" + S, b ? esc(b.label) : "pole",
     b ? `Kell ${hm(b.from)}–${hm(b.to)}, tuulekülm ${num(b.feels)}&nbsp;°C. <span class="muted">Teine parim ${esc(lr.second ? lr.second.label : "–")}.</span>` : "Järgmise 7 päeva jooksul pole kuiva valget akent.", "Open-Meteo, 7 päeva", bars));
   if (f && !f.pending) {
@@ -355,7 +357,7 @@ function cards(D, S) {
     `${ev.clashes} kattub sinu stardiga. <span class="muted">${ev.tips} sobivad tühja kohta.</span>`, "Ametlikud lehed, kontrollitud 8.12"));
   const known = G.history_days;
   out.push(card("raha", "Ostukorv", eur(G.basket),
-    `${G.basket_week != null ? (G.basket - G.basket_week <= 0 ? eur(G.basket_week - G.basket) + " odavam kui nädal tagasi." : eur(G.basket - G.basket_week) + " kallim kui nädal tagasi.") : "Hinnaajalugu: päev " + known + "/30, nädala võrdlus alates " + dmy(new Date(Date.parse(D.generated) + (7 - known + 1) * 864e5).toISOString().slice(0, 10)) + "."} <span class="muted">Tarne lisandub ${G.ship_missing} tootele${G.unpriced ? ", " + G.unpriced + " hind puudub" : ""}.</span>`, "Poodide lehed, kontrollitud 7.12"));
+    `${G.basket_regular && G.basket_regular > G.basket ? eur(G.basket_regular - G.basket) + " alla tavahinna (" + eur(G.basket_regular) + ")." : "Tavahinnaga sama."} <span class="muted">Tarne lisandub ${G.ship_missing} tootele${G.unpriced ? ", " + G.unpriced + " hind puudub" : ""}.</span>`, "Poodide lehed, kontrollitud 7.12"));
   $("cards").insertAdjacentHTML("beforeend", out.join(""));
 }
 
@@ -429,17 +431,20 @@ function gearR(G) {
     return `<tr${r.skip ? ' class="is-skip"' : ""}><td class="item">${esc(r.item)}<small>${esc(sub)}</small></td><td>${esc(r.shop || "—")}</td><td class="r">${r.skip ? "—" : price}</td><td class="ship">${esc(ship)}</td><td class="r">${wk}</td><td><span class="sig sig--${sig[0]}">${esc(label)}</span></td></tr>`; }).join("");
   const own = (G.owned || []).map(o => o.item + (o.what ? " (" + o.what + ")" : "")).join(", ");
   $("gearOwned").innerHTML = own ? `<b>Juba olemas:</b> ${esc(own)}.` : "";
-  $("gearNote").textContent = `Hinnad kontrollitud 7.12.2026 poodide lehtedelt. Hinnaajalugu on kogunenud ${G.history_days} päeva; nädala muutus ja 30 päeva madalaim tulevad nähtavale, kui ajalugu on piisav.`;
+  $("gearNote").textContent = `Hinnad on käsitsi kontrollitud 7.12.2026 poodide lehtedelt. Automaatne hinnajälgimine tuleb hiljem, seni nädala muutust ei näidata.`;
 }
 
 function sources(src) {
-  $("srcRows").innerHTML = src.map(s => `<li class="src-row"><span class="rows__name"><span class="dot${s.ok ? "" : " dot--late"}" aria-hidden="true"></span>${esc(s.name)}</span><span class="mono muted">${esc(s.type)}</span><span class="mono num">${esc(s.ok ? s.at.slice(11) : "viga")}</span></li>`).join("");
+  $("srcRows").innerHTML = src.map(s => `<li class="src-row"><span class="rows__name"><span class="dot${s.ok ? "" : " dot--late"}" aria-hidden="true"></span>${esc(s.name)}</span><span class="mono muted">${esc(s.type)}</span><span class="mono num">${esc(!s.ok ? "viga" : s.note === "manual" ? "—" : s.at.slice(11))}</span></li>`).join("");
 }
 
-function tg(changes) {
-  const msgs = changes.length ? changes.slice(0, 3) : [{ text: "Eilsega võrreldes muutusi pole." }];
+function tg(D) {
+  const g = new Date(D.generated), p = D.phase || {}, gl = p.goal;
+  const lines = [`☀️ Trenniradar · ${"PETKNRL"[g.getDay()]} ${String(g.getDate()).padStart(2, "0")}.${String(g.getMonth() + 1).padStart(2, "0")}`, "", D.hero.h1, D.hero.lead];
+  if (gl) lines.push(`${gl.name}: ${gl.days} päeva. Faas: ${p.current}.`);
+  if (D.changes.length) lines.push("", "Mis muutus eilsest:", ...D.changes.slice(0, 3).map(c => "• " + c.text));
   $("tgDemo").innerHTML = `<div class="tg__head"><span class="mark mark--initial" aria-hidden="true" style="background:var(--orange);color:var(--ink)">T</span><span><b>Trenniradar</b><span class="muted"> · bot</span></span></div>` +
-    msgs.map(c => `<div class="tg__msg"><p>${esc(c.text)}</p><span class="tg__time mono">08:17</span></div>`).join("");
+    `<div class="tg__msg"><p style="white-space:pre-line">${esc(lines.join("\n"))}</p><span class="tg__time mono">05:05</span></div>`;
 }
 
 function start() {

@@ -389,22 +389,37 @@ def find_flu_pdf():
 
 
 def parse_flu(text):
-    t = re.sub(r"[ \t ]+", " ", text)
-    m = re.search(r"(\d{1,2})\.\s*nädalal\s+registreeriti\s+([\d ]+?)\s*gripijuhtu", t)
-    if not m:
-        raise ValueError("gripijuhtude rida puudub")
-    week, cases = int(m.group(1)), int(m.group(2).replace(" ", ""))
+    t = re.sub(r"[ \t\u00a0\u202f]+", " ", text)
+    m = re.search(r"(\d{1,2})\.\s*nädalal\s+registreeriti\s+([\d ]+?)\s*gripijuhtu", t)  # 2025/26 vorm
+    week = int(m.group(1)) if m else None
+    if not m:  # 2026/27 vorm: "Nädala jooksul registreeriti 529 gripijuhtu, mida on 80,0% võrra rohkem ..."
+        m = re.search(r"registreeriti\s+([\d ]+?)\s*gripijuhtu", t)
+        if not m:
+            raise ValueError("gripijuhtude rida puudub")
+    cases = int(m.groups()[-1].replace(" ", ""))
     tail = t[m.end():m.end() + 400]
     change = None
-    c = re.search(r"(juurdekasv|kasvas|suurenes|vähenes|langes)[^%]{0,80}?(\d+(?:[,.]\d+)?)\s*%", tail)
+    c = re.search(r"(\d+(?:[,.]\d+)?)\s*%\s*võrra\s+(rohkem|vähem)", tail)
     if c:
-        v = float(c.group(2).replace(",", "."))
-        change = -v if c.group(1) in ("vähenes", "langes") else v
+        v = float(c.group(1).replace(",", "."))
+        change = -v if c.group(2) == "vähem" else v
+    else:
+        c = re.search(r"(juurdekasv|kasvas|suurenes|vähenes|langes)[^%]{0,80}?(\d+(?:[,.]\d+)?)\s*%", tail)
+        if c:
+            v = float(c.group(2).replace(",", "."))
+            change = -v if c.group(1) in ("vähenes", "langes") else v
+    per = re.search(r"perioodi:?\s*(\d{2})\.(\d{2})\.(\d{4})", t)
     d = re.search(r"seisuga (\d{2})\.(\d{2})\.(\d{4})", t)
-    year = int(d.group(3)) if d else TODAY.year
-    if d and week >= 40 and int(d.group(2)) <= 2:
-        year -= 1
-    return {"year": year, "week": week, "cases": cases, "change": change,
+    if per:
+        y, w, _ = dt.date(int(per.group(3)), int(per.group(2)), int(per.group(1))).isocalendar()
+        week, year = week or w, y
+    else:
+        year = int(d.group(3)) if d else TODAY.year
+        if d and week and week >= 40 and int(d.group(2)) <= 2:
+            year -= 1
+    if not week:
+        raise ValueError("nädal puudub")
+    return {"year": year, "week": week, "cases": cases, "change": round(change, 1) if change is not None else None,
             "date": f"{d.group(1)}.{d.group(2)}.{d.group(3)}" if d else None}
 
 
@@ -461,9 +476,14 @@ def phase():
 
 # ---------------------------------------------------------------- races and gear
 def events():
-    ev = [e for e in CFG["events"] if e.get("e", e["d"]) >= TODAY.isoformat() or e.get("approx")]
+    ev = [dict(e) for e in CFG["events"] if e.get("e", e["d"]) >= TODAY.isoformat() or e.get("approx")]
+    mine = [(dt.date.fromisoformat(e["d"]), dt.date.fromisoformat(e.get("e", e["d"]))) for e in ev if e.get("mine")]
+    for e in ev:  # kattuvus arvutatakse praeguste startide pealt, mitte käsitsi
+        if not e.get("mine") and e.get("approx") != "kuupäev puudub":
+            a, b = dt.date.fromisoformat(e["d"]), dt.date.fromisoformat(e.get("e", e["d"]))
+            e["clash"] = any(a <= m1 + dt.timedelta(days=2) and b >= m0 - dt.timedelta(days=2) for m0, m1 in mine)
     alts = [e for e in ev if not e.get("mine")]
-    mark("Võistlused, ametlikud lehed", "käsitsi 8.12", True, "kraapijad tulevad järgmises etapis")
+    mark("Võistlused, ametlikud lehed", "käsitsi 8.12", True, "manual")
     return {"list": ev, "alts": len(alts), "clashes": sum(1 for e in ev if e.get("clash")), "tips": sum(1 for e in ev if e.get("tip"))}
 
 
@@ -487,8 +507,9 @@ def gear():
     priced = [g for g in CFG["gear"] if g.get("price") is not None and not g.get("skip")]
     total = round(sum(g["price"] for g in priced), 2)
     base_total = round(sum(base.get(g["id"], 0) for g in priced), 2) if base else None
-    mark("Poodide hinnad", "käsitsi 7.12", True, "poekraapijad järgmises etapis")
-    return {"rows": rows, "owned": CFG.get("owned", []), "basket": total, "basket_week": base_total, "history_days": len(dates),
+    mark("Poodide hinnad", "käsitsi 7.12", True, "manual")
+    regular = round(sum((g.get("regular") or g["price"]) for g in CFG["gear"] if g.get("price") is not None and not g.get("skip")), 2)
+    return {"rows": rows, "owned": CFG.get("owned", []), "basket": total, "basket_regular": regular, "basket_week": base_total, "history_days": len(dates),
             "unpriced": sum(1 for g in CFG["gear"] if g.get("price") is None and not g.get("skip")),
             "ship_missing": sum(1 for g in priced if not g.get("ship_included"))}
 
