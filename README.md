@@ -1,6 +1,6 @@
 # Trenniradar
 
-Live: https://laruut.github.io/trenniradar/ · Deslop-diff: https://laruut.github.io/trenniradar/deslop/
+Live: https://laruut.github.io/trenniradar/ · Deslop-diff: https://laruut.github.io/trenniradar/deslop/ · Telegram: https://t.me/trenniradar
 
 Iseuuenev spordi-dashboard Tallinna jooksjale ja HYROX-i sportlasele. AI Dads ülesanne nr 7.
 
