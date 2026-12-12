@@ -654,7 +654,7 @@ def gear():
     total = round(sum(r["price"] for r in priced), 2)
     alt = round(sum(r.get("regular") or r.get("alt") or r["price"] for r in priced), 2)
     sum_of = lambda h: round(sum(h[r["id"]] for r in priced), 2) if h and all(r["id"] in h for r in priced) else None
-    return {"rows": rows, "owned": CFG.get("owned", []), "not_buying": CFG.get("not_buying", []), "basket": total, "basket_regular": alt,
+    return {"rows": rows, "scraped": True, "owned": CFG.get("owned", []), "not_buying": CFG.get("not_buying", []), "basket": total, "basket_regular": alt,
             "basket_yday": sum_of(yd), "basket_week": sum_of(wk), "history_days": len(hist),
             "unpriced": sum(1 for r in rows if r.get("price") is None and not r.get("skip")),
             "ship_missing": sum(1 for r in priced if not r.get("ship_included"))}
@@ -698,7 +698,7 @@ def changes(cur, prev):
     if it["level"] != "madal" and (prev.get("weather", {}).get("ice_tomorrow_am") or {}).get("level") == "madal":
         out.append({"cat": "ilm", "text": "Homme hommikul on kõnniteed libedad"})
     g, pg = cur["gear"], prev.get("gear") or {}
-    if pg.get("basket") and abs(g["basket"] - pg["basket"]) >= 1:
+    if pg.get("basket") and pg.get("scraped") and abs(g["basket"] - pg["basket"]) >= 1:  # käsitsi hindadega võrrelda pole aus
         d = g["basket"] - pg["basket"]
         out.append({"cat": "raha", "text": f"Ostukorv {'odavnes' if d < 0 else 'kallines'} {abs(d):.0f} €".replace(".", ",")})
     if cur["phase"]["current"] != (prev.get("phase") or {}).get("current"):
