@@ -90,24 +90,25 @@
       <p class="sub">Kaksteist asja, mis nägid usutavad välja, aga polnud tõsi. Osa oli esimeses versioonis, osa tuli välja alles live-andmetega.</p>
       <ol class="diff">
         <li><span class="n">1</span><div class="was">„Spartan Lahti hind tõuseb 4 päeva pärast“, järgmine aste 11.12.</div><div class="is">Kuupäev oli välja mõeldud. Pealkiri ja juhtlõik tulevad nüüd ainult andmetest.</div></li>
-        <li><span class="n">2</span><div class="was">„9 avalikku allikat“ ja „Uuendatud 20:40“.</div><div class="is">Ühendatud oli 0 allikat. Nüüd on 4 päris allikat: Open-Meteo prognoos ja arhiiv, Terviseamet, jooks.ee. Uuendus käib iga tund.</div></li>
+        <li><span class="n">2</span><div class="was">„9 avalikku allikat“ ja „Uuendatud 20:40“.</div><div class="is">Ühendatud oli 0 allikat. Nüüd on 7 päris allikat: Open-Meteo prognoos ja arhiiv, Terviseamet, jooks.ee, hinnavaatlus.ee, varuste.net ja võistluste ametlikud lehed. Uuendus käib iga tund.</div></li>
         <li><span class="n">3</span><div class="was">14 nähtavat numbrit (8 kaarti + 3 fakti + 3 varustuse statistikat).</div><div class="is">7 numbrit.</div></li>
         <li><span class="n">4</span><div class="was">Igal kaardil graafik. SkiErgi joon lame, „eelmisel nädalal samuti“.</div><div class="is">Võltsgraafikud eemaldatud. Tulbad on ainult pika jooksu 7 päeva prognoosil.</div></li>
-        <li><span class="n">5</span><div class="was">„Päris allahindlusi 2/3, meie ajalugu 21 päeva.“</div><div class="is">Ajalugu polnud. Nüüd on võrdlus tavahinnaga.</div></li>
+        <li><span class="n">5</span><div class="was">„Päris allahindlusi 2/3, meie ajalugu 21 päeva.“</div><div class="is">Ajalugu polnud. Nüüd on võrdlus tavahinna või järgmise poega ja eilsega.</div></li>
         <li><span class="n">6</span><div class="was">„Lõpphind koos tarnega.“</div><div class="is">Kahel poel tarne polnud hinnas. Nüüd on eraldi veerg „Tarne“.</div></li>
-        <li><span class="n">7</span><div class="was">2 × 24 kg sangpommi: 252 €.</div><div class="is">119,60 € (hinnavõrdluse madalaim). Ostukorv 1 695 € → 414 €.</div></li>
+        <li><span class="n">7</span><div class="was">2 × 24 kg sangpommi: 252 €.</div><div class="is">2 × 67,97 € (hinnavaatlus.ee madalaim, loetakse iga tund). Ostukorv 1 695 € → 394 €.</div></li>
         <li><span class="n">8</span><div class="was">„Kattub sinu stardiga“ võistlusel, mis polnud enam sinu start.</div><div class="is">Kattuvus arvutatakse praeguste startide järgi. Leidis päris kattuvuse: Riia maraton päev pärast Tough Vikingut.</div></li>
         <li><span class="n">9</span><div class="was">Gripikaart: „ootel“, kuigi Terviseamet oli uue nädala avaldanud.</div><div class="is">Parser tunneb uue hooaja lausevormi. 529 juhtu, +80 %, mullu 800. Vana numbrit tänasena ei näidata.</div></li>
         <li><span class="n">10</span><div class="was">„Telli teavitused“ nupp.</div><div class="is">Tellida polnud kuhugi. Nüüd on päris Telegrami kokkuvõte iga päev 05:05.</div></li>
-        <li><span class="n">11</span><div class="was">„Iga tund“, aga GitHub käivitas töövoo umbes korra päevas.</div><div class="is">Väline äratus (cron-job.org) käivitab päriselt iga tund.</div></li>
+        <li><span class="n">11</span><div class="was">„Iga tund“, aga GitHub käivitas töövoo umbes korra päevas. Ka väline äratus jäi tegelikult vait.</div><div class="is">Töövoog käivitab ennast ise uuesti ja uuendab iga tunni 5. minutil. Lehel on hoiatus, kui andmed on üle 2,5 h vanad.</div></li>
         <li><span class="n">12</span><div class="was">„Õueaken“, „Taper“, „kell 12.15“, „Muutus eilsega“.</div><div class="is">„Jooksuaken“, „Kergendus“, „12:15“, „Mis muutus eilsest“ koos selgitusega.</div></li>
+        <li><span class="n">13</span><div class="was">Poehinnad olid käsitsi kopeeritud („kontrollitud 12.12“).</div><div class="is">Skript loeb hinnad iga tund hinnavaatlus.ee-st ja varuste.net-ist. Võistluste ametlikud lehed kontrollitakse iga päev.</div></li>
       </ol>
       <div class="rule">
         <h3>Reeglid, mis jäid alles</h3>
         <ul>
           <li>Iga number tuleb andmetest. Kui andmeid pole, on kirjas „ootel“, mitte arvatud arv.</li>
           <li>Ajalugu ja graafik ainult siis, kui ajalugu on päriselt kogunenud.</li>
-          <li>Hind on hinnavõrdluse madalaim ja selle juures on poe link.</li>
+          <li>Hind on hinnavõrdluse madalaim, skript loeb selle ise, ja selle juures on poe link.</li>
           <li>Ametlik leht on tähtsam kui kolmanda osapoole kalender.</li>
           <li>Loomulik eesti keel, kellaajad HH:MM, iga mõiste lehel lahti seletatud.</li>
         </ul>
