@@ -174,7 +174,7 @@
         <h2 id="voistlused-h">Võistluskaart 2027. <span class="muted">Sinu stardid ja sama formaadi alternatiivid naabermaades.</span></h2>
       </div>
       <div class="map">
-        <svg class="map__svg" id="mapSvg" viewBox="0 0 1200 380" role="img" aria-label="Võistluskaart detsembrist 2026 oktoobrini 2027 formaatide kaupa."></svg>
+        <svg class="map__svg" id="mapSvg" viewBox="0 0 1200 330" role="img" aria-label="Võistluskaart detsembrist 2026 oktoobrini 2027 formaatide kaupa."></svg>
         <ul class="map__key">
           <li><span class="dk dk--mine"></span>Sinu start</li>
           <li><span class="dk dk--alt"></span>Sama formaat mujal</li>
@@ -185,7 +185,7 @@
       <div class="chips" role="group" aria-label="Filtreeri formaadi järgi" id="chips"></div>
       <ul class="evs" id="evList"></ul>
       <button type="button" class="btn btn--secondary more" id="moreBtn">Näita kõiki</button>
-      <p class="brand-note"><b>Red Bull ja Monster Energy.</b> Red Bullilt sobivad Wings for Life World Run (9.05.2027, äpiga kasvõi Tallinnas) ja Red Bull 400 Lahtis, kuid viimase 2027. aasta kuupäeva veel ei leidnud. Monster Energy jooksu-, HYROX-i ega takistusjooksuüritusi ei korralda, seega neid kaardil pole.</p>
+
     </div>
   </section>
 
@@ -196,7 +196,7 @@
       </div>
       <div class="gear-wrap">
         <table class="gear">
-          <thead><tr><th scope="col">Toode</th><th scope="col">Pood</th><th scope="col" class="r">Hind</th><th scope="col">Tarne</th><th scope="col" class="r">Nädalaga</th><th scope="col">Signaal</th></tr></thead>
+          <thead><tr><th scope="col">Toode</th><th scope="col">Pood</th><th scope="col" class="r">Hind</th><th scope="col">Tarne</th><th scope="col">Signaal</th></tr></thead>
           <tbody id="gearBody"></tbody>
         </table>
       </div>
@@ -266,7 +266,7 @@
 <script type="application/json" id="seed">__SEED__</script>
 <script>
 {
-const FMT = { hyrox:"HYROX", ocr:"Takistusjooks", trail:"Trail", road:"Maantee", rb:"Red Bull" };
+const FMT = { hyrox:"HYROX", ocr:"Takistusjooks", trail:"Trail", road:"Maantee" };
 const SIG = { buy:["buy","Osta"], wait:["wait","Oota"], used:["used","Vaata kasutatut"], buy_here:["buy","Osta siit, mitte Lätist"], no:["no","Ära osta"] };
 const NS = "http://www.w3.org/2000/svg";
 const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
@@ -340,7 +340,7 @@ function cards(D, S) {
   out.push(card("ilm", "Jooksuaken täna" + S, t ? mins(t.minutes) : "pole",
     `${t ? "Kell " + hm(t.from) + "–" + hm(t.to) + (w.ahead && w.ahead.from > t.from ? ", alles " + mins(w.ahead.minutes) : "") + ". " : ""}<span class="muted">Eile ${y ? mins(y.minutes) : "polnud"}. Päeva pikkus ${mins(w.daylight.minutes)}.</span>`, "Open-Meteo"));
   const iz = w.ice, lvl = s => s.charAt(0).toUpperCase() + s.slice(1);
-  out.push(card("ilm", "Libeduse risk" + S, lvl(iz.level) + (iz.first != null ? " kl " + hm(iz.first) : ""),
+  out.push(card("ilm", "Libeduse risk" + S, lvl(iz.level) + (iz.first == null ? "" : iz.hours >= 17 ? " terve päev" : " kl " + hm(iz.first)),
     `Eile ${esc(w.ice_yesterday.level)}. <span class="muted">Homme hommikul ${esc(w.ice_tomorrow_am.level)}.</span>`, "Open-Meteo, teepinna temperatuur"));
   const lr = w.longrun, b = lr.best;
   const bars = `<div class="bars" aria-hidden="true">${lr.days.map(d => `<span class="${b && d.date === b.date ? "is-best" : ""}" style="height:${Math.max(4, d.score || 0) * .44}px"></span>`).join("")}</div><div class="bars-l" aria-hidden="true">${lr.days.map(d => `<span>${"ETKNRLP"[(new Date(d.date + "T12:00").getDay() + 6) % 7]}</span>`).join("")}</div>`;
@@ -353,8 +353,17 @@ function cards(D, S) {
   } else {
     out.push(card("ilm", "Gripp Eestis", "ootel", `Selle hooaja nädalaülevaadet pole veel avaldatud.${f && f.last ? ' <span class="muted">Viimane: ' + esc(f.last) + '.</span>' : ""}`, "Terviseamet, kontrollib iga tund"));
   }
-  out.push(card("start", "Sama formaati mujal", ev.alts + " võistlust",
-    `${ev.clashes} kattub sinu stardiga. <span class="muted">${ev.tips} sobivad tühja kohta.</span>`, "Ametlikud lehed, kontrollitud 8.12"));
+  const fe = D.fees;
+  if (fe) {
+    const up = fe.next_total > fe.total;
+    out.push(card("start", `${esc(fe.name)}, 3 starti`, eur(fe.total),
+      up ? `Veel <b>${fe.days_left} päeva</b>, alates ${esc(dmy(new Date(Date.parse(fe.until + "T12:00") + 864e5).toISOString().slice(0, 10)))} ${eur(fe.next_total)} (+${eur(fe.next_total - fe.total)}). <span class="muted">${fe.parts.map(p => esc(p.label) + " " + p.now + "\u00a0€").join(", ")}.</span>`
+         : `Hind püsib kuni ${esc(dmy(fe.until))}. <span class="muted">${fe.parts.map(p => esc(p.label) + " " + p.now + "\u00a0€").join(", ")}.</span>`,
+      "jooks.ee osalustasud"));
+  } else {
+    out.push(card("start", "Sama formaati mujal", ev.alts + " võistlust",
+      `${ev.clashes} kattub sinu stardiga. <span class="muted">${ev.tips} sobivad tühja kohta.</span>`, "Ametlikud lehed, kontrollitud 8.12"));
+  }
   const known = G.history_days;
   out.push(card("raha", "Ostukorv", eur(G.basket),
     `${G.basket_regular && G.basket_regular > G.basket ? eur(G.basket_regular - G.basket) + " alla tavahinna (" + eur(G.basket_regular) + ")." : "Tavahinnaga sama."} <span class="muted">Tarne lisandub ${G.ship_missing} tootele${G.unpriced ? ", " + G.unpriced + " hind puudub" : ""}.</span>`, "Poodide lehed, kontrollitud 7.12"));
@@ -379,7 +388,7 @@ function season(D, S) {
   $("climNote").textContent = `Võistluspäeva ilm: ${yrs} aasta keskmine ±3 päeva, Open-Meteo arhiiv.` + (D.sample ? " Eelvaates näidis." : "");
 }
 
-const lanes = ["hyrox", "ocr", "trail", "road", "rb"];
+const lanes = ["hyrox", "ocr", "trail", "road"];
 function races(EV) {
   const TODAY = new Date();
   const svg = $("mapSvg"), W = 1200, L = 132, R = 16, T = 40, LH = 62;
@@ -428,9 +437,10 @@ function gearR(G) {
     const ship = r.skip || r.price == null ? "" : r.ship_included ? (r.pickup ? "järele Tallinnas" : "hinnas") : "lisandub";
     const wk = r.week_change == null ? "—" : (r.week_change < 0 ? `<span class="down">${eur2(r.week_change)}</span>` : r.week_change > 0 ? `<span class="up">+${eur2(r.week_change)}</span>` : "0 €");
     const sub = r.sub + (r.regular ? `, tavahind ${eur2(r.regular)}` : "");
-    return `<tr${r.skip ? ' class="is-skip"' : ""}><td class="item">${esc(r.item)}<small>${esc(sub)}</small></td><td>${esc(r.shop || "—")}</td><td class="r">${r.skip ? "—" : price}</td><td class="ship">${esc(ship)}</td><td class="r">${wk}</td><td><span class="sig sig--${sig[0]}">${esc(label)}</span></td></tr>`; }).join("");
+    return `<tr${r.skip ? ' class="is-skip"' : ""}><td class="item">${esc(r.item)}<small>${esc(sub)}</small></td><td>${esc(r.shop || "—")}</td><td class="r">${r.skip ? "—" : price}</td><td class="ship">${esc(ship)}</td><td><span class="sig sig--${sig[0]}">${esc(label)}</span></td></tr>`; }).join("");
   const own = (G.owned || []).map(o => o.item + (o.what ? " (" + o.what + ")" : "")).join(", ");
-  $("gearOwned").innerHTML = own ? `<b>Juba olemas:</b> ${esc(own)}.` : "";
+  const nb = (G.not_buying || []).join(", ");
+  $("gearOwned").innerHTML = (own ? `<b>Juba olemas:</b> ${esc(own)}.` : "") + (nb ? `<br><b>Ära osta:</b> ${esc(nb)}.` : "");
   $("gearNote").textContent = `Hinnad on käsitsi kontrollitud 7.12.2026 poodide lehtedelt. Automaatne hinnajälgimine tuleb hiljem, seni nädala muutust ei näidata.`;
 }
 

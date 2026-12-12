@@ -9,6 +9,7 @@ curated race list and gear prices in config.json. Runs hourly in GitHub Actions.
   python fetch.py --now 2026-12-08T12:00
 """
 import datetime as dt
+import html as htmlmod
 import json
 import os
 import re
@@ -423,6 +424,55 @@ def parse_flu(text):
             "date": f"{d.group(1)}.{d.group(2)}.{d.group(3)}" if d else None}
 
 
+# ---------------------------------------------------------------- race entry fees (jooks.ee)
+def parse_fees(html):
+    """Osalustasude tabel jooks.ee lehelt: kuupäevavahemike lõpud ja eurosummad samas järjekorras."""
+    t = htmlmod.unescape(re.sub(r"<[^>]+>", " ", html)).replace("\u00a0", " ")
+    t = re.sub(r"\s+", " ", t)
+    m = re.search(r"(ENTRY FEES?|PARTICIPATION FEES?|OSAVÕTUTASU|OSALUSTASU)", t, re.I)
+    if not m:
+        raise ValueError("tasude tabel puudub")
+    sec = t[m.end():m.end() + 900]
+    stop = re.search(r"(discount|soodus|allahindl)", sec, re.I)
+    if stop:
+        sec = sec[:stop.start()]
+    ends = re.findall(r"\d{1,2}\.\s?\d{1,2}\.?(?:\s?\d{4})?\s*[-–]\s*(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4})", sec)
+    amounts = [int(a or b) for a, b in re.findall(r"(\d{2,3})\s*€|€\s*(\d{2,3})", sec)]
+    if not ends or len(amounts) < len(ends):
+        raise ValueError(f"tabel ei klapi ({len(ends)} vahemikku, {len(amounts)} summat)")
+    return [[f"{y}-{int(mo):02d}-{int(d):02d}", a] for (d, mo, y), a in zip(ends, amounts)]
+
+
+def fees():
+    F = CFG.get("fees")
+    if not F:
+        return None
+    live, parts = 0, []
+    for part in F["parts"]:
+        tiers = part["tiers"]
+        if not OFFLINE:
+            try:
+                got = parse_fees(http(part["url"]))
+                if got and got[-1][0] >= TODAY.isoformat():
+                    tiers, live = got, live + 1
+            except Exception as e:
+                print("tasud", part["id"], e, file=sys.stderr)
+        now = next(((d, a) for d, a in tiers if d >= TODAY.isoformat()), None)
+        nxt = next(((d, a) for d, a in tiers if now and d > now[0]), None)
+        parts.append({"id": part["id"], "label": part["label"], "now": now[1] if now else None,
+                      "until": now[0] if now else None, "next": nxt[1] if nxt else None})
+    if any(p["now"] is None for p in parts):
+        mark("jooks.ee osalustasud", "kraabitud", False, "registreerimine läbi")
+        return None
+    until = min(p["until"] for p in parts)
+    total = sum(p["now"] for p in parts)
+    nxt_total = sum(p["next"] if p["until"] == until and p["next"] else p["now"] for p in parts)
+    mark("jooks.ee osalustasud", "kraabitud leht", live == len(F["parts"]) or OFFLINE,
+         "" if live == len(F["parts"]) else f"{len(F['parts']) - live} lehte vahemälust")
+    return {"name": F["name"], "note": F["note"], "total": total, "until": until, "next_total": nxt_total,
+            "days_left": (dt.date.fromisoformat(until) - TODAY).days, "parts": parts}
+
+
 # ---------------------------------------------------------------- training phase
 def phase():
     starts = sorted([s for s in CFG["starts"] if not s.get("candidate")], key=lambda s: s["date"])
@@ -509,7 +559,7 @@ def gear():
     base_total = round(sum(base.get(g["id"], 0) for g in priced), 2) if base else None
     mark("Poodide hinnad", "käsitsi 7.12", True, "manual")
     regular = round(sum((g.get("regular") or g["price"]) for g in CFG["gear"] if g.get("price") is not None and not g.get("skip")), 2)
-    return {"rows": rows, "owned": CFG.get("owned", []), "basket": total, "basket_regular": regular, "basket_week": base_total, "history_days": len(dates),
+    return {"rows": rows, "owned": CFG.get("owned", []), "not_buying": CFG.get("not_buying", []), "basket": total, "basket_regular": regular, "basket_week": base_total, "history_days": len(dates),
             "unpriced": sum(1 for g in CFG["gear"] if g.get("price") is None and not g.get("skip")),
             "ship_missing": sum(1 for g in priced if not g.get("ship_included"))}
 
@@ -519,6 +569,11 @@ def changes(cur, prev):
     if not prev:
         return []
     out = []
+    cf, pf = cur.get("fees") or {}, prev.get("fees") or {}
+    if cf and pf and cf.get("total") != pf.get("total"):
+        out.append({"cat": "start", "text": f"{cf['name']}: osalustasu {pf['total']} € → {cf['total']} €"})
+    elif cf and cf.get("days_left") in (14, 7, 3, 1) and cf["next_total"] > cf["total"]:
+        out.append({"cat": "start", "text": f"{cf['name']}: {cf['total']} € veel {cf['days_left']} päeva, siis {cf['next_total']} €"})
     pe = {e["id"]: e for e in prev.get("events", {}).get("list", [])}
     ce = {e["id"]: e for e in cur["events"]["list"]}
     for k, e in ce.items():
@@ -572,7 +627,7 @@ def hero(cur):
         h1 = "Täna jookse lindil"
         lead = ["Valgel ajal pole kuiva ja ohutut tundi."]
     if ice["first"] is not None:
-        lead.append(f"Kõnniteed lähevad libedaks kell {hm(ice['first'])}.")
+        lead.append("Kõnniteed on terve päeva libedad." if ice.get("hours", 0) >= 17 else f"Kõnniteed lähevad libedaks kell {hm(ice['first'])}.")
     lr = w["longrun"]["best"]
     if lr:
         lead.append(f"Pikaks jooksuks on nädala parim aeg {lr['label']} kell {hm(lr['from'])}–{hm(lr['to'])}.")
@@ -602,6 +657,7 @@ def main():
     cur["phase"] = phase()
     cur["events"] = events()
     cur["gear"] = gear()
+    cur["fees"] = fees()
     hist_dir = DATA / "history"
     yday = sorted([p for p in hist_dir.glob("*.json") if p.stem < TODAY.isoformat()]) if hist_dir.exists() else []
     base = load(yday[-1], {}) if yday else {}
@@ -640,6 +696,9 @@ def digest(cur, new):
     g = ph.get("goal")
     if g:
         lines.append(f"{g['name']}: {g['days']} päeva. Faas: {ph.get('current', '')}.")
+    fe = cur.get("fees")
+    if fe and fe["next_total"] > fe["total"] and fe["days_left"] <= 30:
+        lines.append(f"Registreeru: {fe['note']} maksavad {fe['total']} € veel {fe['days_left']} päeva, siis {fe['next_total']} €.")
     if new:
         lines += ["", "Mis muutus eilsest:"] + ["• " + t for t in new]
     return "\n".join(lines + ["", PAGE])

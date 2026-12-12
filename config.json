@@ -424,7 +424,7 @@
     },
     {
       "id": "wflwr-2705",
-      "f": "rb",
+      "f": "road",
       "d": "2027-05-09",
       "n": "Wings for Life World Run",
       "p": "Äpiga kõikjal",
@@ -433,20 +433,6 @@
       "st": "ok",
       "url": "https://www.redbull.com/us-en/wings-for-life-world-run-event-date-how-to-enter",
       "url_kind": "ametlik",
-      "price": null
-    },
-    {
-      "id": "rb400-lahti-27",
-      "f": "rb",
-      "d": "2027-06-01",
-      "n": "Red Bull 400 Lahti",
-      "p": "Lahti hüppemägi",
-      "trip": "praam + 1 h",
-      "rel": "400 m tõusu hüppemäest üles; 2027 kuupäev leidmata",
-      "st": "chk",
-      "approx": "kuupäev puudub",
-      "url": null,
-      "url_kind": null,
       "price": null
     }
   ],
@@ -505,28 +491,6 @@
       "ship_included": false,
       "checked": "2026-12-07",
       "signal": "buy"
-    },
-    {
-      "id": "skierg",
-      "item": "SkiErg koos alusega",
-      "sub": "24-7 Fitnessis on SkiErg ja 2 C2 sõudeergomeetrit",
-      "shop": null,
-      "price": null,
-      "ship_included": true,
-      "checked": "2026-12-07",
-      "signal": "no",
-      "skip": true,
-      "signal_text": "Ära osta",
-      "regular": null
-    },
-    {
-      "id": "sled",
-      "item": "Kelk",
-      "sub": "Kelgutöö jõusaalis 8–12 nädalat enne starti",
-      "shop": null,
-      "price": null,
-      "skip": true,
-      "signal": "no"
     }
   ],
   "owned": [
@@ -559,5 +523,84 @@
   "athlete": {
     "hyrox_target": null,
     "hyrox_note": "Eesmärk: HYROX Helsinki läbida, sihtaeg määramata"
-  }
+  },
+  "fees": {
+    "name": "Tallinna Maraton",
+    "note": "3 starti: 21,1 + 10 + 42,2 km",
+    "parts": [
+      {
+        "id": "21",
+        "label": "21,1 km",
+        "url": "https://www.jooks.ee/en/tallinn-marathon/21-1",
+        "tiers": [
+          [
+            "2026-12-31",
+            45
+          ],
+          [
+            "2027-05-31",
+            55
+          ],
+          [
+            "2027-08-31",
+            65
+          ],
+          [
+            "2027-09-11",
+            75
+          ]
+        ]
+      },
+      {
+        "id": "10",
+        "label": "10 km",
+        "url": "https://www.jooks.ee/en/tallinn-marathon/10km",
+        "tiers": [
+          [
+            "2026-12-31",
+            25
+          ],
+          [
+            "2027-06-30",
+            30
+          ],
+          [
+            "2027-08-31",
+            35
+          ],
+          [
+            "2027-09-11",
+            40
+          ]
+        ]
+      },
+      {
+        "id": "42",
+        "label": "42,2 km",
+        "url": "https://www.jooks.ee/en/tallinn-marathon/42-2",
+        "tiers": [
+          [
+            "2026-12-31",
+            65
+          ],
+          [
+            "2027-05-31",
+            75
+          ],
+          [
+            "2027-08-31",
+            85
+          ],
+          [
+            "2027-09-12",
+            95
+          ]
+        ]
+      }
+    ]
+  },
+  "not_buying": [
+    "SkiErg (24-7 Fitnessis on SkiErg ja 2 C2 sõudeergomeetrit)",
+    "kelk (kelgutöö jõusaalis 8–12 nädalat enne starti)"
+  ]
 }
