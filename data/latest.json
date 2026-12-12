@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T20:24",
+ "generated": "2026-12-12T21:05",
  "sample": false,
  "weather": {
   "today": null,
@@ -167,14 +167,14 @@
     "pen": 0.0,
     "from": 10,
     "to": 13,
-    "feels": -1,
+    "feels": -2,
     "rain": 0.0,
     "ice": false,
     "score": 100
    },
    "second": {
-    "date": "2026-12-17",
-    "label": "N 17.12",
+    "date": "2026-12-18",
+    "label": "R 18.12",
     "pen": 0.0,
     "from": 10,
     "to": 13,
@@ -215,7 +215,7 @@
     {
      "date": "2026-12-15",
      "label": "T 15.12",
-     "pen": 21.32,
+     "pen": 21.92,
      "from": 13,
      "to": 15.32,
      "feels": -11,
@@ -229,7 +229,7 @@
      "pen": 0.0,
      "from": 10,
      "to": 13,
-     "feels": -1,
+     "feels": -2,
      "rain": 0.0,
      "ice": false,
      "score": 100
@@ -237,6 +237,17 @@
     {
      "date": "2026-12-17",
      "label": "N 17.12",
+     "pen": 1.29,
+     "from": 10,
+     "to": 13,
+     "feels": -1,
+     "rain": 0.0,
+     "ice": false,
+     "score": 92
+    },
+    {
+     "date": "2026-12-18",
+     "label": "R 18.12",
      "pen": 0.0,
      "from": 10,
      "to": 13,
@@ -244,17 +255,6 @@
      "rain": 0.0,
      "ice": false,
      "score": 100
-    },
-    {
-     "date": "2026-12-18",
-     "label": "R 18.12",
-     "pen": 4.64,
-     "from": 13,
-     "to": 15.32,
-     "feels": -2,
-     "rain": 0.5,
-     "ice": false,
-     "score": 72
     }
    ]
   }
@@ -960,15 +960,15 @@
     "pickup": false,
     "signal": "wait",
     "signal_text": "Oota",
-    "sub": "Tunturi Platinum malm 24 kg, 2 × 67,97 €, hinnavaatlus.ee odavaim 2 poest. Farmers carry, Men Open",
+    "sub": "Tunturi Platinum malm 24 kg, 2 × 65,99 €, hinnavaatlus.ee odavaim 3 poest. Farmers carry, Men Open",
     "qty": 2,
-    "price": 135.94,
-    "shop": "BIGBOX.EE",
+    "price": 131.98,
+    "shop": "Kaup24",
     "url": "https://www.hinnavaatlus.ee/7948474/tunturi-platinum-cast-iron-kettlebell-24kg/",
     "product": "Tunturi Platinum malm 24 kg",
     "stale": false,
     "regular": null,
-    "alt": 172.98,
+    "alt": 135.94,
     "week_change": null
    },
    {
@@ -977,7 +977,7 @@
     "ship_included": false,
     "signal": "wait",
     "pickup": false,
-    "sub": "Tunturi Platinum Wall Ball 6 kg, hinnavaatlus.ee odavaim 4 poest. HYROX wall balls, Men Open",
+    "sub": "Tunturi Platinum Wall Ball 6 kg, hinnavaatlus.ee odavaim 3 poest. HYROX wall balls, Men Open",
     "price": 38.36,
     "shop": "BIGBOX.EE",
     "url": "https://www.hinnavaatlus.ee/7948549/tunturi-platinum-wall-ball-6kg/",
@@ -992,14 +992,14 @@
     "item": "Raskuskott 20 kg",
     "ship_included": false,
     "signal": "buy",
-    "sub": "Tunturi Platinum Bulgarian Bag 20 kg, hinnavaatlus.ee odavaim 2 poest. Sandbag lunges, Men Open",
-    "price": 51.49,
-    "shop": "BIGBOX.EE",
+    "sub": "Tunturi Platinum Bulgarian Bag 20 kg, hinnavaatlus.ee odavaim 3 poest. Sandbag lunges, Men Open",
+    "price": 49.99,
+    "shop": "Kaup24",
     "url": "https://www.hinnavaatlus.ee/7948542/tunturi-platinum-bulgarian-bag-20kg/",
     "product": "Tunturi Platinum Bulgarian Bag 20 kg",
     "stale": false,
     "regular": null,
-    "alt": 68.49,
+    "alt": 51.49,
     "week_change": null
    }
   ],
@@ -1034,8 +1034,8 @@
    "SkiErg (24-7 Fitnessis on SkiErg ja 2 C2 sõudeergomeetrit)",
    "kelk (kelgutöö jõusaalis 8–12 nädalat enne starti)"
   ],
-  "basket": 393.8,
-  "basket_regular": 516.87,
+  "basket": 388.34,
+  "basket_regular": 462.83,
   "basket_yday": null,
   "basket_week": null,
   "history_days": 5,
@@ -1096,7 +1096,7 @@
   },
   {
    "cat": "raha",
-   "text": "Ostukorv odavnes 95 €"
+   "text": "Ostukorv odavnes 101 €"
   }
  ],
  "changes_base": "2026-12-11T13:52",
@@ -1110,21 +1110,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T20:24",
+   "at": "2026-12-12T21:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T20:24",
+   "at": "2026-12-12T21:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-12T20:24",
+   "at": "2026-12-12T21:05",
    "note": ""
   },
   {
@@ -1138,21 +1138,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-12T20:24",
+   "at": "2026-12-12T21:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-12T20:24",
+   "at": "2026-12-12T21:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-12T20:24",
+   "at": "2026-12-12T21:05",
    "note": ""
   }
  ]
