@@ -8,8 +8,13 @@ Leht annab iga päev vastuse küsimusele: kas täna saab õues joosta, millal on
 
 ## Mis siin on
 
-- `fetch.py` kogub avalikke andmeid ja kirjutab need faili `data/latest.json`. Allikad on Open-Meteo prognoos ja arhiiv (API) ning Terviseameti nädalaülevaade (PDF).
-- `.github/workflows/update.yml` käivitab `fetch.py` iga tund ja salvestab muudatused reposse.
+- `fetch.py` kogub avalikke andmeid ja kirjutab need faili `data/latest.json`. Allikad:
+  - Open-Meteo prognoos ja arhiiv (API);
+  - Terviseameti nädalaülevaade (register, PDF);
+  - jooks.ee osalustasud (kraabitud leht);
+  - varustuse hinnad hinnavaatlus.ee-st ja varuste.net-ist (kraabitud lehed, `tools/prices.py`);
+  - võistluste ametlikud lehed: korra päevas kontrollitakse, kas leht vastab ja kuupäev on lehel kirjas.
+- `.github/workflows/update.yml` + `tools/loop.sh` uuendavad andmeid iga tunni 5. minutil ja salvestavad muudatused reposse. Käsitsi ei kopeerita midagi.
 - `index.html` on leht, mis loeb faili `data/latest.json` (GitHub Pages).
 - `config.json` sisaldab starte, võistlusi, varustust ja reegleid. Andmeid muuda ainult siin.
 - Telegram: iga uus „Mis muutus eilsest“ rida saadetakse ühe korra.
@@ -25,9 +30,20 @@ Leht annab iga päev vastuse küsimusele: kas täna saab õues joosta, millal on
 - Iga päev pärast kella 05:00 tuleb esimese jooksuga hommikune kokkuvõte: tänane jooksuaken, pika jooksu parim aeg, päevi peaeesmärgini ja „Mis muutus eilsest“.
 - Päeva jooksul tulevad uued muutused eraldi sõnumina, igaüks ainult üks kord.
 
-## Usaldusväärne käivitus (soovitatav)
+## Kuidas tunnine uuendus töötab
 
-GitHubi ajastatud töövoog jätab käivitusi vahele (8.–9.12 käis 21 tunni jooksul ainult üks kord). Kindla tunnise uuenduse jaoks kasuta välist äratust, näiteks cron-job.org:
+GitHubi ajastatud töövoog (`schedule`) jätab käivitusi vahele (8.–9.12 käis 21 tunni jooksul ainult üks kord), seepärast see ainult taaskäivitab ahelat.
+
+1. Töövoog käivitab `tools/loop.sh`, mis uuendab andmeid kohe ja seejärel iga tunni 5. minutil.
+2. Umbes 5,5 tunni pärast käivitab skript sama töövoo uuesti (`gh workflow run`, GITHUB_TOKEN, õigus `actions: write`). Nii jookseb ahel ööpäevaringselt.
+3. Kui ahel peaks katkema, käivitab `schedule` (minutitel 17 ja 47) selle uuesti. `concurrency` hoolitseb, et korraga käib ainult üks.
+4. Lehel on „Uuendatud HH:MM · uueneb ise iga tund“. Kui andmed on üle 2,5 tunni vanad, näitab leht hoiatust.
+
+Avalikus repos on GitHub Actions tasuta.
+
+### Lisaäratus (valikuline)
+
+Väline äratus, näiteks cron-job.org, ei ole vajalik, aga ei sega:
 
 1. GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token. Repository access: ainult `trenniradar`. Permissions: Actions → Read and write.
 2. cron-job.org → Create cronjob:

@@ -811,7 +811,8 @@ def alert(cur, prev):
     state = load(DATA / "state.json", {})
     test = os.environ.get("TELEGRAM_TEST", "").lower() == "true"
     seen = {c["text"] for c in prev.get("changes", [])}
-    new = [c["text"] for c in cur["changes"] if c["text"] not in seen]
+    # hinnad kõiguvad tunni jooksul: need lähevad ainult hommikusse kokkuvõttesse, mitte kohe
+    new = [c["text"] for c in cur["changes"] if c["text"] not in seen and c.get("cat") != "raha"]
     due = state.get("digest") != TODAY.isoformat() and NOW.hour >= 5
     if due or test or not prev:
         if tg_send(digest(cur, [c["text"] for c in cur["changes"]] if due else new)):
