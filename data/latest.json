@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T19:15",
+ "generated": "2026-12-12T19:26",
  "sample": false,
  "weather": {
   "today": null,
@@ -396,7 +396,7 @@
     "to": "2027-04-10"
    },
    {
-    "phase": "Taper",
+    "phase": "Kergendus",
     "from": "2027-04-11",
     "to": "2027-04-15"
    },
@@ -416,7 +416,7 @@
     "to": "2027-05-09"
    },
    {
-    "phase": "Taper",
+    "phase": "Kergendus",
     "from": "2027-05-10",
     "to": "2027-05-14"
    },
@@ -441,7 +441,7 @@
     "to": "2027-08-27"
    },
    {
-    "phase": "Taper",
+    "phase": "Kergendus",
     "from": "2027-08-28",
     "to": "2027-09-10"
    },
@@ -1061,43 +1061,43 @@
   {
    "name": "Open-Meteo prognoos",
    "type": "API",
-   "ok": true,
-   "at": "2026-12-12T19:15",
-   "note": ""
+   "ok": false,
+   "at": "2026-12-12T19:26",
+   "note": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T19:15",
+   "at": "2026-12-12T19:26",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-12T19:15",
+   "at": "2026-12-12T19:26",
    "note": ""
   },
   {
    "name": "Võistlused, ametlikud lehed",
    "type": "käsitsi 8.12",
    "ok": true,
-   "at": "2026-12-12T19:15",
+   "at": "2026-12-12T19:26",
    "note": "manual"
   },
   {
    "name": "Poodide hinnad (hind.ee, poed)",
    "type": "käsitsi 12.12",
    "ok": true,
-   "at": "2026-12-12T19:15",
+   "at": "2026-12-12T19:26",
    "note": "manual"
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-12T19:15",
+   "at": "2026-12-12T19:26",
    "note": ""
   }
  ]
