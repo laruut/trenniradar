@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T19:54",
+ "generated": "2026-12-12T20:24",
  "sample": false,
  "weather": {
   "today": null,
@@ -514,7 +514,8 @@
     "url_kind": "ametlik",
     "price": "alates 1 530 SEK",
     "price_checked": "8.12",
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "hyrox-hel-2612",
@@ -531,7 +532,8 @@
     "url_kind": "ametlik",
     "price": "alates 125 €",
     "price_checked": "8.12",
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "hyrox-kat-2702",
@@ -547,7 +549,8 @@
     "url_kind": "ametlik",
     "price": "alates 550 PLN",
     "price_checked": "8.12",
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "hyrox-cph-2703",
@@ -563,7 +566,8 @@
     "url_kind": "ametlik",
     "price": "1 045 DKK · Men välja müüdud",
     "price_checked": "8.12",
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "hyrox-waw-2704",
@@ -579,7 +583,8 @@
     "url_kind": "ametlik",
     "price": "alates 575 PLN",
     "price_checked": "8.12",
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "hyrox-hel-2027",
@@ -594,7 +599,8 @@
     "url": "https://hyrox.com/event/hyrox-helsinki/",
     "url_kind": "ametlik",
     "price": "alates 125 €",
-    "price_checked": "8.12"
+    "price_checked": "8.12",
+    "page_ok": true
    },
    {
     "id": "hyrox-krk-2705",
@@ -610,7 +616,8 @@
     "url_kind": "ametlik",
     "price": "alates 550 PLN",
     "price_checked": "8.12",
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "hyrox-rix-2705",
@@ -621,12 +628,13 @@
     "p": "Riia",
     "trip": "auto 4 h",
     "rel": "Lähim teine HYROX; piletiseis allikates vastuoluline",
-    "st": "chk",
+    "st": "ok",
     "url": "https://www.roxradar.com/events/hyrox-riga-2027",
     "url_kind": "kalender",
     "price": "100 € · Men välja müüdud",
     "price_checked": "8.12",
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "tv-got-2704",
@@ -640,7 +648,8 @@
     "url": "https://toughviking.se/",
     "url_kind": "ametlik",
     "price": null,
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "tv-stadion-2027",
@@ -654,7 +663,8 @@
     "url": "https://toughviking.se/stockholms-stadion-9-maj/",
     "url_kind": "ametlik",
     "price": "775–975 SEK",
-    "price_checked": "8.12"
+    "price_checked": "8.12",
+    "page_ok": true
    },
    {
     "id": "toughest-sto-2706",
@@ -669,7 +679,8 @@
     "url_kind": "ametlik",
     "price": "899 SEK · 1.01 → 999 SEK",
     "price_checked": "8.12",
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "ocr-em-tartu-2706",
@@ -684,7 +695,8 @@
     "url": "https://seiklushunt.ee/en/ocrec2027-2",
     "url_kind": "ametlik",
     "price": null,
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "spartan-lahti-2027",
@@ -701,7 +713,8 @@
     "url_kind": "ametlik",
     "price": "Beast alates 184,99 €",
     "price_checked": "8.12",
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "tv-djur-2708",
@@ -715,7 +728,8 @@
     "url": "https://toughviking.se/",
     "url_kind": "ametlik",
     "price": null,
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "bodom-2705",
@@ -730,7 +744,8 @@
     "url": "https://gotrail.run/en/event/bodom-trail",
     "url_kind": "kalender",
     "price": null,
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "tartu-maastik-2705",
@@ -744,7 +759,8 @@
     "url": "https://tartumaraton.ee/en/",
     "url_kind": "ametlik",
     "price": null,
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "nuts-2705",
@@ -758,7 +774,8 @@
     "url": "https://nutskarhunkierros.fi/en",
     "url_kind": "ametlik",
     "price": null,
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "seiklus-tartu-2705",
@@ -787,7 +804,8 @@
     "url": "https://www.myhelsinki.fi/fi/events/helsinki-trail-run-2027-2/",
     "url_kind": "kalender",
     "price": null,
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "ultrax-fin-2706",
@@ -797,11 +815,12 @@
     "p": "Salpausselkä",
     "trip": "praam + 1 h",
     "rel": "25–110 km; kuupäev esialgne",
-    "st": "chk",
+    "st": "ok",
     "url": "https://www.finishers.com/en/e/ultra-x-finland",
     "url_kind": "kalender",
     "price": null,
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "nuuksio-2709",
@@ -811,11 +830,12 @@
     "p": "Espoo",
     "trip": "praam 2 h",
     "rel": "42 või 70 km; kuupäev esialgne",
-    "st": "chk",
+    "st": "ok",
     "url": "https://gotrail.run/en/event/nuuksio-classic-trail-marathon",
     "url_kind": "kalender",
     "price": null,
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "riga-mar-2705",
@@ -829,7 +849,8 @@
     "url": "https://rimirigamarathon.com/en",
     "url_kind": "ametlik",
     "price": null,
-    "clash": true
+    "clash": true,
+    "page_ok": true
    },
    {
     "id": "hel-half-2706",
@@ -843,7 +864,8 @@
     "url": "https://www.finishers.com/cs/e/pulmaraton-helsinky",
     "url_kind": "kalender",
     "price": null,
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "tallinn-mar-2027",
@@ -859,7 +881,8 @@
     "url_kind": "ametlik",
     "price": "10 + 21,1 + 42,2 km kokku 135 € kuni 31.12, siis 160 €",
     "price_checked": "8.12",
-    "st": "ok"
+    "st": "ok",
+    "page_ok": true
    },
    {
     "id": "tartu-linna-2710",
@@ -874,7 +897,8 @@
     "url": "https://jooks.ee/en/linnajooksud",
     "url_kind": "ametlik",
     "price": null,
-    "clash": false
+    "clash": false,
+    "page_ok": true
    },
    {
     "id": "wflwr-2705",
@@ -888,7 +912,8 @@
     "url": "https://www.redbull.com/us-en/wings-for-life-world-run-event-date-how-to-enter",
     "url_kind": "ametlik",
     "price": null,
-    "clash": false
+    "clash": false,
+    "page_ok": true
    }
   ],
   "alts": 23,
@@ -900,73 +925,82 @@
    {
     "id": "grips",
     "item": "Libedusetõkised",
-    "sub": "Springyard Sportgrip Runsafe",
-    "shop": "Varuste.net",
-    "price": 18.76,
-    "regular": 24.9,
     "ship_included": false,
-    "checked": "12.12",
     "signal": "buy",
+    "sub": "Springyard Sportgrip Runsafe, poe leht. Jääl ja lumel jooksmiseks Pegasuse peale",
+    "price": 18.76,
+    "shop": "Varuste.net",
     "url": "https://varuste.net/et/p123755/springyard-sportgrip-runsafe",
-    "week_change": null,
-    "low30": null
+    "product": "Springyard Sportgrip Runsafe",
+    "stale": false,
+    "regular": 24.9,
+    "alt": null,
+    "week_change": null
    },
    {
     "id": "icebug",
     "item": "Naastudega jooksujalats",
-    "sub": "Icebug Pytho6 BUGrip; Pegasus ei pea jääl ega mudas",
-    "shop": "Varuste.net",
-    "price": 149.25,
-    "regular": 199.0,
     "ship_included": false,
-    "checked": "12.12",
     "signal": "wait",
     "signal_text": "Oota jaanuari",
+    "sub": "Icebug Pytho6 BUGrip, poe leht. Pegasus ei pea jääl ega mudas",
+    "price": 149.25,
+    "shop": "Varuste.net",
     "url": "https://varuste.net/et/p112012/icebug-pytho6-bugrip-mens",
-    "week_change": null,
-    "low30": null
+    "product": "Icebug Pytho6 BUGrip",
+    "stale": false,
+    "regular": 199.0,
+    "alt": null,
+    "week_change": null
    },
    {
     "id": "kb24",
-    "item": "Sangpomm 24 kg, 2 tk",
-    "sub": "Rebel Active malm 59,80 €/tk (hind.ee madalaim 12.12). Decathlon Domyos 88,95 €/tk, saab poest järele. Farmers carry, Men Open",
-    "shop": "01.ee",
-    "price": 119.6,
+    "item": "Sangpomm 24 kg",
     "ship_included": false,
     "pickup": false,
-    "checked": "12.12",
     "signal": "wait",
     "signal_text": "Oota",
+    "sub": "Tunturi Platinum malm 24 kg, 2 × 67,97 €, hinnavaatlus.ee odavaim 2 poest. Farmers carry, Men Open",
+    "qty": 2,
+    "price": 135.94,
+    "shop": "BIGBOX.EE",
+    "url": "https://www.hinnavaatlus.ee/7948474/tunturi-platinum-cast-iron-kettlebell-24kg/",
+    "product": "Tunturi Platinum malm 24 kg",
+    "stale": false,
     "regular": null,
-    "url": "https://www.hind.ee/s/kettlebell-24/",
-    "week_change": null,
-    "low30": null
+    "alt": 172.98,
+    "week_change": null
    },
    {
     "id": "wallball",
     "item": "Wall ball 6 kg",
-    "sub": "Tunturi Wall Ball 6 kg, laos. Odavam Läti poes: aio.lv HMS WLB6 47,99 €",
-    "shop": "Smartech",
-    "price": 57.16,
     "ship_included": false,
-    "checked": "12.12",
     "signal": "wait",
     "pickup": false,
-    "url": "https://www.smartech.ee/et/products/spordikaubad/spordiinventar/spordipallid/stuffedballtunturiwallball6kgred-824-velm/",
-    "week_change": null,
-    "low30": null
+    "sub": "Tunturi Platinum Wall Ball 6 kg, hinnavaatlus.ee odavaim 4 poest. HYROX wall balls, Men Open",
+    "price": 38.36,
+    "shop": "BIGBOX.EE",
+    "url": "https://www.hinnavaatlus.ee/7948549/tunturi-platinum-wall-ball-6kg/",
+    "product": "Tunturi Platinum Wall Ball 6 kg",
+    "stale": false,
+    "regular": null,
+    "alt": 51.5,
+    "week_change": null
    },
    {
     "id": "sandbag",
-    "item": "Sandbag 20 kg",
-    "sub": "Lunges, Men Open",
-    "shop": "Atletica",
-    "price": 69.0,
+    "item": "Raskuskott 20 kg",
     "ship_included": false,
-    "checked": "2026-12-07",
     "signal": "buy",
-    "week_change": null,
-    "low30": null
+    "sub": "Tunturi Platinum Bulgarian Bag 20 kg, hinnavaatlus.ee odavaim 2 poest. Sandbag lunges, Men Open",
+    "price": 51.49,
+    "shop": "BIGBOX.EE",
+    "url": "https://www.hinnavaatlus.ee/7948542/tunturi-platinum-bulgarian-bag-20kg/",
+    "product": "Tunturi Platinum Bulgarian Bag 20 kg",
+    "stale": false,
+    "regular": null,
+    "alt": 68.49,
+    "week_change": null
    }
   ],
   "owned": [
@@ -1000,8 +1034,9 @@
    "SkiErg (24-7 Fitnessis on SkiErg ja 2 C2 sõudeergomeetrit)",
    "kelk (kelgutöö jõusaalis 8–12 nädalat enne starti)"
   ],
-  "basket": 413.77,
-  "basket_regular": 469.66,
+  "basket": 393.8,
+  "basket_regular": 516.87,
+  "basket_yday": null,
   "basket_week": null,
   "history_days": 5,
   "unpriced": 0,
@@ -1041,6 +1076,18 @@
  "changes": [
   {
    "cat": "start",
+   "text": "HYROX Riga: kuupäev kinnitatud (28.05)"
+  },
+  {
+   "cat": "start",
+   "text": "Ultra X Finland: kuupäev kinnitatud (26.06)"
+  },
+  {
+   "cat": "start",
+   "text": "Nuuksio Classic: kuupäev kinnitatud (04.09)"
+  },
+  {
+   "cat": "start",
    "text": "Red Bull 400 Lahti eemaldati kaardilt"
   },
   {
@@ -1049,7 +1096,7 @@
   },
   {
    "cat": "raha",
-   "text": "Ostukorv odavnes 75 €"
+   "text": "Ostukorv odavnes 95 €"
   }
  ],
  "changes_base": "2026-12-11T13:52",
@@ -1063,42 +1110,49 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T19:54",
+   "at": "2026-12-12T20:24",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T19:54",
+   "at": "2026-12-12T20:24",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-12T19:54",
+   "at": "2026-12-12T20:24",
    "note": ""
   },
   {
-   "name": "Võistlused, ametlikud lehed",
-   "type": "käsitsi 8.12",
+   "name": "Võistluste ametlikud lehed",
+   "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-12T19:54",
-   "note": "manual"
+   "at": "2026-12-12T20:24",
+   "note": "25/25 lehte vastas, kuupäev leitud 20"
   },
   {
-   "name": "Poodide hinnad (hind.ee, poed)",
-   "type": "käsitsi 12.12",
+   "name": "hinnavaatlus.ee (hinnavõrdlus)",
+   "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-12T19:54",
-   "note": "manual"
+   "at": "2026-12-12T20:24",
+   "note": ""
+  },
+  {
+   "name": "varuste.net (pood)",
+   "type": "kraabitud leht",
+   "ok": true,
+   "at": "2026-12-12T20:24",
+   "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-12T19:54",
+   "at": "2026-12-12T20:24",
    "note": ""
   }
  ]

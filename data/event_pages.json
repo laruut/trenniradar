@@ -1,0 +1,106 @@
+{
+ "date": "2026-12-12",
+ "at": "2026-12-12T20:24",
+ "res": {
+  "hyrox-sto-2612": {
+   "ok": true,
+   "seen": true
+  },
+  "hyrox-hel-2612": {
+   "ok": true,
+   "seen": true
+  },
+  "hyrox-kat-2702": {
+   "ok": true,
+   "seen": true
+  },
+  "hyrox-cph-2703": {
+   "ok": true,
+   "seen": true
+  },
+  "hyrox-waw-2704": {
+   "ok": true,
+   "seen": false
+  },
+  "hyrox-hel-2027": {
+   "ok": true,
+   "seen": true
+  },
+  "hyrox-krk-2705": {
+   "ok": true,
+   "seen": true
+  },
+  "hyrox-rix-2705": {
+   "ok": true,
+   "seen": true
+  },
+  "tv-got-2704": {
+   "ok": true,
+   "seen": true
+  },
+  "tv-stadion-2027": {
+   "ok": true,
+   "seen": true
+  },
+  "toughest-sto-2706": {
+   "ok": true,
+   "seen": true
+  },
+  "ocr-em-tartu-2706": {
+   "ok": true,
+   "seen": true
+  },
+  "spartan-lahti-2027": {
+   "ok": true,
+   "seen": true
+  },
+  "tv-djur-2708": {
+   "ok": true,
+   "seen": true
+  },
+  "bodom-2705": {
+   "ok": true,
+   "seen": true
+  },
+  "tartu-maastik-2705": {
+   "ok": true,
+   "seen": false
+  },
+  "nuts-2705": {
+   "ok": true,
+   "seen": true
+  },
+  "hel-trail-2027": {
+   "ok": true,
+   "seen": true
+  },
+  "ultrax-fin-2706": {
+   "ok": true,
+   "seen": true
+  },
+  "nuuksio-2709": {
+   "ok": true,
+   "seen": true
+  },
+  "riga-mar-2705": {
+   "ok": true,
+   "seen": true
+  },
+  "hel-half-2706": {
+   "ok": true,
+   "seen": true
+  },
+  "tallinn-mar-2027": {
+   "ok": true,
+   "seen": false
+  },
+  "tartu-linna-2710": {
+   "ok": true,
+   "seen": false
+  },
+  "wflwr-2705": {
+   "ok": true,
+   "seen": false
+  }
+ }
+}
