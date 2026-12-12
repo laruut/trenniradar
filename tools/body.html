@@ -366,7 +366,7 @@ function cards(D, S) {
   }
   const known = G.history_days;
   out.push(card("raha", "Ostukorv", eur(G.basket),
-    `${G.basket_regular && G.basket_regular > G.basket ? eur(G.basket_regular - G.basket) + " alla tavahinna (" + eur(G.basket_regular) + ")." : "Tavahinnaga sama."} <span class="muted">Tarne lisandub ${G.ship_missing} tootele${G.unpriced ? ", " + G.unpriced + " hind puudub" : ""}.</span>`, "Poodide lehed, kontrollitud 7.12"));
+    `${G.basket_regular && G.basket_regular > G.basket ? eur(G.basket_regular - G.basket) + " alla tavahinna (" + eur(G.basket_regular) + ")." : "Tavahinnaga sama."} <span class="muted">Tarne lisandub ${G.ship_missing} tootele${G.unpriced ? ", " + G.unpriced + " hind puudub" : ""}.</span>`, "Poodide lehed ja hind.ee, 12.12"));
   $("cards").insertAdjacentHTML("beforeend", out.join(""));
 }
 
@@ -437,11 +437,11 @@ function gearR(G) {
     const ship = r.skip || r.price == null ? "" : r.ship_included ? (r.pickup ? "järele Tallinnas" : "hinnas") : "lisandub";
     const wk = r.week_change == null ? "—" : (r.week_change < 0 ? `<span class="down">${eur2(r.week_change)}</span>` : r.week_change > 0 ? `<span class="up">+${eur2(r.week_change)}</span>` : "0 €");
     const sub = r.sub + (r.regular ? `, tavahind ${eur2(r.regular)}` : "");
-    return `<tr${r.skip ? ' class="is-skip"' : ""}><td class="item">${esc(r.item)}<small>${esc(sub)}</small></td><td>${esc(r.shop || "—")}</td><td class="r">${r.skip ? "—" : price}</td><td class="ship">${esc(ship)}</td><td><span class="sig sig--${sig[0]}">${esc(label)}</span></td></tr>`; }).join("");
+    return `<tr${r.skip ? ' class="is-skip"' : ""}><td class="item">${esc(r.item)}<small>${esc(sub)}</small></td><td>${r.url && r.shop ? `<a class="ev__link" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.shop)} ↗</a>` : esc(r.shop || "—")}</td><td class="r">${r.skip ? "—" : price}</td><td class="ship">${esc(ship)}</td><td><span class="sig sig--${sig[0]}">${esc(label)}</span></td></tr>`; }).join("");
   const own = (G.owned || []).map(o => o.item + (o.what ? " (" + o.what + ")" : "")).join(", ");
   const nb = (G.not_buying || []).join(", ");
   $("gearOwned").innerHTML = (own ? `<b>Juba olemas:</b> ${esc(own)}.` : "") + (nb ? `<br><b>Ära osta:</b> ${esc(nb)}.` : "");
-  $("gearNote").textContent = `Hinnad on käsitsi kontrollitud 7.12.2026 poodide lehtedelt. Automaatne hinnajälgimine tuleb hiljem, seni nädala muutust ei näidata.`;
+  $("gearNote").textContent = `Hinnad on käsitsi kontrollitud poodide lehtedelt ja hind.ee-st (7.–12.12.2026). Automaatne hinnajälgimine tuleb hiljem.`;
 }
 
 function sources(src) {

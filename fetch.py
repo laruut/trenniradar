@@ -557,7 +557,7 @@ def gear():
     priced = [g for g in CFG["gear"] if g.get("price") is not None and not g.get("skip")]
     total = round(sum(g["price"] for g in priced), 2)
     base_total = round(sum(base.get(g["id"], 0) for g in priced), 2) if base else None
-    mark("Poodide hinnad", "käsitsi 7.12", True, "manual")
+    mark("Poodide hinnad (hind.ee, poed)", "käsitsi 12.12", True, "manual")
     regular = round(sum((g.get("regular") or g["price"]) for g in CFG["gear"] if g.get("price") is not None and not g.get("skip")), 2)
     return {"rows": rows, "owned": CFG.get("owned", []), "not_buying": CFG.get("not_buying", []), "basket": total, "basket_regular": regular, "basket_week": base_total, "history_days": len(dates),
             "unpriced": sum(1 for g in CFG["gear"] if g.get("price") is None and not g.get("skip")),

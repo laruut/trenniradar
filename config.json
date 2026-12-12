@@ -463,14 +463,16 @@
     {
       "id": "kb24",
       "item": "Sangpomm 24 kg, 2 tk",
-      "sub": "Farmers carry, Men Open; saalis raskemad raskused, koju alles siis, kui 16 kg jääb kergeks",
-      "shop": "Sportfever",
-      "price": 252.0,
-      "ship_included": true,
-      "pickup": true,
-      "checked": "2026-12-07",
+      "sub": "Rebel Active malm 59,80 €/tk (hind.ee madalaim 12.12). Decathlon Domyos 88,95 €/tk, saab poest järele. Farmers carry, Men Open",
+      "shop": "01.ee",
+      "price": 119.6,
+      "ship_included": false,
+      "pickup": false,
+      "checked": "12.12",
       "signal": "wait",
-      "signal_text": "Oota"
+      "signal_text": "Oota",
+      "regular": null,
+      "url": "https://www.hind.ee/s/kettlebell-24/"
     },
     {
       "id": "wallball",
