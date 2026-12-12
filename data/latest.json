@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T19:07",
+ "generated": "2026-12-12T19:15",
  "sample": false,
  "weather": {
   "today": null,
@@ -905,8 +905,9 @@
     "price": 18.76,
     "regular": 24.9,
     "ship_included": false,
-    "checked": "2026-12-07",
+    "checked": "12.12",
     "signal": "buy",
+    "url": "https://varuste.net/et/p123755/springyard-sportgrip-runsafe",
     "week_change": null,
     "low30": null
    },
@@ -918,9 +919,10 @@
     "price": 149.25,
     "regular": 199.0,
     "ship_included": false,
-    "checked": "2026-12-07",
+    "checked": "12.12",
     "signal": "wait",
     "signal_text": "Oota jaanuari",
+    "url": "https://varuste.net/et/p112012/icebug-pytho6-bugrip-mens",
     "week_change": null,
     "low30": null
    },
@@ -943,12 +945,16 @@
    {
     "id": "wallball",
     "item": "Wall ball 6 kg",
-    "sub": "Tunturi",
+    "sub": "Tunturi Wall Ball 6 kg, laos. Odavam Läti poes: aio.lv HMS WLB6 47,99 €",
     "shop": "Smartech",
-    "price": null,
+    "price": 57.16,
     "ship_included": false,
-    "checked": null,
-    "signal": "wait"
+    "checked": "12.12",
+    "signal": "wait",
+    "pickup": false,
+    "url": "https://www.smartech.ee/et/products/spordikaubad/spordiinventar/spordipallid/stuffedballtunturiwallball6kgred-824-velm/",
+    "week_change": null,
+    "low30": null
    },
    {
     "id": "sandbag",
@@ -994,12 +1000,12 @@
    "SkiErg (24-7 Fitnessis on SkiErg ja 2 C2 sõudeergomeetrit)",
    "kelk (kelgutöö jõusaalis 8–12 nädalat enne starti)"
   ],
-  "basket": 356.61,
-  "basket_regular": 412.5,
+  "basket": 413.77,
+  "basket_regular": 469.66,
   "basket_week": null,
   "history_days": 5,
-  "unpriced": 1,
-  "ship_missing": 4
+  "unpriced": 0,
+  "ship_missing": 5
  },
  "fees": {
   "name": "Tallinna Maraton",
@@ -1043,7 +1049,7 @@
   },
   {
    "cat": "raha",
-   "text": "Ostukorv odavnes 132 €"
+   "text": "Ostukorv odavnes 75 €"
   }
  ],
  "changes_base": "2026-12-11T13:52",
@@ -1056,42 +1062,42 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T19:07",
+   "at": "2026-12-12T19:15",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T19:07",
+   "at": "2026-12-12T19:15",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-12T19:07",
+   "at": "2026-12-12T19:15",
    "note": ""
   },
   {
    "name": "Võistlused, ametlikud lehed",
    "type": "käsitsi 8.12",
    "ok": true,
-   "at": "2026-12-12T19:07",
+   "at": "2026-12-12T19:15",
    "note": "manual"
   },
   {
    "name": "Poodide hinnad (hind.ee, poed)",
    "type": "käsitsi 12.12",
    "ok": true,
-   "at": "2026-12-12T19:07",
+   "at": "2026-12-12T19:15",
    "note": "manual"
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-12T19:07",
+   "at": "2026-12-12T19:15",
    "note": ""
   }
  ]
