@@ -5,10 +5,13 @@ on:
       urls:
         description: "URLid tühikuga"
         required: true
+      script:
+        description: "skript"
+        default: "probe.py"
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/probe.py ${{ inputs.urls }}
+      - run: python3 tools/${{ inputs.script || 'probe.py' }} ${{ inputs.urls }}
