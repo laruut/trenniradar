@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T18:42",
+ "generated": "2026-12-12T18:54",
  "sample": false,
  "weather": {
   "today": null,
@@ -878,7 +878,7 @@
    },
    {
     "id": "wflwr-2705",
-    "f": "rb",
+    "f": "road",
     "d": "2027-05-09",
     "n": "Wings for Life World Run",
     "p": "Äpiga kõikjal",
@@ -889,23 +889,9 @@
     "url_kind": "ametlik",
     "price": null,
     "clash": false
-   },
-   {
-    "id": "rb400-lahti-27",
-    "f": "rb",
-    "d": "2027-06-01",
-    "n": "Red Bull 400 Lahti",
-    "p": "Lahti hüppemägi",
-    "trip": "praam + 1 h",
-    "rel": "400 m tõusu hüppemäest üles; 2027 kuupäev leidmata",
-    "st": "chk",
-    "approx": "kuupäev puudub",
-    "url": null,
-    "url_kind": null,
-    "price": null
    }
   ],
-  "alts": 24,
+  "alts": 23,
   "clashes": 1,
   "tips": 3
  },
@@ -973,28 +959,6 @@
     "signal": "buy",
     "week_change": null,
     "low30": null
-   },
-   {
-    "id": "skierg",
-    "item": "SkiErg koos alusega",
-    "sub": "24-7 Fitnessis on SkiErg ja 2 C2 sõudeergomeetrit",
-    "shop": null,
-    "price": null,
-    "ship_included": true,
-    "checked": "2026-12-07",
-    "signal": "no",
-    "skip": true,
-    "signal_text": "Ära osta",
-    "regular": null
-   },
-   {
-    "id": "sled",
-    "item": "Kelk",
-    "sub": "Kelgutöö jõusaalis 8–12 nädalat enne starti",
-    "shop": null,
-    "price": null,
-    "skip": true,
-    "signal": "no"
    }
   ],
   "owned": [
@@ -1024,6 +988,10 @@
     "what": "jooksurajad, SkiErg, sõudeergomeetrid, vabaraskused"
    }
   ],
+  "not_buying": [
+   "SkiErg (24-7 Fitnessis on SkiErg ja 2 C2 sõudeergomeetrit)",
+   "kelk (kelgutöö jõusaalis 8–12 nädalat enne starti)"
+  ],
   "basket": 489.01,
   "basket_regular": 544.9,
   "basket_week": null,
@@ -1031,7 +999,42 @@
   "unpriced": 1,
   "ship_missing": 3
  },
+ "fees": {
+  "name": "Tallinna Maraton",
+  "note": "3 starti: 21,1 + 10 + 42,2 km",
+  "total": 135,
+  "until": "2026-12-31",
+  "next_total": 160,
+  "days_left": 19,
+  "parts": [
+   {
+    "id": "21",
+    "label": "21,1 km",
+    "now": 45,
+    "until": "2026-12-31",
+    "next": 55
+   },
+   {
+    "id": "10",
+    "label": "10 km",
+    "now": 25,
+    "until": "2026-12-31",
+    "next": 30
+   },
+   {
+    "id": "42",
+    "label": "42,2 km",
+    "now": 65,
+    "until": "2026-12-31",
+    "next": 75
+   }
+  ]
+ },
  "changes": [
+  {
+   "cat": "start",
+   "text": "Red Bull 400 Lahti eemaldati kaardilt"
+  },
   {
    "cat": "ilm",
    "text": "Terviseamet: 49. nädalal 529 gripijuhtu (+80 %)"
@@ -1040,43 +1043,50 @@
  "changes_base": "2026-12-11T13:52",
  "hero": {
   "h1": "Täna jookse lindil",
-  "lead": "Valgel ajal pole kuiva ja ohutut tundi. Kõnniteed lähevad libedaks kell 06:00. Pikaks jooksuks on nädala parim aeg K 16.12 kell 10:00–13:00."
+  "lead": "Valgel ajal pole kuiva ja ohutut tundi. Kõnniteed on terve päeva libedad. Pikaks jooksuks on nädala parim aeg K 16.12 kell 10:00–13:00."
  },
  "sources": [
   {
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T18:42",
+   "at": "2026-12-12T18:54",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T18:42",
+   "at": "2026-12-12T18:54",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-12T18:42",
+   "at": "2026-12-12T18:54",
    "note": ""
   },
   {
    "name": "Võistlused, ametlikud lehed",
    "type": "käsitsi 8.12",
    "ok": true,
-   "at": "2026-12-12T18:42",
+   "at": "2026-12-12T18:54",
    "note": "manual"
   },
   {
    "name": "Poodide hinnad",
    "type": "käsitsi 7.12",
    "ok": true,
-   "at": "2026-12-12T18:42",
+   "at": "2026-12-12T18:54",
    "note": "manual"
+  },
+  {
+   "name": "jooks.ee osalustasud",
+   "type": "kraabitud leht",
+   "ok": true,
+   "at": "2026-12-12T18:54",
+   "note": ""
   }
  ]
 }
