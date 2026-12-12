@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T18:31",
+ "generated": "2026-12-12T18:42",
  "sample": false,
  "weather": {
   "today": null,
@@ -318,8 +318,51 @@
   }
  ],
  "flu": {
-  "pending": true,
-  "last": "13. nädal 2026"
+  "year": 2026,
+  "week": 49,
+  "cases": 529,
+  "change": 80.0,
+  "date": "02.12.2026",
+  "last_season": {
+   "key": "2025-W49",
+   "cases": 800
+  },
+  "trend": "tõus",
+  "series": [
+   [
+    "2025-W43",
+    57
+   ],
+   [
+    "2025-W46",
+    125
+   ],
+   [
+    "2025-W49",
+    800
+   ],
+   [
+    "2026-W01",
+    1679
+   ],
+   [
+    "2026-W03",
+    1570
+   ],
+   [
+    "2026-W07",
+    978
+   ],
+   [
+    "2026-W08",
+    723
+   ],
+   [
+    "2026-W49",
+    529
+   ]
+  ],
+  "url": "https://www.terviseamet.ee/sites/default/files/documents/2026-12/Epiid%C3%BClevaade%202026%20n%C3%A4dal%2049.pdf"
  },
  "phase": {
   "goal": {
@@ -329,8 +372,8 @@
    "end": "2027-09-12",
    "days": 273,
    "weeks": 39,
-   "note": "L 10 + 21,1 km, P 42,2 km; 2027 kuupäev esialgne",
-   "approx": true
+   "note": "L 10 + 21,1 km, P 42,2 km",
+   "approx": false
   },
   "current": "Baas",
   "until": "2027-04-10",
@@ -449,9 +492,9 @@
     "weeks": 39,
     "days": 273,
     "place": "Tallinn",
-    "note": "L 10 + 21,1 km, P 42,2 km; 2027 kuupäev esialgne",
+    "note": "L 10 + 21,1 km, P 42,2 km",
     "candidate": false,
-    "approx": true
+    "approx": false
    }
   ]
  },
@@ -470,7 +513,8 @@
     "url": "https://hyrox.com/event/intersport-hyrox-stockholm-arena/",
     "url_kind": "ametlik",
     "price": "alates 1 530 SEK",
-    "price_checked": "8.12"
+    "price_checked": "8.12",
+    "clash": false
    },
    {
     "id": "hyrox-hel-2612",
@@ -486,7 +530,8 @@
     "url": "https://hyrox.com/event/hyrox-helsinki-2/",
     "url_kind": "ametlik",
     "price": "alates 125 €",
-    "price_checked": "8.12"
+    "price_checked": "8.12",
+    "clash": false
    },
    {
     "id": "hyrox-kat-2702",
@@ -501,7 +546,8 @@
     "url": "https://hyrox.com/event/hyrox-katowice/",
     "url_kind": "ametlik",
     "price": "alates 550 PLN",
-    "price_checked": "8.12"
+    "price_checked": "8.12",
+    "clash": false
    },
    {
     "id": "hyrox-cph-2703",
@@ -516,7 +562,8 @@
     "url": "https://hyrox.com/event/hyrox-copenhagen/",
     "url_kind": "ametlik",
     "price": "1 045 DKK · Men välja müüdud",
-    "price_checked": "8.12"
+    "price_checked": "8.12",
+    "clash": false
    },
    {
     "id": "hyrox-waw-2704",
@@ -531,7 +578,8 @@
     "url": "https://hyrox.com/event/hyrox-warsaw-26-27/",
     "url_kind": "ametlik",
     "price": "alates 575 PLN",
-    "price_checked": "8.12"
+    "price_checked": "8.12",
+    "clash": false
    },
    {
     "id": "hyrox-hel-2027",
@@ -561,7 +609,8 @@
     "url": "https://hyrox.com/event/hyrox-krakow-26-27/",
     "url_kind": "ametlik",
     "price": "alates 550 PLN",
-    "price_checked": "8.12"
+    "price_checked": "8.12",
+    "clash": false
    },
    {
     "id": "hyrox-rix-2705",
@@ -576,7 +625,8 @@
     "url": "https://www.roxradar.com/events/hyrox-riga-2027",
     "url_kind": "kalender",
     "price": "100 € · Men välja müüdud",
-    "price_checked": "8.12"
+    "price_checked": "8.12",
+    "clash": false
    },
    {
     "id": "tv-got-2704",
@@ -589,7 +639,8 @@
     "st": "ok",
     "url": "https://toughviking.se/",
     "url_kind": "ametlik",
-    "price": null
+    "price": null,
+    "clash": false
    },
    {
     "id": "tv-stadion-2027",
@@ -617,7 +668,8 @@
     "url": "https://www.toughest.se/en/obstacle-courses/stockholm/",
     "url_kind": "ametlik",
     "price": "899 SEK · 1.01 → 999 SEK",
-    "price_checked": "8.12"
+    "price_checked": "8.12",
+    "clash": false
    },
    {
     "id": "ocr-em-tartu-2706",
@@ -631,7 +683,8 @@
     "tip": true,
     "url": "https://seiklushunt.ee/en/ocrec2027-2",
     "url_kind": "ametlik",
-    "price": null
+    "price": null,
+    "clash": false
    },
    {
     "id": "spartan-lahti-2027",
@@ -647,7 +700,8 @@
     "url": "https://www.spartan.com/en/race/detail/11544/overview",
     "url_kind": "ametlik",
     "price": "Beast alates 184,99 €",
-    "price_checked": "8.12"
+    "price_checked": "8.12",
+    "clash": false
    },
    {
     "id": "tv-djur-2708",
@@ -658,10 +712,10 @@
     "trip": "öölaev",
     "rel": "Kattub Spartan Lahtiga",
     "st": "ok",
-    "clash": true,
     "url": "https://toughviking.se/",
     "url_kind": "ametlik",
-    "price": null
+    "price": null,
+    "clash": false
    },
    {
     "id": "bodom-2705",
@@ -675,7 +729,8 @@
     "st": "ok",
     "url": "https://gotrail.run/en/event/bodom-trail",
     "url_kind": "kalender",
-    "price": null
+    "price": null,
+    "clash": false
    },
    {
     "id": "tartu-maastik-2705",
@@ -688,7 +743,8 @@
     "st": "ok",
     "url": "https://tartumaraton.ee/en/",
     "url_kind": "ametlik",
-    "price": null
+    "price": null,
+    "clash": false
    },
    {
     "id": "nuts-2705",
@@ -701,7 +757,8 @@
     "st": "ok",
     "url": "https://nutskarhunkierros.fi/en",
     "url_kind": "ametlik",
-    "price": null
+    "price": null,
+    "clash": false
    },
    {
     "id": "seiklus-tartu-2705",
@@ -714,7 +771,8 @@
     "st": "ok",
     "url": null,
     "url_kind": null,
-    "price": null
+    "price": null,
+    "clash": false
    },
    {
     "id": "hel-trail-2027",
@@ -728,7 +786,8 @@
     "tip": true,
     "url": "https://www.myhelsinki.fi/fi/events/helsinki-trail-run-2027-2/",
     "url_kind": "kalender",
-    "price": null
+    "price": null,
+    "clash": false
    },
    {
     "id": "ultrax-fin-2706",
@@ -741,7 +800,8 @@
     "st": "chk",
     "url": "https://www.finishers.com/en/e/ultra-x-finland",
     "url_kind": "kalender",
-    "price": null
+    "price": null,
+    "clash": false
    },
    {
     "id": "nuuksio-2709",
@@ -754,7 +814,8 @@
     "st": "chk",
     "url": "https://gotrail.run/en/event/nuuksio-classic-trail-marathon",
     "url_kind": "kalender",
-    "price": null
+    "price": null,
+    "clash": false
    },
    {
     "id": "riga-mar-2705",
@@ -767,7 +828,8 @@
     "st": "ok",
     "url": "https://rimirigamarathon.com/en",
     "url_kind": "ametlik",
-    "price": null
+    "price": null,
+    "clash": true
    },
    {
     "id": "hel-half-2706",
@@ -780,7 +842,8 @@
     "st": "ok",
     "url": "https://www.finishers.com/cs/e/pulmaraton-helsinky",
     "url_kind": "kalender",
-    "price": null
+    "price": null,
+    "clash": false
    },
    {
     "id": "tallinn-mar-2027",
@@ -791,12 +854,12 @@
     "trip": "kodus",
     "rel": "Peaeesmärk: L 11.09 kell 09:00 21,1 km ja kell 14:00 10 km, P 12.09 kell 09:00 42,2 km",
     "mine": true,
-    "approx": "11.–12.09, esialgne",
     "e": "2027-09-12",
     "url": "https://www.jooks.ee/en/tallinn-marathon/42-2",
     "url_kind": "ametlik",
     "price": "10 + 21,1 + 42,2 km kokku 135 € kuni 31.12, siis 160 €",
-    "price_checked": "8.12"
+    "price_checked": "8.12",
+    "st": "ok"
    },
    {
     "id": "tartu-linna-2710",
@@ -810,7 +873,8 @@
     "st": "ok",
     "url": "https://jooks.ee/en/linnajooksud",
     "url_kind": "ametlik",
-    "price": null
+    "price": null,
+    "clash": false
    },
    {
     "id": "wflwr-2705",
@@ -823,7 +887,8 @@
     "st": "ok",
     "url": "https://www.redbull.com/us-en/wings-for-life-world-run-event-date-how-to-enter",
     "url_kind": "ametlik",
-    "price": null
+    "price": null,
+    "clash": false
    },
    {
     "id": "rb400-lahti-27",
@@ -960,12 +1025,18 @@
    }
   ],
   "basket": 489.01,
+  "basket_regular": 544.9,
   "basket_week": null,
   "history_days": 5,
   "unpriced": 1,
   "ship_missing": 3
  },
- "changes": [],
+ "changes": [
+  {
+   "cat": "ilm",
+   "text": "Terviseamet: 49. nädalal 529 gripijuhtu (+80 %)"
+  }
+ ],
  "changes_base": "2026-12-11T13:52",
  "hero": {
   "h1": "Täna jookse lindil",
@@ -976,36 +1047,36 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T18:31",
+   "at": "2026-12-12T18:42",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-12T18:31",
+   "at": "2026-12-12T18:42",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
-   "ok": false,
-   "at": "2026-12-12T18:31",
-   "note": "gripijuhtude rida puudub"
+   "ok": true,
+   "at": "2026-12-12T18:42",
+   "note": ""
   },
   {
    "name": "Võistlused, ametlikud lehed",
    "type": "käsitsi 8.12",
    "ok": true,
-   "at": "2026-12-12T18:31",
-   "note": "kraapijad tulevad järgmises etapis"
+   "at": "2026-12-12T18:42",
+   "note": "manual"
   },
   {
    "name": "Poodide hinnad",
    "type": "käsitsi 7.12",
    "ok": true,
-   "at": "2026-12-12T18:31",
-   "note": "poekraapijad järgmises etapis"
+   "at": "2026-12-12T18:42",
+   "note": "manual"
   }
  ]
 }
