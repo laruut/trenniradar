@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T15:05",
+ "generated": "2026-12-13T16:05",
  "sample": false,
  "weather": {
   "today": {
@@ -9,13 +9,7 @@
    "feels": -8,
    "dry": true
   },
-  "ahead": {
-   "from": 15,
-   "to": 15.32,
-   "minutes": 19,
-   "feels": -8,
-   "dry": true
-  },
+  "ahead": null,
   "yesterday": null,
   "ice": {
    "level": "kõrge",
@@ -118,49 +112,49 @@
    },
    {
     "h": 17,
-    "feels": -7.4,
-    "rain": 0.0,
-    "ice": false,
-    "good": false
-   },
-   {
-    "h": 18,
     "feels": -7.5,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
-    "h": 19,
-    "feels": -7.7,
-    "rain": 0.0,
-    "ice": false,
-    "good": false
-   },
-   {
-    "h": 20,
-    "feels": -7.7,
-    "rain": 0.0,
-    "ice": false,
-    "good": false
-   },
-   {
-    "h": 21,
+    "h": 18,
     "feels": -7.6,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
+    "h": 19,
+    "feels": -7.8,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 20,
+    "feels": -7.8,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 21,
+    "feels": -7.8,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
     "h": 22,
-    "feels": -8.1,
+    "feels": -8.2,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 23,
-    "feels": -8.3,
+    "feels": -8.4,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -1088,8 +1082,8 @@
  ],
  "changes_base": "2026-12-12T23:05",
  "hero": {
-  "h1": "Täna jookse õues kuni kell 15:19",
-  "lead": "Siis on kuiv ja valge, tuulekülm −8 °C. Kõnniteed lähevad libedaks kell 06:00. Pikaks jooksuks on nädala parim aeg R 18.12 kell 10:00–13:00."
+  "h1": "Tänane jooksuaken on möödas, jookse lindil",
+  "lead": "Õues oli hea joosta vahemikus 15:00–15:19. Kõnniteed lähevad libedaks kell 06:00. Pikaks jooksuks on nädala parim aeg R 18.12 kell 10:00–13:00."
  },
  "telegram_channel": "https://t.me/trenniradar",
  "sources": [
@@ -1097,21 +1091,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-13T15:05",
+   "at": "2026-12-13T16:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-13T15:05",
+   "at": "2026-12-13T16:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-13T15:05",
+   "at": "2026-12-13T16:05",
    "note": ""
   },
   {
@@ -1125,21 +1119,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-13T15:05",
+   "at": "2026-12-13T16:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-13T15:05",
+   "at": "2026-12-13T16:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-13T15:05",
+   "at": "2026-12-13T16:05",
    "note": ""
   }
  ]
