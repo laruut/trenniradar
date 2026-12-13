@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-13T13:05",
+ "generated": "2026-12-13T14:05",
  "sample": false,
  "weather": {
   "today": {
    "from": 15,
    "to": 15.32,
    "minutes": 19,
-   "feels": -7,
+   "feels": -8,
    "dry": true
   },
   "ahead": {
    "from": 15,
    "to": 15.32,
    "minutes": 19,
-   "feels": -7,
+   "feels": -8,
    "dry": true
   },
   "yesterday": null,
@@ -90,77 +90,77 @@
    },
    {
     "h": 13,
-    "feels": -7.4,
+    "feels": -7.9,
     "rain": 0.0,
     "ice": true,
     "good": false
    },
    {
     "h": 14,
-    "feels": -7.2,
+    "feels": -7.7,
     "rain": 0.0,
     "ice": true,
     "good": false
    },
    {
     "h": 15,
-    "feels": -7.0,
+    "feels": -7.5,
     "rain": 0.0,
     "ice": false,
     "good": true
    },
    {
     "h": 16,
-    "feels": -7.1,
+    "feels": -7.6,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 17,
-    "feels": -7.0,
+    "feels": -7.5,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 18,
-    "feels": -6.9,
+    "feels": -7.4,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 19,
-    "feels": -7.2,
+    "feels": -7.6,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 20,
-    "feels": -7.0,
+    "feels": -7.3,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 21,
-    "feels": -7.0,
+    "feels": -7.4,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 22,
-    "feels": -7.2,
+    "feels": -7.5,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 23,
-    "feels": -7.4,
+    "feels": -7.7,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -199,7 +199,7 @@
     {
      "date": "2026-12-14",
      "label": "homme",
-     "pen": 27.76,
+     "pen": 27.92,
      "from": 10,
      "to": 13,
      "feels": -6,
@@ -210,13 +210,13 @@
     {
      "date": "2026-12-15",
      "label": "T 15.12",
-     "pen": 13.28,
+     "pen": 13.52,
      "from": 13,
      "to": 15.32,
      "feels": -8,
      "rain": 0.0,
      "ice": false,
-     "score": 20
+     "score": 19
     },
     {
      "date": "2026-12-16",
@@ -966,15 +966,15 @@
     "pickup": false,
     "signal": "wait",
     "signal_text": "Oota",
-    "sub": "Tunturi Platinum malm 24 kg, 2 × 65,99 €, hinnavaatlus.ee odavaim 3 poest. Farmers carry, Men Open",
+    "sub": "Tunturi Platinum malm 24 kg, 2 × 67,97 €, hinnavaatlus.ee odavaim 2 poest. Farmers carry, Men Open",
     "qty": 2,
-    "price": 131.98,
-    "shop": "Kaup24",
+    "price": 135.94,
+    "shop": "BIGBOX.EE",
     "url": "https://www.hinnavaatlus.ee/7948474/tunturi-platinum-cast-iron-kettlebell-24kg/",
     "product": "Tunturi Platinum malm 24 kg",
     "stale": false,
     "regular": null,
-    "alt": 135.94,
+    "alt": 172.98,
     "week_change": null
    },
    {
@@ -998,14 +998,14 @@
     "item": "Raskuskott 20 kg",
     "ship_included": false,
     "signal": "buy",
-    "sub": "Tunturi Platinum Bulgarian Bag 20 kg, hinnavaatlus.ee odavaim 3 poest. Sandbag lunges, Men Open",
-    "price": 49.99,
-    "shop": "Kaup24",
+    "sub": "Tunturi Platinum Bulgarian Bag 20 kg, hinnavaatlus.ee odavaim 2 poest. Sandbag lunges, Men Open",
+    "price": 51.49,
+    "shop": "BIGBOX.EE",
     "url": "https://www.hinnavaatlus.ee/7948542/tunturi-platinum-bulgarian-bag-20kg/",
     "product": "Tunturi Platinum Bulgarian Bag 20 kg",
     "stale": false,
     "regular": null,
-    "alt": 51.49,
+    "alt": 68.49,
     "week_change": null
    }
   ],
@@ -1041,8 +1041,8 @@
    "SkiErg (24-7 Fitnessis on SkiErg ja 2 C2 sõudeergomeetrit)",
    "kelk (kelgutöö jõusaalis 8–12 nädalat enne starti)"
   ],
-  "basket": 388.34,
-  "basket_regular": 462.83,
+  "basket": 393.8,
+  "basket_regular": 516.87,
   "basket_yday": 388.34,
   "basket_week": null,
   "history_days": 2,
@@ -1084,12 +1084,16 @@
   {
    "cat": "ilm",
    "text": "Pika jooksu parim aeg nihkus: R 18.12 10:00–13:00"
+  },
+  {
+   "cat": "raha",
+   "text": "Ostukorv kallines 5 €"
   }
  ],
  "changes_base": "2026-12-12T23:05",
  "hero": {
   "h1": "Täna jookse õues kell 15:00–15:19",
-  "lead": "Siis on kuiv ja valge, tuulekülm −7 °C. Kõnniteed lähevad libedaks kell 06:00. Pikaks jooksuks on nädala parim aeg R 18.12 kell 10:00–13:00."
+  "lead": "Siis on kuiv ja valge, tuulekülm −8 °C. Kõnniteed lähevad libedaks kell 06:00. Pikaks jooksuks on nädala parim aeg R 18.12 kell 10:00–13:00."
  },
  "telegram_channel": "https://t.me/trenniradar",
  "sources": [
@@ -1097,21 +1101,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-13T13:05",
+   "at": "2026-12-13T14:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-13T13:05",
+   "at": "2026-12-13T14:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-13T13:05",
+   "at": "2026-12-13T14:05",
    "note": ""
   },
   {
@@ -1125,21 +1129,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-13T13:05",
+   "at": "2026-12-13T14:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-13T13:05",
+   "at": "2026-12-13T14:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-13T13:05",
+   "at": "2026-12-13T14:05",
    "note": ""
   }
  ]
