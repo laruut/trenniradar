@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T17:05",
+ "generated": "2026-12-13T18:05",
  "sample": false,
  "weather": {
   "today": {
@@ -22,9 +22,9 @@
    "first": 6
   },
   "ice_tomorrow_am": {
-   "level": "kõrge",
-   "hours": 4,
-   "first": 7
+   "level": "madal",
+   "hours": 0,
+   "first": null
   },
   "daylight": {
    "minutes": 369,
@@ -112,49 +112,49 @@
    },
    {
     "h": 17,
-    "feels": -7.3,
+    "feels": -6.8,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 18,
-    "feels": -7.4,
+    "feels": -6.9,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 19,
-    "feels": -7.6,
+    "feels": -7.0,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 20,
-    "feels": -7.6,
+    "feels": -7.0,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 21,
-    "feels": -7.5,
+    "feels": -7.2,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 22,
-    "feels": -8.0,
+    "feels": -7.7,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 23,
-    "feels": -8.2,
+    "feels": -8.0,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -193,24 +193,24 @@
     {
      "date": "2026-12-14",
      "label": "homme",
-     "pen": 29.68,
+     "pen": 8.32,
      "from": 10,
      "to": 13,
-     "feels": -6,
-     "rain": 0.3,
-     "ice": true,
-     "score": 0
+     "feels": -5,
+     "rain": 0.0,
+     "ice": false,
+     "score": 50
     },
     {
      "date": "2026-12-15",
      "label": "T 15.12",
-     "pen": 12.8,
+     "pen": 12.96,
      "from": 13,
      "to": 15.32,
      "feels": -7,
      "rain": 0.0,
      "ice": false,
-     "score": 23
+     "score": 22
     },
     {
      "date": "2026-12-16",
@@ -1091,21 +1091,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-13T17:05",
+   "at": "2026-12-13T18:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-13T17:05",
+   "at": "2026-12-13T18:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-13T17:05",
+   "at": "2026-12-13T18:05",
    "note": ""
   },
   {
@@ -1119,21 +1119,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-13T17:05",
+   "at": "2026-12-13T18:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-13T17:05",
+   "at": "2026-12-13T18:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-13T17:05",
+   "at": "2026-12-13T18:05",
    "note": ""
   }
  ]
