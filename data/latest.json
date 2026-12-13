@@ -1,162 +1,174 @@
 {
- "generated": "2026-12-13T23:05",
+ "generated": "2026-12-14T00:05",
  "sample": false,
  "weather": {
   "today": {
+   "from": 10,
+   "to": 14,
+   "minutes": 240,
+   "feels": -6,
+   "dry": true
+  },
+  "ahead": {
+   "from": 10,
+   "to": 14,
+   "minutes": 240,
+   "feels": -6,
+   "dry": true
+  },
+  "yesterday": {
    "from": 15,
    "to": 15.32,
    "minutes": 19,
    "feels": -8,
    "dry": true
   },
-  "ahead": null,
-  "yesterday": null,
   "ice": {
+   "level": "kõrge",
+   "hours": 10,
+   "first": 14
+  },
+  "ice_yesterday": {
    "level": "kõrge",
    "hours": 9,
    "first": 6
   },
-  "ice_yesterday": {
+  "ice_tomorrow_am": {
    "level": "kõrge",
-   "hours": 18,
+   "hours": 5,
    "first": 6
   },
-  "ice_tomorrow_am": {
-   "level": "madal",
-   "hours": 0,
-   "first": null
-  },
   "daylight": {
-   "minutes": 369,
+   "minutes": 368,
    "change": -1,
-   "sunrise": 9.166666666666666,
+   "sunrise": 9.183333333333334,
    "sunset": 15.316666666666666
   },
   "chart": [
    {
     "h": 6,
-    "feels": -8.1,
-    "rain": 0.3,
-    "ice": true,
-    "good": false
-   },
-   {
-    "h": 7,
-    "feels": -8.3,
-    "rain": 0.2,
-    "ice": true,
-    "good": false
-   },
-   {
-    "h": 8,
-    "feels": -8.4,
-    "rain": 0.1,
-    "ice": true,
-    "good": false
-   },
-   {
-    "h": 9,
-    "feels": -8.3,
-    "rain": 0.0,
-    "ice": true,
-    "good": false
-   },
-   {
-    "h": 10,
-    "feels": -8.2,
-    "rain": 0.0,
-    "ice": true,
-    "good": false
-   },
-   {
-    "h": 11,
-    "feels": -7.9,
-    "rain": 0.0,
-    "ice": true,
-    "good": false
-   },
-   {
-    "h": 12,
-    "feels": -7.7,
-    "rain": 0.0,
-    "ice": true,
-    "good": false
-   },
-   {
-    "h": 13,
-    "feels": -7.9,
-    "rain": 0.0,
-    "ice": true,
-    "good": false
-   },
-   {
-    "h": 14,
-    "feels": -8.1,
-    "rain": 0.0,
-    "ice": true,
-    "good": false
-   },
-   {
-    "h": 15,
-    "feels": -7.8,
-    "rain": 0.0,
-    "ice": false,
-    "good": true
-   },
-   {
-    "h": 16,
-    "feels": -7.5,
-    "rain": 0.0,
-    "ice": false,
-    "good": false
-   },
-   {
-    "h": 17,
-    "feels": -6.8,
-    "rain": 0.0,
-    "ice": false,
-    "good": false
-   },
-   {
-    "h": 18,
     "feels": -6.6,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
-    "h": 19,
+    "h": 7,
+    "feels": -6.4,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 8,
+    "feels": -6.2,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 9,
+    "feels": -6.3,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 10,
     "feels": -6.5,
     "rain": 0.0,
     "ice": false,
+    "good": true
+   },
+   {
+    "h": 11,
+    "feels": -6.5,
+    "rain": 0.0,
+    "ice": false,
+    "good": true
+   },
+   {
+    "h": 12,
+    "feels": -6.2,
+    "rain": 0.0,
+    "ice": false,
+    "good": true
+   },
+   {
+    "h": 13,
+    "feels": -6.2,
+    "rain": 0.0,
+    "ice": false,
+    "good": true
+   },
+   {
+    "h": 14,
+    "feels": -6.0,
+    "rain": 0.1,
+    "ice": true,
+    "good": false
+   },
+   {
+    "h": 15,
+    "feels": -6.5,
+    "rain": 0.1,
+    "ice": true,
+    "good": false
+   },
+   {
+    "h": 16,
+    "feels": -6.0,
+    "rain": 0.2,
+    "ice": true,
+    "good": false
+   },
+   {
+    "h": 17,
+    "feels": -6.1,
+    "rain": 0.2,
+    "ice": true,
+    "good": false
+   },
+   {
+    "h": 18,
+    "feels": -5.7,
+    "rain": 0.2,
+    "ice": true,
+    "good": false
+   },
+   {
+    "h": 19,
+    "feels": -5.8,
+    "rain": 0.3,
+    "ice": true,
     "good": false
    },
    {
     "h": 20,
-    "feels": -6.1,
-    "rain": 0.0,
-    "ice": false,
+    "feels": -6.0,
+    "rain": 0.5,
+    "ice": true,
     "good": false
    },
    {
     "h": 21,
-    "feels": -6.1,
-    "rain": 0.0,
-    "ice": false,
+    "feels": -5.9,
+    "rain": 0.3,
+    "ice": true,
     "good": false
    },
    {
     "h": 22,
-    "feels": -6.8,
-    "rain": 0.0,
-    "ice": false,
+    "feels": -5.8,
+    "rain": 0.1,
+    "ice": true,
     "good": false
    },
    {
     "h": 23,
-    "feels": -7.1,
-    "rain": 0.0,
-    "ice": false,
+    "feels": -5.7,
+    "rain": 0.1,
+    "ice": true,
     "good": false
    }
   ],
@@ -185,26 +197,20 @@
    },
    "days": [
     {
-     "date": "2026-12-13",
-     "label": "täna",
-     "pen": null,
-     "score": null
-    },
-    {
      "date": "2026-12-14",
-     "label": "homme",
-     "pen": 9.12,
+     "label": "täna",
+     "pen": 10.32,
      "from": 11,
      "to": 14,
      "feels": -6,
      "rain": 0.0,
      "ice": false,
-     "score": 45
+     "score": 38
     },
     {
      "date": "2026-12-15",
-     "label": "T 15.12",
-     "pen": 13.04,
+     "label": "homme",
+     "pen": 12.96,
      "from": 13,
      "to": 15.32,
      "feels": -7,
@@ -255,6 +261,17 @@
      "rain": 0.0,
      "ice": false,
      "score": 77
+    },
+    {
+     "date": "2026-12-20",
+     "label": "P 20.12",
+     "pen": 5.85,
+     "from": 10,
+     "to": 13,
+     "feels": -4,
+     "rain": 0.0,
+     "ice": false,
+     "score": 65
     }
    ]
   }
@@ -370,7 +387,7 @@
    "name": "Tallinna Maraton 73,3 km",
    "date": "2027-09-11",
    "end": "2027-09-12",
-   "days": 272,
+   "days": 271,
    "weeks": 38,
    "note": "L 10 + 21,1 km, P 42,2 km",
    "approx": false
@@ -380,19 +397,19 @@
   "next": {
    "phase": "Arendus",
    "from": "2027-04-24",
-   "in_days": 132
+   "in_days": 131
   },
   "next_start": {
    "id": "hyrox-hel-2027",
    "name": "HYROX Helsinki",
    "date": "2027-04-16",
-   "days": 124,
+   "days": 123,
    "weeks": 17
   },
   "segments": [
    {
     "phase": "Baas",
-    "from": "2026-12-13",
+    "from": "2026-12-14",
     "to": "2027-04-10"
    },
    {
@@ -457,7 +474,7 @@
     "name": "HYROX Helsinki",
     "date": "2027-04-16",
     "weeks": 17,
-    "days": 124,
+    "days": 123,
     "place": "Helsinki, Messukeskus",
     "note": "Men Open",
     "candidate": false,
@@ -468,7 +485,7 @@
     "name": "Tough Viking Stockholms Stadion",
     "date": "2027-05-15",
     "weeks": 21,
-    "days": 153,
+    "days": 152,
     "place": "Stockholm",
     "note": "8 km, ~27 takistust",
     "candidate": false,
@@ -479,7 +496,7 @@
     "name": "Helsinki Trail Run",
     "date": "2027-06-19",
     "weeks": 26,
-    "days": 188,
+    "days": 187,
     "place": "Helsinki, Maunula",
     "note": "juunikuu traili kandidaat",
     "candidate": true,
@@ -490,7 +507,7 @@
     "name": "Tallinna Maraton 73,3 km",
     "date": "2027-09-11",
     "weeks": 38,
-    "days": 272,
+    "days": 271,
     "place": "Tallinn",
     "note": "L 10 + 21,1 km, P 42,2 km",
     "candidate": false,
@@ -500,23 +517,6 @@
  },
  "events": {
   "list": [
-   {
-    "id": "hyrox-sto-2612",
-    "f": "hyrox",
-    "d": "2026-12-10",
-    "e": "2026-12-13",
-    "n": "HYROX Stockholm",
-    "p": "Stockholm",
-    "trip": "öölaev",
-    "rel": "Tulemused tulevad enne 13.12: värske võrdlusalus",
-    "st": "ok",
-    "url": "https://hyrox.com/event/intersport-hyrox-stockholm-arena/",
-    "url_kind": "ametlik",
-    "price": "alates 1 530 SEK",
-    "price_checked": "8.12",
-    "clash": false,
-    "page_ok": true
-   },
    {
     "id": "hyrox-hel-2612",
     "f": "hyrox",
@@ -916,7 +916,7 @@
     "page_ok": true
    }
   ],
-  "alts": 23,
+  "alts": 22,
   "clashes": 1,
   "tips": 3
  },
@@ -1039,7 +1039,7 @@
   "basket_regular": 462.83,
   "basket_yday": 388.34,
   "basket_week": null,
-  "history_days": 2,
+  "history_days": 3,
   "unpriced": 0,
   "ship_missing": 5
  },
@@ -1049,7 +1049,7 @@
   "total": 135,
   "until": "2026-12-31",
   "next_total": 160,
-  "days_left": 18,
+  "days_left": 17,
   "parts": [
    {
     "id": "21",
@@ -1074,11 +1074,16 @@
    }
   ]
  },
- "changes": [],
- "changes_base": "2026-12-12T23:05",
+ "changes": [
+  {
+   "cat": "ilm",
+   "text": "Homme hommikul on kõnniteed libedad"
+  }
+ ],
+ "changes_base": "2026-12-13T23:05",
  "hero": {
-  "h1": "Tänane jooksuaken on möödas, jookse lindil",
-  "lead": "Õues oli hea joosta vahemikus 15:00–15:19. Kõnniteed lähevad libedaks kell 06:00. Pikaks jooksuks on nädala parim aeg K 16.12 kell 10:00–13:00."
+  "h1": "Täna jookse õues kell 10:00–14:00",
+  "lead": "Siis on kuiv ja valge, tuulekülm −6 °C. Kõnniteed lähevad libedaks kell 14:00. Pikaks jooksuks on nädala parim aeg K 16.12 kell 10:00–13:00."
  },
  "telegram_channel": "https://t.me/trenniradar",
  "sources": [
@@ -1086,49 +1091,49 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-13T23:05",
+   "at": "2026-12-14T00:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-13T23:05",
+   "at": "2026-12-14T00:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-13T23:05",
+   "at": "2026-12-14T00:05",
    "note": ""
   },
   {
    "name": "Võistluste ametlikud lehed",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-13T00:05",
-   "note": "25/25 lehte vastas, kuupäev leitud 20"
+   "at": "2026-12-14T00:05",
+   "note": "24/24 lehte vastas, kuupäev leitud 20"
   },
   {
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-13T23:05",
+   "at": "2026-12-14T00:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-13T23:05",
+   "at": "2026-12-14T00:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-13T23:05",
+   "at": "2026-12-14T00:05",
    "note": ""
   }
  ]

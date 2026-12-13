@@ -1,11 +1,7 @@
 {
- "date": "2026-12-13",
- "at": "2026-12-13T00:05",
+ "date": "2026-12-14",
+ "at": "2026-12-14T00:05",
  "res": {
-  "hyrox-sto-2612": {
-   "ok": true,
-   "seen": true
-  },
   "hyrox-hel-2612": {
    "ok": true,
    "seen": true
@@ -100,7 +96,7 @@
   },
   "wflwr-2705": {
    "ok": true,
-   "seen": false
+   "seen": true
   }
  }
 }
