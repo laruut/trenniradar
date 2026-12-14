@@ -1,6 +1,6 @@
 {
- "date": "2026-12-14",
- "at": "2026-12-14T00:05",
+ "date": "2026-12-15",
+ "at": "2026-12-15T00:05",
  "res": {
   "hyrox-hel-2612": {
    "ok": true,
@@ -79,8 +79,8 @@
    "seen": true
   },
   "riga-mar-2705": {
-   "ok": true,
-   "seen": true
+   "ok": false,
+   "seen": false
   },
   "hel-half-2706": {
    "ok": true,
@@ -95,8 +95,8 @@
    "seen": false
   },
   "wflwr-2705": {
-   "ok": true,
-   "seen": true
+   "ok": false,
+   "seen": false
   }
  }
 }
