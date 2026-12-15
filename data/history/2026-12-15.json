@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T16:05",
+ "generated": "2026-12-15T17:05",
  "sample": false,
  "weather": {
   "today": {
@@ -118,35 +118,35 @@
    },
    {
     "h": 17,
-    "feels": -8.0,
+    "feels": -8.1,
     "rain": 0.2,
     "ice": true,
     "good": false
    },
    {
     "h": 18,
-    "feels": -7.8,
+    "feels": -7.9,
     "rain": 0.4,
     "ice": true,
     "good": false
    },
    {
     "h": 19,
-    "feels": -7.9,
+    "feels": -8.0,
     "rain": 1.1,
     "ice": true,
     "good": false
    },
    {
     "h": 20,
-    "feels": -7.6,
+    "feels": -7.7,
     "rain": 1.3,
     "ice": true,
     "good": false
    },
    {
     "h": 21,
-    "feels": -7.5,
+    "feels": -7.6,
     "rain": 1.0,
     "ice": true,
     "good": false
@@ -160,7 +160,7 @@
    },
    {
     "h": 23,
-    "feels": -6.3,
+    "feels": -6.4,
     "rain": 0.2,
     "ice": true,
     "good": false
@@ -1080,21 +1080,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-15T16:05",
+   "at": "2026-12-15T17:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-15T16:05",
+   "at": "2026-12-15T17:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-15T16:05",
+   "at": "2026-12-15T17:05",
    "note": ""
   },
   {
@@ -1108,21 +1108,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-15T16:05",
+   "at": "2026-12-15T17:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-15T16:05",
+   "at": "2026-12-15T17:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-15T16:05",
+   "at": "2026-12-15T17:05",
    "note": ""
   }
  ]
