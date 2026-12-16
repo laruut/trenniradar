@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T02:05",
+ "generated": "2026-12-16T03:05",
  "sample": false,
  "weather": {
   "today": {
@@ -1086,21 +1086,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-16T02:05",
+   "at": "2026-12-16T03:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-16T02:05",
+   "at": "2026-12-16T03:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-16T02:05",
+   "at": "2026-12-16T03:05",
    "note": ""
   },
   {
@@ -1114,21 +1114,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-16T02:05",
+   "at": "2026-12-16T03:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-16T02:05",
+   "at": "2026-12-16T03:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-16T02:05",
+   "at": "2026-12-16T03:05",
    "note": ""
   }
  ]
