@@ -232,20 +232,20 @@
     {
      "date": "2026-12-19",
      "label": "L 19.12",
-     "pen": 2.0,
+     "pen": 5.03,
      "from": 10,
      "to": 13,
-     "feels": -3,
+     "feels": -4,
      "rain": 0.0,
      "ice": false,
-     "score": 88
+     "score": 70
     },
     {
      "date": "2026-12-20",
      "label": "P 20.12",
      "pen": 0.0,
-     "from": 10,
-     "to": 13,
+     "from": 12,
+     "to": 15,
      "feels": -1,
      "rain": 0.0,
      "ice": false,
@@ -254,24 +254,24 @@
     {
      "date": "2026-12-21",
      "label": "E 21.12",
-     "pen": 0.0,
+     "pen": 0.8,
      "from": 10,
      "to": 13,
      "feels": -2,
-     "rain": 0.0,
+     "rain": 0.1,
      "ice": false,
-     "score": 100
+     "score": 95
     },
     {
      "date": "2026-12-22",
      "label": "T 22.12",
-     "pen": 4.0,
+     "pen": 1.6,
      "from": 13,
      "to": 15.35,
-     "feels": -2,
-     "rain": 0.5,
+     "feels": -1,
+     "rain": 0.2,
      "ice": false,
-     "score": 76
+     "score": 90
     }
    ]
   }
