@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T05:05",
+ "generated": "2026-12-17T06:05",
  "sample": false,
  "weather": {
   "today": null,
@@ -35,113 +35,113 @@
   "chart": [
    {
     "h": 6,
-    "feels": 1.7,
+    "feels": 2.1,
     "rain": 0.2,
     "ice": false,
     "good": false
    },
    {
     "h": 7,
-    "feels": 2.2,
+    "feels": 2.5,
     "rain": 0.4,
     "ice": false,
     "good": false
    },
    {
     "h": 8,
+    "feels": 1.4,
+    "rain": 0.7,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 9,
     "feels": 1.3,
     "rain": 0.6,
     "ice": false,
     "good": false
    },
    {
-    "h": 9,
-    "feels": 1.1,
-    "rain": 0.4,
-    "ice": false,
-    "good": false
-   },
-   {
     "h": 10,
-    "feels": 0.9,
-    "rain": 0.8,
+    "feels": 1.1,
+    "rain": 0.7,
     "ice": false,
     "good": false
    },
    {
     "h": 11,
-    "feels": 0.9,
-    "rain": 0.8,
-    "ice": false,
-    "good": false
-   },
-   {
-    "h": 12,
-    "feels": 0.7,
-    "rain": 0.6,
-    "ice": false,
-    "good": false
-   },
-   {
-    "h": 13,
-    "feels": 0.8,
-    "rain": 0.6,
-    "ice": false,
-    "good": false
-   },
-   {
-    "h": 14,
     "feels": 1.0,
     "rain": 0.6,
     "ice": false,
     "good": false
    },
    {
+    "h": 12,
+    "feels": 0.9,
+    "rain": 0.5,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 13,
+    "feels": 1.0,
+    "rain": 0.5,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 14,
+    "feels": 1.1,
+    "rain": 0.5,
+    "ice": false,
+    "good": false
+   },
+   {
     "h": 15,
-    "feels": 1.2,
+    "feels": 1.3,
     "rain": 0.6,
     "ice": false,
     "good": false
    },
    {
     "h": 16,
-    "feels": 1.3,
-    "rain": 0.5,
+    "feels": 1.1,
+    "rain": 0.6,
     "ice": false,
     "good": false
    },
    {
     "h": 17,
-    "feels": 1.3,
-    "rain": 0.6,
+    "feels": 1.4,
+    "rain": 0.5,
     "ice": false,
     "good": false
    },
    {
     "h": 18,
-    "feels": 1.6,
-    "rain": 0.6,
+    "feels": 1.4,
+    "rain": 0.7,
     "ice": false,
     "good": false
    },
    {
     "h": 19,
-    "feels": 1.2,
-    "rain": 0.3,
+    "feels": 1.3,
+    "rain": 0.7,
     "ice": false,
     "good": false
    },
    {
     "h": 20,
-    "feels": 1.0,
-    "rain": 0.1,
+    "feels": 1.7,
+    "rain": 0.4,
     "ice": false,
     "good": false
    },
    {
     "h": 21,
-    "feels": 1.1,
-    "rain": 0.1,
+    "feels": 1.2,
+    "rain": 0.2,
     "ice": false,
     "good": false
    },
@@ -154,8 +154,8 @@
    },
    {
     "h": 23,
-    "feels": 1.0,
-    "rain": 0.1,
+    "feels": 1.2,
+    "rain": 0.0,
     "ice": false,
     "good": false
    }
@@ -167,7 +167,7 @@
     "pen": 0.0,
     "from": 10,
     "to": 13,
-    "feels": 0,
+    "feels": 1,
     "rain": 0.0,
     "ice": false,
     "score": 100
@@ -187,13 +187,13 @@
     {
      "date": "2026-12-17",
      "label": "täna",
-     "pen": 16.98,
-     "from": 13,
-     "to": 15.32,
+     "pen": 15.24,
+     "from": 12,
+     "to": 15,
      "feels": 1,
-     "rain": 1.8,
+     "rain": 1.5,
      "ice": false,
-     "score": 0
+     "score": 9
     },
     {
      "date": "2026-12-18",
@@ -201,7 +201,7 @@
      "pen": 0.0,
      "from": 10,
      "to": 13,
-     "feels": 0,
+     "feels": 1,
      "rain": 0.0,
      "ice": false,
      "score": 100
@@ -209,13 +209,13 @@
     {
      "date": "2026-12-19",
      "label": "L 19.12",
-     "pen": 3.92,
+     "pen": 5.21,
      "from": 11,
      "to": 14,
      "feels": -3,
-     "rain": 0.1,
+     "rain": 0.0,
      "ice": false,
-     "score": 76
+     "score": 69
     },
     {
      "date": "2026-12-20",
@@ -1079,21 +1079,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-17T05:05",
+   "at": "2026-12-17T06:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-17T05:05",
+   "at": "2026-12-17T06:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-17T05:05",
+   "at": "2026-12-17T06:05",
    "note": ""
   },
   {
@@ -1107,21 +1107,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-17T05:05",
+   "at": "2026-12-17T06:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-17T05:05",
+   "at": "2026-12-17T06:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-17T05:05",
+   "at": "2026-12-17T06:05",
    "note": ""
   }
  ]
