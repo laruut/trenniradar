@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T09:05",
+ "generated": "2026-12-18T10:05",
  "sample": false,
  "weather": {
   "today": {
@@ -62,21 +62,21 @@
    },
    {
     "h": 9,
-    "feels": 0.7,
+    "feels": 0.6,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 10,
-    "feels": 0.7,
+    "feels": 0.6,
     "rain": 0.0,
     "ice": false,
     "good": true
    },
    {
     "h": 11,
-    "feels": 0.7,
+    "feels": 0.6,
     "rain": 0.0,
     "ice": false,
     "good": true
@@ -90,7 +90,7 @@
    },
    {
     "h": 13,
-    "feels": 0.0,
+    "feels": -0.0,
     "rain": 0.0,
     "ice": false,
     "good": true
@@ -125,7 +125,7 @@
    },
    {
     "h": 18,
-    "feels": 0.1,
+    "feels": -0.0,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -146,7 +146,7 @@
    },
    {
     "h": 21,
-    "feels": -1.0,
+    "feels": -1.1,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -171,9 +171,9 @@
     "date": "2026-12-18",
     "label": "täna",
     "pen": 0.0,
-    "from": 10,
-    "to": 13,
-    "feels": 1,
+    "from": 11,
+    "to": 14,
+    "feels": 0,
     "rain": 0.0,
     "ice": false,
     "score": 100
@@ -194,9 +194,9 @@
      "date": "2026-12-18",
      "label": "täna",
      "pen": 0.0,
-     "from": 10,
-     "to": 13,
-     "feels": 1,
+     "from": 11,
+     "to": 14,
+     "feels": 0,
      "rain": 0.0,
      "ice": false,
      "score": 100
@@ -226,46 +226,46 @@
     {
      "date": "2026-12-21",
      "label": "E 21.12",
-     "pen": 0.0,
-     "from": 12,
-     "to": 15,
+     "pen": 0.8,
+     "from": 13,
+     "to": 15.33,
      "feels": 0,
-     "rain": 0.0,
+     "rain": 0.1,
      "ice": false,
-     "score": 100
+     "score": 95
     },
     {
      "date": "2026-12-22",
      "label": "T 22.12",
-     "pen": 0.0,
-     "from": 12,
-     "to": 15,
+     "pen": 0.8,
+     "from": 10,
+     "to": 13,
      "feels": 1,
-     "rain": 0.0,
+     "rain": 0.1,
      "ice": false,
-     "score": 100
+     "score": 95
     },
     {
      "date": "2026-12-23",
      "label": "K 23.12",
-     "pen": 3.2,
+     "pen": 4.8,
      "from": 10,
      "to": 13,
      "feels": 1,
-     "rain": 0.4,
+     "rain": 0.6,
      "ice": false,
-     "score": 81
+     "score": 71
     },
     {
      "date": "2026-12-24",
      "label": "N 24.12",
-     "pen": 0.79,
-     "from": 10,
-     "to": 13,
-     "feels": -1,
-     "rain": 0.0,
+     "pen": 1.6,
+     "from": 13,
+     "to": 15.37,
+     "feels": 0,
+     "rain": 0.2,
      "ice": false,
-     "score": 95
+     "score": 90
     }
    ]
   }
@@ -1071,8 +1071,8 @@
  "changes": [],
  "changes_base": "2026-12-17T23:05",
  "hero": {
-  "h1": "Täna jookse õues kell 10:00–15:19",
-  "lead": "Siis on kuiv ja valge, tuulekülm 0 °C. Pikaks jooksuks on nädala parim aeg täna kell 10:00–13:00."
+  "h1": "Täna jookse õues kuni kell 15:19",
+  "lead": "Siis on kuiv ja valge, tuulekülm 0 °C. Pikaks jooksuks on nädala parim aeg täna kell 11:00–14:00."
  },
  "telegram_channel": "https://t.me/trenniradar",
  "sources": [
@@ -1080,22 +1080,22 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-18T09:05",
+   "at": "2026-12-18T10:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-18T09:05",
+   "at": "2026-12-18T10:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
-   "ok": true,
-   "at": "2026-12-18T09:05",
-   "note": ""
+   "ok": false,
+   "at": "2026-12-18T10:05",
+   "note": "nädal puudub"
   },
   {
    "name": "Võistluste ametlikud lehed",
@@ -1108,21 +1108,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": false,
-   "at": "2026-12-18T09:05",
+   "at": "2026-12-18T10:05",
    "note": "6/6 lehte vahemälust"
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-18T09:05",
+   "at": "2026-12-18T10:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-18T09:05",
+   "at": "2026-12-18T10:05",
    "note": ""
   }
  ]
