@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T11:07",
+ "generated": "2026-12-18T12:05",
  "sample": false,
  "weather": {
   "today": {
@@ -10,9 +10,9 @@
    "dry": true
   },
   "ahead": {
-   "from": 11,
+   "from": 12,
    "to": 15.32,
-   "minutes": 259,
+   "minutes": 199,
    "feels": 0,
    "dry": true
   },
@@ -83,14 +83,14 @@
    },
    {
     "h": 12,
-    "feels": 0.5,
+    "feels": 0.7,
     "rain": 0.0,
     "ice": false,
     "good": true
    },
    {
     "h": 13,
-    "feels": -0.1,
+    "feels": 0.2,
     "rain": 0.0,
     "ice": false,
     "good": true
@@ -104,49 +104,49 @@
    },
    {
     "h": 15,
-    "feels": -0.3,
+    "feels": -0.5,
     "rain": 0.0,
     "ice": false,
     "good": true
    },
    {
     "h": 16,
-    "feels": -0.4,
+    "feels": -0.2,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 17,
-    "feels": -0.4,
-    "rain": 0.0,
-    "ice": false,
-    "good": false
-   },
-   {
-    "h": 18,
     "feels": -0.0,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
+    "h": 18,
+    "feels": 0.3,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
     "h": 19,
-    "feels": -0.5,
+    "feels": -0.4,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 20,
-    "feels": -0.5,
+    "feels": -0.7,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 21,
-    "feels": -1.1,
+    "feels": -1.2,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -160,7 +160,7 @@
    },
    {
     "h": 23,
-    "feels": -1.4,
+    "feels": -1.2,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -171,8 +171,8 @@
     "date": "2026-12-18",
     "label": "täna",
     "pen": 0.0,
-    "from": 12,
-    "to": 15,
+    "from": 13,
+    "to": 15.32,
     "feels": 0,
     "rain": 0.0,
     "ice": false,
@@ -182,9 +182,9 @@
     "date": "2026-12-20",
     "label": "P 20.12",
     "pen": 0.0,
-    "from": 10,
-    "to": 13,
-    "feels": -1,
+    "from": 12,
+    "to": 15,
+    "feels": 0,
     "rain": 0.0,
     "ice": false,
     "score": 100
@@ -194,8 +194,8 @@
      "date": "2026-12-18",
      "label": "täna",
      "pen": 0.0,
-     "from": 12,
-     "to": 15,
+     "from": 13,
+     "to": 15.32,
      "feels": 0,
      "rain": 0.0,
      "ice": false,
@@ -204,21 +204,21 @@
     {
      "date": "2026-12-19",
      "label": "homme",
-     "pen": 4.54,
+     "pen": 3.8,
      "from": 10,
      "to": 13,
      "feels": -3,
-     "rain": 0.1,
+     "rain": 0.0,
      "ice": false,
-     "score": 73
+     "score": 77
     },
     {
      "date": "2026-12-20",
      "label": "P 20.12",
      "pen": 0.0,
-     "from": 10,
-     "to": 13,
-     "feels": -1,
+     "from": 12,
+     "to": 15,
+     "feels": 0,
      "rain": 0.0,
      "ice": false,
      "score": 100
@@ -954,13 +954,13 @@
     "pickup": false,
     "signal": "wait",
     "signal_text": "Oota",
-    "sub": "Tunturi Platinum malm 24 kg, 2 × 65,99 €, hinnavaatlus.ee odavaim 3 poest, vahemälust. Farmers carry, Men Open",
+    "sub": "Tunturi Platinum malm 24 kg, 2 × 65,99 €, hinnavaatlus.ee odavaim 3 poest. Farmers carry, Men Open",
     "qty": 2,
     "price": 131.98,
     "shop": "Kaup24",
     "url": "https://www.hinnavaatlus.ee/7948474/tunturi-platinum-cast-iron-kettlebell-24kg/",
     "product": "Tunturi Platinum malm 24 kg",
-    "stale": true,
+    "stale": false,
     "regular": null,
     "alt": 135.94,
     "week_change": null
@@ -971,12 +971,12 @@
     "ship_included": false,
     "signal": "wait",
     "pickup": false,
-    "sub": "Tunturi Platinum Wall Ball 6 kg, hinnavaatlus.ee odavaim 4 poest, vahemälust. HYROX wall balls, Men Open",
+    "sub": "Tunturi Platinum Wall Ball 6 kg, hinnavaatlus.ee odavaim 4 poest. HYROX wall balls, Men Open",
     "price": 38.36,
     "shop": "BIGBOX.EE",
     "url": "https://www.hinnavaatlus.ee/7948549/tunturi-platinum-wall-ball-6kg/",
     "product": "Tunturi Platinum Wall Ball 6 kg",
-    "stale": true,
+    "stale": false,
     "regular": null,
     "alt": 51.5,
     "week_change": null
@@ -986,12 +986,12 @@
     "item": "Raskuskott 20 kg",
     "ship_included": false,
     "signal": "buy",
-    "sub": "Tunturi Platinum Bulgarian Bag 20 kg, hinnavaatlus.ee odavaim 3 poest, vahemälust. Sandbag lunges, Men Open",
+    "sub": "Tunturi Platinum Bulgarian Bag 20 kg, hinnavaatlus.ee odavaim 3 poest. Sandbag lunges, Men Open",
     "price": 49.99,
     "shop": "Kaup24",
     "url": "https://www.hinnavaatlus.ee/7948542/tunturi-platinum-bulgarian-bag-20kg/",
     "product": "Tunturi Platinum Bulgarian Bag 20 kg",
-    "stale": true,
+    "stale": false,
     "regular": null,
     "alt": 51.49,
     "week_change": null
@@ -1072,7 +1072,7 @@
  "changes_base": "2026-12-17T23:05",
  "hero": {
   "h1": "Täna jookse õues kuni kell 15:19",
-  "lead": "Siis on kuiv ja valge, tuulekülm 0 °C. Pikaks jooksuks on nädala parim aeg täna kell 12:00–15:00."
+  "lead": "Siis on kuiv ja valge, tuulekülm 0 °C. Pikaks jooksuks on nädala parim aeg täna kell 13:00–15:19."
  },
  "telegram_channel": "https://t.me/trenniradar",
  "sources": [
@@ -1080,21 +1080,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-18T11:07",
+   "at": "2026-12-18T12:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-18T11:07",
+   "at": "2026-12-18T12:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-18T11:07",
+   "at": "2026-12-18T12:05",
    "note": "nädal puudub"
   },
   {
@@ -1107,22 +1107,22 @@
   {
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
-   "ok": false,
-   "at": "2026-12-18T11:07",
-   "note": "6/6 lehte vahemälust"
+   "ok": true,
+   "at": "2026-12-18T12:05",
+   "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-18T11:07",
+   "at": "2026-12-18T12:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-18T11:07",
+   "at": "2026-12-18T12:05",
    "note": ""
   }
  ]
