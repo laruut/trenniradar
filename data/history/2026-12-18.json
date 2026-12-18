@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T14:05",
+ "generated": "2026-12-18T15:05",
  "sample": false,
  "weather": {
   "today": {
@@ -10,9 +10,9 @@
    "dry": true
   },
   "ahead": {
-   "from": 14,
+   "from": 15,
    "to": 15.32,
-   "minutes": 79,
+   "minutes": 19,
    "feels": -1,
    "dry": true
   },
@@ -97,70 +97,70 @@
    },
    {
     "h": 14,
-    "feels": -0.3,
+    "feels": -0.6,
     "rain": 0.0,
     "ice": false,
     "good": true
    },
    {
     "h": 15,
-    "feels": -0.7,
+    "feels": -0.9,
     "rain": 0.0,
     "ice": false,
     "good": true
    },
    {
     "h": 16,
-    "feels": -0.3,
+    "feels": -0.7,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 17,
-    "feels": -0.1,
-    "rain": 0.0,
-    "ice": false,
-    "good": false
-   },
-   {
-    "h": 18,
-    "feels": 0.4,
-    "rain": 0.0,
-    "ice": false,
-    "good": false
-   },
-   {
-    "h": 19,
     "feels": -0.4,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
+    "h": 18,
+    "feels": -0.1,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
+    "h": 19,
+    "feels": -0.5,
+    "rain": 0.0,
+    "ice": false,
+    "good": false
+   },
+   {
     "h": 20,
-    "feels": -0.6,
+    "feels": -0.7,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 21,
-    "feels": -1.1,
+    "feels": -1.0,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 22,
-    "feels": -1.2,
+    "feels": -1.4,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 23,
-    "feels": -1.2,
+    "feels": -1.7,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -171,9 +171,9 @@
     "date": "2026-12-20",
     "label": "P 20.12",
     "pen": 0.0,
-    "from": 12,
-    "to": 15,
-    "feels": 0,
+    "from": 11,
+    "to": 14,
+    "feels": -1,
     "rain": 0.0,
     "ice": false,
     "score": 100
@@ -199,21 +199,21 @@
     {
      "date": "2026-12-19",
      "label": "homme",
-     "pen": 3.8,
+     "pen": 4.0,
      "from": 10,
      "to": 13,
      "feels": -3,
      "rain": 0.0,
      "ice": false,
-     "score": 77
+     "score": 76
     },
     {
      "date": "2026-12-20",
      "label": "P 20.12",
      "pen": 0.0,
-     "from": 12,
-     "to": 15,
-     "feels": 0,
+     "from": 11,
+     "to": 14,
+     "feels": -1,
      "rain": 0.0,
      "ice": false,
      "score": 100
@@ -1066,13 +1066,13 @@
  "changes": [
   {
    "cat": "ilm",
-   "text": "Pika jooksu parim aeg nihkus: P 20.12 12:00–15:00"
+   "text": "Pika jooksu parim aeg nihkus: P 20.12 11:00–14:00"
   }
  ],
  "changes_base": "2026-12-17T23:05",
  "hero": {
   "h1": "Täna jookse õues kuni kell 15:19",
-  "lead": "Siis on kuiv ja valge, tuulekülm −1 °C. Pikaks jooksuks on nädala parim aeg P 20.12 kell 12:00–15:00."
+  "lead": "Siis on kuiv ja valge, tuulekülm −1 °C. Pikaks jooksuks on nädala parim aeg P 20.12 kell 11:00–14:00."
  },
  "telegram_channel": "https://t.me/trenniradar",
  "sources": [
@@ -1080,21 +1080,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-18T14:05",
+   "at": "2026-12-18T15:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-18T14:05",
+   "at": "2026-12-18T15:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-18T14:05",
+   "at": "2026-12-18T15:05",
    "note": "nädal puudub"
   },
   {
@@ -1108,21 +1108,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-18T14:05",
+   "at": "2026-12-18T15:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-18T14:05",
+   "at": "2026-12-18T15:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-18T14:05",
+   "at": "2026-12-18T15:05",
    "note": ""
   }
  ]
