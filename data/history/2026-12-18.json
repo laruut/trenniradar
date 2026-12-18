@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T20:05",
+ "generated": "2026-12-18T21:05",
  "sample": false,
  "weather": {
   "today": {
@@ -140,14 +140,14 @@
    },
    {
     "h": 21,
-    "feels": -1.2,
+    "feels": -1.3,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 22,
-    "feels": -1.6,
+    "feels": -1.4,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -167,7 +167,7 @@
     "pen": 0.0,
     "from": 12,
     "to": 15,
-    "feels": 0,
+    "feels": -1,
     "rain": 0.0,
     "ice": false,
     "score": 100
@@ -193,13 +193,13 @@
     {
      "date": "2026-12-19",
      "label": "homme",
-     "pen": 4.58,
+     "pen": 4.38,
      "from": 10,
      "to": 13,
      "feels": -3,
      "rain": 0.0,
      "ice": false,
-     "score": 73
+     "score": 74
     },
     {
      "date": "2026-12-20",
@@ -207,7 +207,7 @@
      "pen": 0.0,
      "from": 12,
      "to": 15,
-     "feels": 0,
+     "feels": -1,
      "rain": 0.0,
      "ice": false,
      "score": 100
@@ -1074,21 +1074,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-18T20:05",
+   "at": "2026-12-18T21:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-18T20:05",
+   "at": "2026-12-18T21:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-18T20:05",
+   "at": "2026-12-18T21:05",
    "note": "nädal puudub"
   },
   {
@@ -1102,21 +1102,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-18T20:05",
+   "at": "2026-12-18T21:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-18T20:05",
+   "at": "2026-12-18T21:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-18T20:05",
+   "at": "2026-12-18T21:05",
    "note": ""
   }
  ]
