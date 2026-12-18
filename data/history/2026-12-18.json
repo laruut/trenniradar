@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T07:05",
+ "generated": "2026-12-18T08:05",
  "sample": false,
  "weather": {
   "today": {
@@ -62,21 +62,21 @@
    },
    {
     "h": 9,
-    "feels": 0.5,
+    "feels": 0.6,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 10,
-    "feels": 0.5,
+    "feels": 0.6,
     "rain": 0.0,
     "ice": false,
     "good": true
    },
    {
     "h": 11,
-    "feels": 0.7,
+    "feels": 0.8,
     "rain": 0.0,
     "ice": false,
     "good": true
@@ -97,14 +97,14 @@
    },
    {
     "h": 14,
-    "feels": 0.0,
+    "feels": 0.1,
     "rain": 0.0,
     "ice": false,
     "good": true
    },
    {
     "h": 15,
-    "feels": -0.2,
+    "feels": -0.1,
     "rain": 0.0,
     "ice": false,
     "good": true
@@ -204,13 +204,13 @@
     {
      "date": "2026-12-19",
      "label": "homme",
-     "pen": 4.88,
+     "pen": 4.72,
      "from": 10,
      "to": 13,
      "feels": -3,
      "rain": 0.0,
      "ice": false,
-     "score": 71
+     "score": 72
     },
     {
      "date": "2026-12-20",
@@ -1080,21 +1080,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-18T07:05",
+   "at": "2026-12-18T08:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-18T07:05",
+   "at": "2026-12-18T08:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": true,
-   "at": "2026-12-18T07:05",
+   "at": "2026-12-18T08:05",
    "note": ""
   },
   {
@@ -1108,21 +1108,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-18T07:05",
+   "at": "2026-12-18T08:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-18T07:05",
+   "at": "2026-12-18T08:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-18T07:05",
+   "at": "2026-12-18T08:05",
    "note": ""
   }
  ]
