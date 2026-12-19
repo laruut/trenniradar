@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T13:05",
+ "generated": "2026-12-19T14:05",
  "sample": false,
  "weather": {
   "today": {
@@ -9,13 +9,7 @@
    "feels": -3,
    "dry": false
   },
-  "ahead": {
-   "from": 13,
-   "to": 14,
-   "minutes": 60,
-   "feels": -3,
-   "dry": false
-  },
+  "ahead": null,
   "yesterday": {
    "from": 10,
    "to": 15.32,
@@ -96,77 +90,77 @@
    },
    {
     "h": 13,
-    "feels": -2.4,
+    "feels": -2.1,
     "rain": 0.1,
     "ice": false,
     "good": true
    },
    {
     "h": 14,
-    "feels": -2.6,
+    "feels": -2.4,
     "rain": 0.6,
     "ice": false,
     "good": false
    },
    {
     "h": 15,
-    "feels": -2.9,
+    "feels": -2.6,
     "rain": 0.5,
     "ice": false,
     "good": false
    },
    {
     "h": 16,
-    "feels": -2.9,
+    "feels": -2.6,
     "rain": 0.3,
     "ice": false,
     "good": false
    },
    {
     "h": 17,
-    "feels": -2.6,
-    "rain": 0.4,
-    "ice": false,
-    "good": false
-   },
-   {
-    "h": 18,
     "feels": -2.3,
     "rain": 0.4,
     "ice": false,
     "good": false
    },
    {
+    "h": 18,
+    "feels": -2.0,
+    "rain": 0.4,
+    "ice": false,
+    "good": false
+   },
+   {
     "h": 19,
-    "feels": -2.2,
+    "feels": -2.0,
     "rain": 0.3,
     "ice": false,
     "good": false
    },
    {
     "h": 20,
-    "feels": -2.2,
+    "feels": -2.1,
     "rain": 0.1,
     "ice": false,
     "good": false
    },
    {
     "h": 21,
-    "feels": -2.1,
+    "feels": -2.0,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 22,
-    "feels": -2.4,
+    "feels": -2.2,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 23,
-    "feels": -2.4,
+    "feels": -2.3,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -1072,8 +1066,8 @@
  "changes": [],
  "changes_base": "2026-12-18T23:05",
  "hero": {
-  "h1": "Täna jookse õues kuni kell 14:00",
-  "lead": "Siis on peaaegu kuiv ja valge, tuulekülm −3 °C. Pikaks jooksuks on nädala parim aeg homme kell 10:00–13:00."
+  "h1": "Tänane jooksuaken on möödas, jookse lindil",
+  "lead": "Õues oli hea joosta vahemikus 10:00–14:00. Pikaks jooksuks on nädala parim aeg homme kell 10:00–13:00."
  },
  "telegram_channel": "https://t.me/trenniradar",
  "sources": [
@@ -1081,21 +1075,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-19T13:05",
+   "at": "2026-12-19T14:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-19T13:05",
+   "at": "2026-12-19T14:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-19T13:05",
+   "at": "2026-12-19T14:05",
    "note": "nädal puudub"
   },
   {
@@ -1109,21 +1103,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-19T13:05",
+   "at": "2026-12-19T14:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-19T13:05",
+   "at": "2026-12-19T14:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-19T13:05",
+   "at": "2026-12-19T14:05",
    "note": ""
   }
  ]
