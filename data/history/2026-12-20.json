@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T04:05",
+ "generated": "2026-12-20T05:05",
  "sample": false,
  "weather": {
   "today": {
@@ -54,7 +54,7 @@
    },
    {
     "h": 7,
-    "feels": -0.7,
+    "feels": -0.6,
     "rain": 0.1,
     "ice": false,
     "good": false
@@ -103,7 +103,7 @@
    },
    {
     "h": 14,
-    "feels": 0.4,
+    "feels": 0.3,
     "rain": 0.0,
     "ice": false,
     "good": true
@@ -138,7 +138,7 @@
    },
    {
     "h": 19,
-    "feels": 0.0,
+    "feels": -0.0,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -232,24 +232,24 @@
     {
      "date": "2026-12-23",
      "label": "K 23.12",
-     "pen": 0.0,
-     "from": 10,
-     "to": 13,
+     "pen": 4.0,
+     "from": 11,
+     "to": 14,
      "feels": 0,
-     "rain": 0.0,
+     "rain": 0.5,
      "ice": false,
-     "score": 100
+     "score": 76
     },
     {
      "date": "2026-12-24",
      "label": "N 24.12",
-     "pen": 11.2,
-     "from": 10,
-     "to": 13,
-     "feels": 0,
-     "rain": 1.4,
+     "pen": 1.6,
+     "from": 13,
+     "to": 15.37,
+     "feels": -1,
+     "rain": 0.2,
      "ice": false,
-     "score": 33
+     "score": 90
     },
     {
      "date": "2026-12-25",
@@ -257,7 +257,7 @@
      "pen": 0.0,
      "from": 10,
      "to": 13,
-     "feels": 0,
+     "feels": -2,
      "rain": 0.0,
      "ice": false,
      "score": 100
@@ -1086,21 +1086,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-20T04:05",
+   "at": "2026-12-20T05:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-20T04:05",
+   "at": "2026-12-20T05:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-20T04:05",
+   "at": "2026-12-20T05:05",
    "note": "nädal puudub"
   },
   {
@@ -1114,21 +1114,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-20T04:05",
+   "at": "2026-12-20T05:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-20T04:05",
+   "at": "2026-12-20T05:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-20T04:05",
+   "at": "2026-12-20T05:05",
    "note": ""
   }
  ]
