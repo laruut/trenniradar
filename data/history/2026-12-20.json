@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T14:05",
+ "generated": "2026-12-20T15:05",
  "sample": false,
  "weather": {
   "today": {
@@ -10,9 +10,9 @@
    "dry": true
   },
   "ahead": {
-   "from": 14,
+   "from": 15,
    "to": 15.33,
-   "minutes": 80,
+   "minutes": 20,
    "feels": 0,
    "dry": true
   },
@@ -103,14 +103,14 @@
    },
    {
     "h": 14,
-    "feels": 0.9,
+    "feels": 0.8,
     "rain": 0.0,
     "ice": false,
     "good": true
    },
    {
     "h": 15,
-    "feels": 0.9,
+    "feels": 0.7,
     "rain": 0.0,
     "ice": false,
     "good": true
@@ -124,21 +124,21 @@
    },
    {
     "h": 17,
-    "feels": 0.5,
+    "feels": 0.6,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 18,
-    "feels": 0.5,
+    "feels": 0.4,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 19,
-    "feels": 0.2,
+    "feels": 0.3,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -152,21 +152,21 @@
    },
    {
     "h": 21,
-    "feels": 0.5,
+    "feels": 0.4,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 22,
-    "feels": 0.1,
+    "feels": 0.2,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 23,
-    "feels": 0.3,
+    "feels": 0.1,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -179,7 +179,7 @@
     "pen": 0.0,
     "from": 10,
     "to": 13,
-    "feels": 2,
+    "feels": 3,
     "rain": 0.0,
     "ice": false,
     "score": 100
@@ -205,13 +205,13 @@
     {
      "date": "2026-12-21",
      "label": "homme",
-     "pen": 2.8,
+     "pen": 1.62,
      "from": 10,
      "to": 13,
      "feels": -1,
-     "rain": 0.2,
+     "rain": 0.0,
      "ice": false,
-     "score": 83
+     "score": 90
     },
     {
      "date": "2026-12-22",
@@ -219,7 +219,7 @@
      "pen": 0.0,
      "from": 10,
      "to": 13,
-     "feels": 2,
+     "feels": 3,
      "rain": 0.0,
      "ice": false,
      "score": 100
@@ -1086,21 +1086,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-20T14:05",
+   "at": "2026-12-20T15:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-20T14:05",
+   "at": "2026-12-20T15:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-20T14:05",
+   "at": "2026-12-20T15:05",
    "note": "nädal puudub"
   },
   {
@@ -1114,21 +1114,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-20T14:05",
+   "at": "2026-12-20T15:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-20T14:05",
+   "at": "2026-12-20T15:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-20T14:05",
+   "at": "2026-12-20T15:05",
    "note": ""
   }
  ]
