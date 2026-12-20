@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T09:05",
+ "generated": "2026-12-20T10:05",
  "sample": false,
  "weather": {
   "today": {
@@ -177,8 +177,8 @@
     "date": "2026-12-20",
     "label": "täna",
     "pen": 0.0,
-    "from": 10,
-    "to": 13,
+    "from": 11,
+    "to": 14,
     "feels": 0,
     "rain": 0.0,
     "ice": false,
@@ -200,8 +200,8 @@
      "date": "2026-12-20",
      "label": "täna",
      "pen": 0.0,
-     "from": 10,
-     "to": 13,
+     "from": 11,
+     "to": 14,
      "feels": 0,
      "rain": 0.0,
      "ice": false,
@@ -1077,8 +1077,8 @@
  "changes": [],
  "changes_base": "2026-12-19T23:05",
  "hero": {
-  "h1": "Täna jookse õues kell 10:00–15:20",
-  "lead": "Siis on kuiv ja valge, tuulekülm −1 °C. Pikaks jooksuks on nädala parim aeg täna kell 10:00–13:00."
+  "h1": "Täna jookse õues kuni kell 15:20",
+  "lead": "Siis on kuiv ja valge, tuulekülm −1 °C. Pikaks jooksuks on nädala parim aeg täna kell 11:00–14:00."
  },
  "telegram_channel": "https://t.me/trenniradar",
  "sources": [
@@ -1086,21 +1086,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-20T09:05",
+   "at": "2026-12-20T10:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-20T09:05",
+   "at": "2026-12-20T10:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-20T09:05",
+   "at": "2026-12-20T10:05",
    "note": "nädal puudub"
   },
   {
@@ -1114,21 +1114,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-20T09:05",
+   "at": "2026-12-20T10:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-20T09:05",
+   "at": "2026-12-20T10:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-20T09:05",
+   "at": "2026-12-20T10:05",
    "note": ""
   }
  ]
