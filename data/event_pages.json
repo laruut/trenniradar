@@ -1,6 +1,6 @@
 {
- "date": "2026-12-22",
- "at": "2026-12-22T00:05",
+ "date": "2026-12-23",
+ "at": "2026-12-23T00:05",
  "res": {
   "hyrox-kat-2702": {
    "ok": true,
@@ -88,7 +88,7 @@
   },
   "tartu-linna-2710": {
    "ok": true,
-   "seen": false
+   "seen": true
   },
   "wflwr-2705": {
    "ok": true,
