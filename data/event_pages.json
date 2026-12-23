@@ -1,26 +1,26 @@
 {
- "date": "2026-12-23",
- "at": "2026-12-23T00:05",
+ "date": "2026-12-24",
+ "at": "2026-12-24T00:05",
  "res": {
   "hyrox-kat-2702": {
-   "ok": true,
-   "seen": true
+   "ok": false,
+   "seen": false
   },
   "hyrox-cph-2703": {
-   "ok": true,
-   "seen": true
+   "ok": false,
+   "seen": false
   },
   "hyrox-waw-2704": {
-   "ok": true,
+   "ok": false,
    "seen": false
   },
   "hyrox-hel-2027": {
-   "ok": true,
-   "seen": true
+   "ok": false,
+   "seen": false
   },
   "hyrox-krk-2705": {
-   "ok": true,
-   "seen": true
+   "ok": false,
+   "seen": false
   },
   "hyrox-rix-2705": {
    "ok": true,
