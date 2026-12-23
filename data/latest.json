@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T09:05",
+ "generated": "2026-12-23T10:05",
  "sample": false,
  "weather": {
   "today": {
@@ -34,9 +34,9 @@
    "first": null
   },
   "ice_tomorrow_am": {
-   "level": "keskmine",
-   "hours": 1,
-   "first": 6
+   "level": "madal",
+   "hours": 0,
+   "first": null
   },
   "daylight": {
    "minutes": 363,
@@ -232,46 +232,46 @@
     {
      "date": "2026-12-26",
      "label": "L 26.12",
-     "pen": 4.15,
-     "from": 10,
-     "to": 13,
-     "feels": 1,
-     "rain": 0.3,
+     "pen": 7.96,
+     "from": 13,
+     "to": 15.38,
+     "feels": -1,
+     "rain": 0.6,
      "ice": false,
-     "score": 75
+     "score": 52
     },
     {
      "date": "2026-12-27",
      "label": "P 27.12",
-     "pen": 6.22,
+     "pen": 4.92,
      "from": 13,
      "to": 15.4,
      "feels": 1,
-     "rain": 0.6,
+     "rain": 0.4,
      "ice": false,
-     "score": 63
+     "score": 70
     },
     {
      "date": "2026-12-28",
      "label": "E 28.12",
-     "pen": 0.4,
-     "from": 13,
-     "to": 15.42,
+     "pen": 0.0,
+     "from": 11,
+     "to": 14,
      "feels": 1,
      "rain": 0.0,
      "ice": false,
-     "score": 98
+     "score": 100
     },
     {
      "date": "2026-12-29",
      "label": "T 29.12",
-     "pen": 0.0,
-     "from": 10,
-     "to": 13,
-     "feels": -1,
+     "pen": 1.45,
+     "from": 13,
+     "to": 15.43,
+     "feels": -2,
      "rain": 0.0,
      "ice": false,
-     "score": 100
+     "score": 91
     }
    ]
   }
@@ -1056,12 +1056,7 @@
    }
   ]
  },
- "changes": [
-  {
-   "cat": "ilm",
-   "text": "Homme hommikul on kõnniteed libedad"
-  }
- ],
+ "changes": [],
  "changes_base": "2026-12-22T23:05",
  "hero": {
   "h1": "Täna jookse õues kell 14:00–15:21",
@@ -1073,21 +1068,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-23T09:05",
+   "at": "2026-12-23T10:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-23T09:05",
+   "at": "2026-12-23T10:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-23T09:05",
+   "at": "2026-12-23T10:05",
    "note": "nädal puudub"
   },
   {
@@ -1101,21 +1096,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-23T09:05",
+   "at": "2026-12-23T10:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-23T09:05",
+   "at": "2026-12-23T10:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-23T09:05",
+   "at": "2026-12-23T10:05",
    "note": ""
   }
  ]
