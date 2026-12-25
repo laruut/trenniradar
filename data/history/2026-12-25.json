@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T21:05",
+ "generated": "2026-12-25T22:05",
  "sample": false,
  "weather": {
   "today": {
@@ -146,21 +146,21 @@
    },
    {
     "h": 21,
-    "feels": -0.0,
+    "feels": -0.4,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 22,
-    "feels": -0.2,
+    "feels": -0.6,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 23,
-    "feels": -0.5,
+    "feels": -0.9,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -171,9 +171,9 @@
     "date": "2026-12-30",
     "label": "K 30.12",
     "pen": 0.0,
-    "from": 10,
-    "to": 13,
-    "feels": 0,
+    "from": 12,
+    "to": 15,
+    "feels": -1,
     "rain": 0.0,
     "ice": false,
     "score": 100
@@ -213,7 +213,7 @@
      "pen": 4.86,
      "from": 10,
      "to": 13,
-     "feels": 0,
+     "feels": -1,
      "rain": 0.0,
      "ice": false,
      "score": 71
@@ -221,13 +221,13 @@
     {
      "date": "2026-12-28",
      "label": "E 28.12",
-     "pen": 5.7,
-     "from": 10,
-     "to": 13,
+     "pen": 4.81,
+     "from": 12,
+     "to": 15,
      "feels": -1,
      "rain": 0.4,
      "ice": false,
-     "score": 66
+     "score": 71
     },
     {
      "date": "2026-12-29",
@@ -235,7 +235,7 @@
      "pen": 3.2,
      "from": 13,
      "to": 15.43,
-     "feels": -1,
+     "feels": -2,
      "rain": 0.4,
      "ice": false,
      "score": 81
@@ -244,9 +244,9 @@
      "date": "2026-12-30",
      "label": "K 30.12",
      "pen": 0.0,
-     "from": 10,
-     "to": 13,
-     "feels": 0,
+     "from": 12,
+     "to": 15,
+     "feels": -1,
      "rain": 0.0,
      "ice": false,
      "score": 100
@@ -254,13 +254,13 @@
     {
      "date": "2026-12-31",
      "label": "N 31.12",
-     "pen": 1.86,
+     "pen": 1.6,
      "from": 13,
      "to": 15.48,
      "feels": 0,
      "rain": 0.2,
      "ice": false,
-     "score": 89
+     "score": 90
     }
    ]
   }
@@ -1048,13 +1048,13 @@
  "changes": [
   {
    "cat": "ilm",
-   "text": "Pika jooksu parim aeg nihkus: K 30.12 10:00–13:00"
+   "text": "Pika jooksu parim aeg nihkus: K 30.12 12:00–15:00"
   }
  ],
  "changes_base": "2026-12-24T23:05",
  "hero": {
   "h1": "Tänane jooksuaken on möödas, jookse lindil",
-  "lead": "Õues oli hea joosta vahemikus 10:00–15:23. Pikaks jooksuks on nädala parim aeg K 30.12 kell 10:00–13:00."
+  "lead": "Õues oli hea joosta vahemikus 10:00–15:23. Pikaks jooksuks on nädala parim aeg K 30.12 kell 12:00–15:00."
  },
  "telegram_channel": "https://t.me/trenniradar",
  "sources": [
@@ -1062,21 +1062,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-25T21:05",
+   "at": "2026-12-25T22:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-25T21:05",
+   "at": "2026-12-25T22:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-25T21:05",
+   "at": "2026-12-25T22:05",
    "note": "nädal puudub"
   },
   {
@@ -1090,21 +1090,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-25T21:05",
+   "at": "2026-12-25T22:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-25T21:05",
+   "at": "2026-12-25T22:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-25T21:05",
+   "at": "2026-12-25T22:05",
    "note": ""
   }
  ]
