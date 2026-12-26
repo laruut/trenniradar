@@ -1056,9 +1056,9 @@
   {
    "name": "Open-Meteo prognoos",
    "type": "API",
-   "ok": true,
+   "ok": false,
    "at": "2026-12-26T23:05",
-   "note": ""
+   "note": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "Open-Meteo arhiiv",
