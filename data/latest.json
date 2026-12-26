@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T23:05",
+ "generated": "2026-12-27T00:05",
  "sample": false,
  "weather": {
   "today": {
@@ -376,8 +376,8 @@
    "name": "Tallinna Maraton 73,3 km",
    "date": "2027-09-11",
    "end": "2027-09-12",
-   "days": 259,
-   "weeks": 37,
+   "days": 258,
+   "weeks": 36,
    "note": "L 10 + 21,1 km, P 42,2 km",
    "approx": false
   },
@@ -386,19 +386,19 @@
   "next": {
    "phase": "Arendus",
    "from": "2027-04-24",
-   "in_days": 119
+   "in_days": 118
   },
   "next_start": {
    "id": "hyrox-hel-2027",
    "name": "HYROX Helsinki",
    "date": "2027-04-16",
-   "days": 111,
+   "days": 110,
    "weeks": 15
   },
   "segments": [
    {
     "phase": "Baas",
-    "from": "2026-12-26",
+    "from": "2026-12-27",
     "to": "2027-04-10"
    },
    {
@@ -463,7 +463,7 @@
     "name": "HYROX Helsinki",
     "date": "2027-04-16",
     "weeks": 15,
-    "days": 111,
+    "days": 110,
     "place": "Helsinki, Messukeskus",
     "note": "Men Open",
     "candidate": false,
@@ -473,8 +473,8 @@
     "id": "tv-stadion-2027",
     "name": "Tough Viking Stockholms Stadion",
     "date": "2027-05-15",
-    "weeks": 20,
-    "days": 140,
+    "weeks": 19,
+    "days": 139,
     "place": "Stockholm",
     "note": "8 km, ~27 takistust",
     "candidate": false,
@@ -484,8 +484,8 @@
     "id": "hel-trail-2027",
     "name": "Helsinki Trail Run",
     "date": "2027-06-19",
-    "weeks": 25,
-    "days": 175,
+    "weeks": 24,
+    "days": 174,
     "place": "Helsinki, Maunula",
     "note": "juunikuu traili kandidaat",
     "candidate": true,
@@ -495,8 +495,8 @@
     "id": "tallinn-mar-2027",
     "name": "Tallinna Maraton 73,3 km",
     "date": "2027-09-11",
-    "weeks": 37,
-    "days": 259,
+    "weeks": 36,
+    "days": 258,
     "place": "Tallinn",
     "note": "L 10 + 21,1 km, P 42,2 km",
     "candidate": false,
@@ -521,7 +521,7 @@
     "price": "alates 550 PLN",
     "price_checked": "8.12",
     "clash": false,
-    "page_ok": true
+    "page_ok": false
    },
    {
     "id": "hyrox-cph-2703",
@@ -538,7 +538,7 @@
     "price": "1 045 DKK · Men välja müüdud",
     "price_checked": "8.12",
     "clash": false,
-    "page_ok": true
+    "page_ok": false
    },
    {
     "id": "hyrox-waw-2704",
@@ -555,7 +555,7 @@
     "price": "alates 575 PLN",
     "price_checked": "8.12",
     "clash": false,
-    "page_ok": true
+    "page_ok": false
    },
    {
     "id": "hyrox-hel-2027",
@@ -571,7 +571,7 @@
     "url_kind": "ametlik",
     "price": "alates 125 €",
     "price_checked": "8.12",
-    "page_ok": true
+    "page_ok": false
    },
    {
     "id": "hyrox-krk-2705",
@@ -588,7 +588,7 @@
     "price": "alates 550 PLN",
     "price_checked": "8.12",
     "clash": false,
-    "page_ok": true
+    "page_ok": false
    },
    {
     "id": "hyrox-rix-2705",
@@ -821,7 +821,7 @@
     "url_kind": "ametlik",
     "price": null,
     "clash": true,
-    "page_ok": true
+    "page_ok": false
    },
    {
     "id": "hel-half-2706",
@@ -1010,7 +1010,7 @@
   "basket_regular": 463.23,
   "basket_yday": 388.64,
   "basket_week": 388.64,
-  "history_days": 15,
+  "history_days": 16,
   "unpriced": 0,
   "ship_missing": 5
  },
@@ -1020,7 +1020,7 @@
   "total": 135,
   "until": "2026-12-31",
   "next_total": 160,
-  "days_left": 5,
+  "days_left": 4,
   "parts": [
    {
     "id": "21",
@@ -1046,7 +1046,7 @@
   ]
  },
  "changes": [],
- "changes_base": "2026-12-25T23:05",
+ "changes_base": "2026-12-26T23:05",
  "hero": {
   "h1": "Tänane jooksuaken on möödas, jookse lindil",
   "lead": "Õues oli hea joosta vahemikus 10:00–15:23. Pikaks jooksuks on nädala parim aeg K 30.12 kell 10:00–13:00."
@@ -1057,49 +1057,49 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": false,
-   "at": "2026-12-26T23:05",
+   "at": "2026-12-27T00:05",
    "note": "HTTP Error 429: Too Many Requests"
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-26T23:05",
+   "at": "2026-12-27T00:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-26T23:05",
+   "at": "2026-12-27T00:05",
    "note": "nädal puudub"
   },
   {
    "name": "Võistluste ametlikud lehed",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-26T00:05",
-   "note": "23/23 lehte vastas, kuupäev leitud 19"
+   "at": "2026-12-27T00:05",
+   "note": "17/23 lehte vastas, kuupäev leitud 15"
   },
   {
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-26T23:05",
+   "at": "2026-12-27T00:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-26T23:05",
+   "at": "2026-12-27T00:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-26T23:05",
+   "at": "2026-12-27T00:05",
    "note": ""
   }
  ]
