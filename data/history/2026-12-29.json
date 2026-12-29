@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T20:05",
+ "generated": "2026-12-29T21:05",
  "sample": false,
  "weather": {
   "today": {
@@ -139,14 +139,14 @@
    },
    {
     "h": 20,
-    "feels": -0.3,
+    "feels": -0.5,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 21,
-    "feels": -0.6,
+    "feels": -0.7,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -171,23 +171,23 @@
     "date": "2026-12-30",
     "label": "homme",
     "pen": 0.0,
-    "from": 11,
-    "to": 14,
+    "from": 10,
+    "to": 13,
     "feels": 0,
     "rain": 0.0,
     "ice": false,
     "score": 100
    },
    "second": {
-    "date": "2027-01-01",
-    "label": "R 1.01",
-    "pen": 0.0,
+    "date": "2026-12-31",
+    "label": "N 31.12",
+    "pen": 0.48,
     "from": 13,
-    "to": 15.5,
+    "to": 15.48,
     "feels": 0,
     "rain": 0.0,
     "ice": false,
-    "score": 100
+    "score": 97
    },
    "days": [
     {
@@ -200,8 +200,8 @@
      "date": "2026-12-30",
      "label": "homme",
      "pen": 0.0,
-     "from": 11,
-     "to": 14,
+     "from": 10,
+     "to": 13,
      "feels": 0,
      "rain": 0.0,
      "ice": false,
@@ -210,57 +210,57 @@
     {
      "date": "2026-12-31",
      "label": "N 31.12",
-     "pen": 1.04,
+     "pen": 0.48,
      "from": 13,
      "to": 15.48,
      "feels": 0,
-     "rain": 0.1,
+     "rain": 0.0,
      "ice": false,
-     "score": 94
+     "score": 97
     },
     {
      "date": "2027-01-01",
      "label": "R 1.01",
-     "pen": 0.0,
+     "pen": 0.8,
      "from": 13,
      "to": 15.5,
-     "feels": 0,
-     "rain": 0.0,
+     "feels": -1,
+     "rain": 0.1,
      "ice": false,
-     "score": 100
+     "score": 95
     },
     {
      "date": "2027-01-02",
      "label": "L 2.01",
-     "pen": 2.96,
-     "from": 11,
-     "to": 14,
+     "pen": 1.36,
+     "from": 13,
+     "to": 15.53,
      "feels": -3,
      "rain": 0.0,
      "ice": false,
-     "score": 82
+     "score": 92
     },
     {
      "date": "2027-01-03",
      "label": "P 3.01",
-     "pen": 2.48,
+     "pen": 3.2,
      "from": 12,
      "to": 15,
      "feels": -2,
      "rain": 0.3,
      "ice": false,
-     "score": 85
+     "score": 81
     },
     {
      "date": "2027-01-04",
      "label": "E 4.01",
-     "pen": 24.88,
-     "from": 13,
-     "to": 15.58,
+     "pen": 5.28,
+     "from": 12,
+     "to": 15,
      "feels": -4,
-     "rain": 0.2,
-     "ice": true,
-     "score": 0
+     "rain": 0.0,
+     "ice": false,
+     "score": 68
     }
    ]
   }
@@ -1049,7 +1049,7 @@
  "changes_base": "2026-12-28T23:05",
  "hero": {
   "h1": "Tänane jooksuaken on möödas, jookse lindil",
-  "lead": "Õues oli hea joosta vahemikus 13:00–15:26. Pikaks jooksuks on nädala parim aeg homme kell 11:00–14:00."
+  "lead": "Õues oli hea joosta vahemikus 13:00–15:26. Pikaks jooksuks on nädala parim aeg homme kell 10:00–13:00."
  },
  "telegram_channel": "https://t.me/trenniradar",
  "sources": [
@@ -1057,21 +1057,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-29T20:05",
+   "at": "2026-12-29T21:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-29T20:05",
+   "at": "2026-12-29T21:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-29T20:05",
+   "at": "2026-12-29T21:05",
    "note": "nädal puudub"
   },
   {
@@ -1085,21 +1085,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-29T20:05",
+   "at": "2026-12-29T21:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-29T20:05",
+   "at": "2026-12-29T21:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-29T20:05",
+   "at": "2026-12-29T21:05",
    "note": ""
   }
  ]
