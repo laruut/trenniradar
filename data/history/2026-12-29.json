@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-29T02:05",
+ "generated": "2026-12-29T03:05",
  "sample": false,
  "weather": {
   "today": {
-   "from": 11,
-   "to": 15.43,
-   "minutes": 266,
-   "feels": -1,
+   "from": 10,
+   "to": 12,
+   "minutes": 120,
+   "feels": -2,
    "dry": false
   },
   "ahead": {
-   "from": 11,
-   "to": 15.43,
-   "minutes": 266,
-   "feels": -1,
+   "from": 10,
+   "to": 12,
+   "minutes": 120,
+   "feels": -2,
    "dry": false
   },
   "yesterday": {
@@ -47,119 +47,119 @@
   "chart": [
    {
     "h": 6,
-    "feels": -3.3,
+    "feels": -3.1,
     "rain": 0.1,
     "ice": false,
     "good": false
    },
    {
     "h": 7,
-    "feels": -3.2,
+    "feels": -3.0,
     "rain": 0.2,
     "ice": false,
     "good": false
    },
    {
     "h": 8,
-    "feels": -3.1,
-    "rain": 0.3,
+    "feels": -2.8,
+    "rain": 0.5,
     "ice": false,
     "good": false
    },
    {
     "h": 9,
-    "feels": -2.7,
+    "feels": -2.4,
     "rain": 0.6,
     "ice": false,
     "good": false
    },
    {
     "h": 10,
-    "feels": -1.9,
-    "rain": 0.3,
+    "feels": -1.7,
+    "rain": 0.2,
     "ice": false,
-    "good": false
+    "good": true
    },
    {
     "h": 11,
-    "feels": -1.0,
-    "rain": 0.1,
+    "feels": -0.8,
+    "rain": 0.2,
     "ice": false,
     "good": true
    },
    {
     "h": 12,
-    "feels": -0.3,
-    "rain": 0.0,
+    "feels": -0.1,
+    "rain": 0.4,
     "ice": false,
-    "good": true
+    "good": false
    },
    {
     "h": 13,
-    "feels": -0.3,
-    "rain": 0.0,
+    "feels": -0.1,
+    "rain": 0.3,
     "ice": false,
-    "good": true
+    "good": false
    },
    {
     "h": 14,
-    "feels": -0.3,
-    "rain": 0.0,
+    "feels": 0.1,
+    "rain": 0.1,
     "ice": false,
     "good": true
    },
    {
     "h": 15,
-    "feels": -0.4,
+    "feels": 0.2,
     "rain": 0.0,
     "ice": false,
     "good": true
    },
    {
     "h": 16,
-    "feels": -0.3,
+    "feels": -0.2,
     "rain": 0.1,
     "ice": false,
     "good": false
    },
    {
     "h": 17,
-    "feels": -0.3,
-    "rain": 0.3,
+    "feels": 0.0,
+    "rain": 0.1,
     "ice": false,
     "good": false
    },
    {
     "h": 18,
-    "feels": -0.3,
+    "feels": 0.2,
     "rain": 0.1,
     "ice": false,
     "good": false
    },
    {
     "h": 19,
-    "feels": -0.8,
-    "rain": 0.0,
+    "feels": 0.1,
+    "rain": 0.1,
     "ice": false,
     "good": false
    },
    {
     "h": 20,
-    "feels": -0.8,
+    "feels": -0.2,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 21,
-    "feels": -0.9,
+    "feels": -0.3,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 22,
-    "feels": -0.7,
+    "feels": -0.5,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -185,12 +185,12 @@
     "score": 100
    },
    "second": {
-    "date": "2026-12-31",
-    "label": "N 31.12",
+    "date": "2027-01-01",
+    "label": "R 1.01",
     "pen": 0.0,
     "from": 10,
     "to": 13,
-    "feels": 1,
+    "feels": 0,
     "rain": 0.0,
     "ice": false,
     "score": 100
@@ -199,13 +199,13 @@
     {
      "date": "2026-12-29",
      "label": "täna",
-     "pen": 0.3,
-     "from": 12,
-     "to": 15,
+     "pen": 3.32,
+     "from": 13,
+     "to": 15.43,
      "feels": 0,
-     "rain": 0.0,
+     "rain": 0.4,
      "ice": false,
-     "score": 98
+     "score": 80
     },
     {
      "date": "2026-12-30",
@@ -221,13 +221,13 @@
     {
      "date": "2026-12-31",
      "label": "N 31.12",
-     "pen": 0.0,
-     "from": 10,
-     "to": 13,
-     "feels": 1,
-     "rain": 0.0,
+     "pen": 0.64,
+     "from": 11,
+     "to": 14,
+     "feels": 0,
+     "rain": 0.1,
      "ice": false,
-     "score": 100
+     "score": 96
     },
     {
      "date": "2027-01-01",
@@ -1059,8 +1059,8 @@
  "changes": [],
  "changes_base": "2026-12-28T23:05",
  "hero": {
-  "h1": "Täna jookse õues kell 11:00–15:26",
-  "lead": "Siis on peaaegu kuiv ja valge, tuulekülm −1 °C. Pikaks jooksuks on nädala parim aeg homme kell 10:00–13:00."
+  "h1": "Täna jookse õues kell 10:00–12:00",
+  "lead": "Siis on peaaegu kuiv ja valge, tuulekülm −2 °C. Pikaks jooksuks on nädala parim aeg homme kell 10:00–13:00."
  },
  "telegram_channel": "https://t.me/trenniradar",
  "sources": [
@@ -1068,21 +1068,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-29T02:05",
+   "at": "2026-12-29T03:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-29T02:05",
+   "at": "2026-12-29T03:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-29T02:05",
+   "at": "2026-12-29T03:05",
    "note": "nädal puudub"
   },
   {
@@ -1096,21 +1096,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-29T02:05",
+   "at": "2026-12-29T03:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-29T02:05",
+   "at": "2026-12-29T03:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-29T02:05",
+   "at": "2026-12-29T03:05",
    "note": ""
   }
  ]
