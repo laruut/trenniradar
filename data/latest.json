@@ -942,16 +942,16 @@
     "pickup": false,
     "signal": "wait",
     "signal_text": "Oota",
-    "sub": "Tunturi Platinum malm 24 kg, 2 × 65,99 €, hinnavaatlus.ee odavaim 3 poest. Farmers carry, Men Open",
+    "sub": "Tunturi Platinum malm 24 kg, 2 × 67,97 €, hinnavaatlus.ee odavaim 2 poest. Farmers carry, Men Open",
     "qty": 2,
-    "price": 131.98,
-    "shop": "Kaup24",
+    "price": 135.94,
+    "shop": "BIGBOX.EE",
     "url": "https://www.hinnavaatlus.ee/7948474/tunturi-platinum-cast-iron-kettlebell-24kg/",
     "product": "Tunturi Platinum malm 24 kg",
     "stale": false,
     "regular": null,
-    "alt": 135.94,
-    "week_change": 0.0
+    "alt": 172.98,
+    "week_change": 3.96
    },
    {
     "id": "wallball",
@@ -974,15 +974,15 @@
     "item": "Raskuskott 20 kg",
     "ship_included": false,
     "signal": "buy",
-    "sub": "Tunturi Platinum Bulgarian Bag 20 kg, hinnavaatlus.ee odavaim 3 poest. Sandbag lunges, Men Open",
-    "price": 49.99,
-    "shop": "Kaup24",
+    "sub": "Tunturi Platinum Bulgarian Bag 20 kg, hinnavaatlus.ee odavaim 2 poest. Sandbag lunges, Men Open",
+    "price": 51.49,
+    "shop": "BIGBOX.EE",
     "url": "https://www.hinnavaatlus.ee/7948542/tunturi-platinum-bulgarian-bag-20kg/",
     "product": "Tunturi Platinum Bulgarian Bag 20 kg",
     "stale": false,
     "regular": null,
-    "alt": 51.49,
-    "week_change": 0.0
+    "alt": 68.49,
+    "week_change": 1.5
    }
   ],
   "scraped": true,
@@ -1017,8 +1017,8 @@
    "SkiErg (24-7 Fitnessis on SkiErg ja 2 C2 sõudeergomeetrit)",
    "kelk (kelgutöö jõusaalis 8–12 nädalat enne starti)"
   ],
-  "basket": 388.64,
-  "basket_regular": 463.23,
+  "basket": 394.1,
+  "basket_regular": 517.27,
   "basket_yday": 388.64,
   "basket_week": 388.64,
   "history_days": 19,
@@ -1060,6 +1060,10 @@
   {
    "cat": "start",
    "text": "Tallinna Maraton: 135 € veel 1 päeva, siis 160 €"
+  },
+  {
+   "cat": "raha",
+   "text": "Ostukorv kallines 5 €"
   }
  ],
  "changes_base": "2026-12-29T23:05",
