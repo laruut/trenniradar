@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T20:05",
+ "generated": "2026-12-30T21:05",
  "sample": false,
  "weather": {
   "today": {
@@ -139,28 +139,28 @@
    },
    {
     "h": 20,
-    "feels": -0.9,
+    "feels": -1.2,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 21,
-    "feels": -0.7,
-    "rain": 0.0,
+    "feels": -0.5,
+    "rain": 0.1,
     "ice": false,
     "good": false
    },
    {
     "h": 22,
-    "feels": -0.2,
+    "feels": 0.0,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 23,
-    "feels": -0.2,
+    "feels": -0.3,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -168,26 +168,26 @@
   ],
   "longrun": {
    "best": {
-    "date": "2027-01-03",
-    "label": "P 3.01",
-    "pen": 0.0,
-    "from": 12,
-    "to": 15,
-    "feels": -1,
+    "date": "2027-01-05",
+    "label": "T 5.01",
+    "pen": 1.68,
+    "from": 10,
+    "to": 13,
+    "feels": -3,
     "rain": 0.0,
     "ice": false,
-    "score": 100
+    "score": 90
    },
    "second": {
     "date": "2027-01-02",
     "label": "L 2.01",
-    "pen": 1.44,
-    "from": 12,
-    "to": 15,
+    "pen": 2.08,
+    "from": 11,
+    "to": 14,
     "feels": -3,
     "rain": 0.0,
     "ice": false,
-    "score": 91
+    "score": 88
    },
    "days": [
     {
@@ -199,68 +199,68 @@
     {
      "date": "2026-12-31",
      "label": "homme",
-     "pen": 1.6,
-     "from": 11,
-     "to": 14,
-     "feels": 0,
-     "rain": 0.2,
+     "pen": 3.2,
+     "from": 13,
+     "to": 15.48,
+     "feels": 1,
+     "rain": 0.4,
      "ice": false,
-     "score": 90
+     "score": 81
     },
     {
      "date": "2027-01-01",
      "label": "R 1.01",
-     "pen": 5.04,
+     "pen": 5.1,
      "from": 13,
      "to": 15.5,
      "feels": 1,
      "rain": 0.6,
      "ice": false,
-     "score": 70
+     "score": 69
     },
     {
      "date": "2027-01-02",
      "label": "L 2.01",
-     "pen": 1.44,
-     "from": 12,
-     "to": 15,
+     "pen": 2.08,
+     "from": 11,
+     "to": 14,
      "feels": -3,
      "rain": 0.0,
      "ice": false,
-     "score": 91
+     "score": 88
     },
     {
      "date": "2027-01-03",
      "label": "P 3.01",
-     "pen": 0.0,
-     "from": 12,
-     "to": 15,
-     "feels": -1,
-     "rain": 0.0,
+     "pen": 3.84,
+     "from": 13,
+     "to": 15.55,
+     "feels": -3,
+     "rain": 0.3,
      "ice": false,
-     "score": 100
+     "score": 77
     },
     {
      "date": "2027-01-04",
      "label": "E 4.01",
-     "pen": 1.84,
+     "pen": 5.2,
      "from": 13,
      "to": 15.58,
-     "feels": -3,
-     "rain": 0.0,
-     "ice": false,
-     "score": 89
-    },
-    {
-     "date": "2027-01-05",
-     "label": "T 5.01",
-     "pen": 5.12,
-     "from": 12,
-     "to": 15,
      "feels": -4,
      "rain": 0.0,
      "ice": false,
      "score": 69
+    },
+    {
+     "date": "2027-01-05",
+     "label": "T 5.01",
+     "pen": 1.68,
+     "from": 10,
+     "to": 13,
+     "feels": -3,
+     "rain": 0.0,
+     "ice": false,
+     "score": 90
     }
    ]
   }
@@ -948,29 +948,29 @@
     "ship_included": false,
     "signal": "wait",
     "pickup": false,
-    "sub": "Tunturi Platinum Wall Ball 6 kg, hinnavaatlus.ee odavaim 3 poest. HYROX wall balls, Men Open",
-    "price": 51.9,
-    "shop": "Smartech Shop",
+    "sub": "Tunturi Platinum Wall Ball 6 kg, hinnavaatlus.ee odavaim 4 poest. HYROX wall balls, Men Open",
+    "price": 38.36,
+    "shop": "BIGBOX.EE",
     "url": "https://www.hinnavaatlus.ee/7948549/tunturi-platinum-wall-ball-6kg/",
     "product": "Tunturi Platinum Wall Ball 6 kg",
     "stale": false,
     "regular": null,
-    "alt": 52.99,
-    "week_change": 13.54
+    "alt": 51.9,
+    "week_change": 0.0
    },
    {
     "id": "sandbag",
     "item": "Raskuskott 20 kg",
     "ship_included": false,
     "signal": "buy",
-    "sub": "Tunturi Platinum Bulgarian Bag 20 kg, hinnavaatlus.ee odavaim 2 poest. Sandbag lunges, Men Open",
+    "sub": "Tunturi Platinum Bulgarian Bag 20 kg, hinnavaatlus.ee odavaim 3 poest. Sandbag lunges, Men Open",
     "price": 49.99,
     "shop": "Kaup24",
     "url": "https://www.hinnavaatlus.ee/7948542/tunturi-platinum-bulgarian-bag-20kg/",
     "product": "Tunturi Platinum Bulgarian Bag 20 kg",
     "stale": false,
     "regular": null,
-    "alt": 68.49,
+    "alt": 51.49,
     "week_change": 0.0
    }
   ],
@@ -1006,8 +1006,8 @@
    "SkiErg (24-7 Fitnessis on SkiErg ja 2 C2 sõudeergomeetrit)",
    "kelk (kelgutöö jõusaalis 8–12 nädalat enne starti)"
   ],
-  "basket": 402.18,
-  "basket_regular": 481.32,
+  "basket": 388.64,
+  "basket_regular": 463.23,
   "basket_yday": 388.64,
   "basket_week": 388.64,
   "history_days": 19,
@@ -1052,17 +1052,13 @@
   },
   {
    "cat": "ilm",
-   "text": "Pika jooksu parim aeg nihkus: P 3.01 12:00–15:00"
-  },
-  {
-   "cat": "raha",
-   "text": "Ostukorv kallines 14 €"
+   "text": "Pika jooksu parim aeg nihkus: T 5.01 10:00–13:00"
   }
  ],
  "changes_base": "2026-12-29T23:05",
  "hero": {
   "h1": "Tänane jooksuaken on möödas, jookse lindil",
-  "lead": "Õues oli hea joosta vahemikus 10:00–15:28. Pikaks jooksuks on nädala parim aeg P 3.01 kell 12:00–15:00."
+  "lead": "Õues oli hea joosta vahemikus 10:00–15:28. Pikaks jooksuks on nädala parim aeg T 5.01 kell 10:00–13:00."
  },
  "telegram_channel": "https://t.me/trenniradar",
  "sources": [
@@ -1070,21 +1066,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-30T20:05",
+   "at": "2026-12-30T21:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-30T20:05",
+   "at": "2026-12-30T21:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-30T20:05",
+   "at": "2026-12-30T21:05",
    "note": "nädal puudub"
   },
   {
@@ -1098,21 +1094,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-30T20:05",
+   "at": "2026-12-30T21:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-30T20:05",
+   "at": "2026-12-30T21:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-30T20:05",
+   "at": "2026-12-30T21:05",
    "note": ""
   }
  ]
