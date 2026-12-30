@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T19:05",
+ "generated": "2026-12-30T20:05",
  "sample": false,
  "weather": {
   "today": {
@@ -132,35 +132,35 @@
    },
    {
     "h": 19,
-    "feels": -0.6,
+    "feels": -0.5,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 20,
-    "feels": -1.1,
+    "feels": -0.9,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 21,
-    "feels": -0.8,
+    "feels": -0.7,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 22,
-    "feels": -0.3,
+    "feels": -0.2,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 23,
-    "feels": -0.3,
+    "feels": -0.2,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -948,29 +948,29 @@
     "ship_included": false,
     "signal": "wait",
     "pickup": false,
-    "sub": "Tunturi Platinum Wall Ball 6 kg, hinnavaatlus.ee odavaim 4 poest. HYROX wall balls, Men Open",
-    "price": 38.36,
-    "shop": "BIGBOX.EE",
+    "sub": "Tunturi Platinum Wall Ball 6 kg, hinnavaatlus.ee odavaim 3 poest. HYROX wall balls, Men Open",
+    "price": 51.9,
+    "shop": "Smartech Shop",
     "url": "https://www.hinnavaatlus.ee/7948549/tunturi-platinum-wall-ball-6kg/",
     "product": "Tunturi Platinum Wall Ball 6 kg",
     "stale": false,
     "regular": null,
-    "alt": 51.9,
-    "week_change": 0.0
+    "alt": 52.99,
+    "week_change": 13.54
    },
    {
     "id": "sandbag",
     "item": "Raskuskott 20 kg",
     "ship_included": false,
     "signal": "buy",
-    "sub": "Tunturi Platinum Bulgarian Bag 20 kg, hinnavaatlus.ee odavaim 3 poest. Sandbag lunges, Men Open",
+    "sub": "Tunturi Platinum Bulgarian Bag 20 kg, hinnavaatlus.ee odavaim 2 poest. Sandbag lunges, Men Open",
     "price": 49.99,
     "shop": "Kaup24",
     "url": "https://www.hinnavaatlus.ee/7948542/tunturi-platinum-bulgarian-bag-20kg/",
     "product": "Tunturi Platinum Bulgarian Bag 20 kg",
     "stale": false,
     "regular": null,
-    "alt": 51.49,
+    "alt": 68.49,
     "week_change": 0.0
    }
   ],
@@ -1006,8 +1006,8 @@
    "SkiErg (24-7 Fitnessis on SkiErg ja 2 C2 sõudeergomeetrit)",
    "kelk (kelgutöö jõusaalis 8–12 nädalat enne starti)"
   ],
-  "basket": 388.64,
-  "basket_regular": 463.23,
+  "basket": 402.18,
+  "basket_regular": 481.32,
   "basket_yday": 388.64,
   "basket_week": 388.64,
   "history_days": 19,
@@ -1053,6 +1053,10 @@
   {
    "cat": "ilm",
    "text": "Pika jooksu parim aeg nihkus: P 3.01 12:00–15:00"
+  },
+  {
+   "cat": "raha",
+   "text": "Ostukorv kallines 14 €"
   }
  ],
  "changes_base": "2026-12-29T23:05",
@@ -1066,21 +1070,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2026-12-30T19:05",
+   "at": "2026-12-30T20:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2026-12-30T19:05",
+   "at": "2026-12-30T20:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2026-12-30T19:05",
+   "at": "2026-12-30T20:05",
    "note": "nädal puudub"
   },
   {
@@ -1094,21 +1098,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-30T19:05",
+   "at": "2026-12-30T20:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-30T19:05",
+   "at": "2026-12-30T20:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2026-12-30T19:05",
+   "at": "2026-12-30T20:05",
    "note": ""
   }
  ]
