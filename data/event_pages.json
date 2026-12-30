@@ -1,6 +1,6 @@
 {
- "date": "2026-12-30",
- "at": "2026-12-30T00:05",
+ "date": "2026-12-31",
+ "at": "2026-12-31T00:05",
  "res": {
   "hyrox-kat-2702": {
    "ok": true,
@@ -35,8 +35,8 @@
    "seen": true
   },
   "toughest-sto-2706": {
-   "ok": false,
-   "seen": false
+   "ok": true,
+   "seen": true
   },
   "ocr-em-tartu-2706": {
    "ok": true,
@@ -92,7 +92,7 @@
   },
   "wflwr-2705": {
    "ok": true,
-   "seen": true
+   "seen": false
   }
  }
 }
