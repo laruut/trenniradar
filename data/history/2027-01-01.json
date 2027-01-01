@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T12:05",
+ "generated": "2027-01-01T13:05",
  "sample": false,
  "weather": {
   "today": {
@@ -1064,7 +1064,7 @@
  ],
  "changes_base": "2026-12-31T23:05",
  "hero": {
-  "h1": "Täna jookse õues kell 13:00–14:00",
+  "h1": "Täna jookse õues kuni kell 14:00",
   "lead": "Siis on peaaegu kuiv ja valge, tuulekülm 2 °C. Pikaks jooksuks on nädala parim aeg P 3.01 kell 13:00–15:33."
  },
  "telegram_channel": "https://t.me/trenniradar",
@@ -1072,22 +1072,22 @@
   {
    "name": "Open-Meteo prognoos",
    "type": "API",
-   "ok": true,
-   "at": "2027-01-01T12:05",
-   "note": ""
+   "ok": false,
+   "at": "2027-01-01T13:05",
+   "note": "<urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2027-01-01T12:05",
+   "at": "2027-01-01T13:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2027-01-01T12:05",
+   "at": "2027-01-01T13:05",
    "note": "nädal puudub"
   },
   {
@@ -1101,21 +1101,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2027-01-01T12:05",
+   "at": "2027-01-01T13:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2027-01-01T12:05",
+   "at": "2027-01-01T13:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2027-01-01T12:05",
+   "at": "2027-01-01T13:05",
    "note": ""
   }
  ]
