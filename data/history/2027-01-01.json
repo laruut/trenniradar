@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T13:05",
+ "generated": "2027-01-01T14:05",
  "sample": false,
  "weather": {
   "today": {
@@ -9,13 +9,7 @@
    "feels": 2,
    "dry": false
   },
-  "ahead": {
-   "from": 13,
-   "to": 14,
-   "minutes": 60,
-   "feels": 2,
-   "dry": false
-  },
+  "ahead": null,
   "yesterday": {
    "from": 14,
    "to": 15.48,
@@ -89,84 +83,84 @@
    },
    {
     "h": 12,
-    "feels": 1.6,
+    "feels": 1.3,
     "rain": 0.7,
     "ice": false,
     "good": false
    },
    {
     "h": 13,
-    "feels": 1.8,
+    "feels": 1.3,
     "rain": 0.2,
     "ice": false,
     "good": true
    },
    {
     "h": 14,
-    "feels": 1.8,
+    "feels": 1.4,
     "rain": 0.5,
     "ice": false,
     "good": false
    },
    {
     "h": 15,
-    "feels": 0.7,
+    "feels": 0.4,
     "rain": 1.4,
     "ice": false,
     "good": false
    },
    {
     "h": 16,
-    "feels": 1.3,
+    "feels": 1.0,
     "rain": 0.2,
     "ice": false,
     "good": false
    },
    {
     "h": 17,
-    "feels": 1.2,
+    "feels": 1.0,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 18,
-    "feels": 0.7,
+    "feels": 0.4,
     "rain": 0.1,
     "ice": false,
     "good": false
    },
    {
     "h": 19,
-    "feels": -0.2,
+    "feels": -0.5,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 20,
-    "feels": -0.6,
+    "feels": -0.9,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 21,
-    "feels": -1.5,
+    "feels": -1.8,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 22,
-    "feels": -1.5,
+    "feels": -1.6,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 23,
-    "feels": -1.4,
+    "feels": -1.7,
     "rain": 0.0,
     "ice": false,
     "good": false
@@ -187,36 +181,31 @@
    "second": {
     "date": "2027-01-02",
     "label": "homme",
-    "pen": 0.32,
+    "pen": 0.48,
     "from": 12,
     "to": 15,
     "feels": -2,
     "rain": 0.0,
     "ice": false,
-    "score": 98
+    "score": 97
    },
    "days": [
     {
      "date": "2027-01-01",
      "label": "täna",
-     "pen": 16.98,
-     "from": 13,
-     "to": 15.5,
-     "feels": 1,
-     "rain": 2.1,
-     "ice": false,
-     "score": 0
+     "pen": null,
+     "score": null
     },
     {
      "date": "2027-01-02",
      "label": "homme",
-     "pen": 0.32,
+     "pen": 0.48,
      "from": 12,
      "to": 15,
      "feels": -2,
      "rain": 0.0,
      "ice": false,
-     "score": 98
+     "score": 97
     },
     {
      "date": "2027-01-03",
@@ -1064,30 +1053,30 @@
  ],
  "changes_base": "2026-12-31T23:05",
  "hero": {
-  "h1": "Täna jookse õues kuni kell 14:00",
-  "lead": "Siis on peaaegu kuiv ja valge, tuulekülm 2 °C. Pikaks jooksuks on nädala parim aeg P 3.01 kell 13:00–15:33."
+  "h1": "Tänane jooksuaken on möödas, jookse lindil",
+  "lead": "Õues oli hea joosta vahemikus 10:00–11:00. Pikaks jooksuks on nädala parim aeg P 3.01 kell 13:00–15:33."
  },
  "telegram_channel": "https://t.me/trenniradar",
  "sources": [
   {
    "name": "Open-Meteo prognoos",
    "type": "API",
-   "ok": false,
-   "at": "2027-01-01T13:05",
-   "note": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+   "ok": true,
+   "at": "2027-01-01T14:05",
+   "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2027-01-01T13:05",
+   "at": "2027-01-01T14:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2027-01-01T13:05",
+   "at": "2027-01-01T14:05",
    "note": "nädal puudub"
   },
   {
@@ -1101,21 +1090,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2027-01-01T13:05",
+   "at": "2027-01-01T14:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2027-01-01T13:05",
+   "at": "2027-01-01T14:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2027-01-01T13:05",
+   "at": "2027-01-01T14:05",
    "note": ""
   }
  ]
