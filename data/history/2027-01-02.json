@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T02:18",
+ "generated": "2027-01-02T03:05",
  "sample": false,
  "weather": {
   "today": {
@@ -47,42 +47,42 @@
   "chart": [
    {
     "h": 6,
-    "feels": -1.0,
-    "rain": 0.0,
+    "feels": -0.8,
+    "rain": 0.1,
     "ice": false,
     "good": false
    },
    {
     "h": 7,
-    "feels": -0.8,
+    "feels": -0.3,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 8,
-    "feels": -1.4,
+    "feels": -1.5,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 9,
-    "feels": -2.2,
+    "feels": -1.9,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 10,
-    "feels": -2.5,
+    "feels": -2.0,
     "rain": 0.0,
     "ice": false,
     "good": true
    },
    {
     "h": 11,
-    "feels": -2.6,
+    "feels": -2.3,
     "rain": 0.0,
     "ice": false,
     "good": true
@@ -96,77 +96,77 @@
    },
    {
     "h": 13,
-    "feels": -2.1,
+    "feels": -1.6,
     "rain": 0.0,
     "ice": false,
     "good": true
    },
    {
     "h": 14,
-    "feels": -2.3,
+    "feels": -2.1,
     "rain": 0.0,
     "ice": false,
     "good": true
    },
    {
     "h": 15,
-    "feels": -2.9,
+    "feels": -2.7,
     "rain": 0.0,
     "ice": false,
     "good": true
    },
    {
     "h": 16,
-    "feels": -3.5,
+    "feels": -3.0,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 17,
-    "feels": -3.8,
+    "feels": -3.4,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 18,
-    "feels": -4.0,
+    "feels": -3.8,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 19,
-    "feels": -4.1,
+    "feels": -3.8,
     "rain": 0.0,
     "ice": false,
     "good": false
    },
    {
     "h": 20,
-    "feels": -3.7,
+    "feels": -3.5,
     "rain": 0.1,
     "ice": false,
     "good": false
    },
    {
     "h": 21,
-    "feels": -3.7,
+    "feels": -3.5,
     "rain": 0.3,
     "ice": false,
     "good": false
    },
    {
     "h": 22,
-    "feels": -3.6,
+    "feels": -3.4,
     "rain": 0.4,
     "ice": false,
     "good": false
    },
    {
     "h": 23,
-    "feels": -3.6,
+    "feels": -3.4,
     "rain": 0.2,
     "ice": false,
     "good": false
@@ -187,25 +187,25 @@
    "second": {
     "date": "2027-01-02",
     "label": "täna",
-    "pen": 0.72,
+    "pen": 0.48,
     "from": 12,
     "to": 15,
     "feels": -2,
     "rain": 0.0,
     "ice": false,
-    "score": 96
+    "score": 97
    },
    "days": [
     {
      "date": "2027-01-02",
      "label": "täna",
-     "pen": 0.72,
+     "pen": 0.48,
      "from": 12,
      "to": 15,
      "feels": -2,
      "rain": 0.0,
      "ice": false,
-     "score": 96
+     "score": 97
     },
     {
      "date": "2027-01-03",
@@ -221,46 +221,46 @@
     {
      "date": "2027-01-04",
      "label": "E 4.01",
-     "pen": 1.68,
-     "from": 13,
-     "to": 15.58,
-     "feels": -3,
+     "pen": 1.12,
+     "from": 11,
+     "to": 14,
+     "feels": -2,
      "rain": 0.0,
      "ice": false,
-     "score": 90
+     "score": 93
     },
     {
      "date": "2027-01-05",
      "label": "T 5.01",
-     "pen": 1.04,
-     "from": 10,
-     "to": 13,
-     "feels": -2,
-     "rain": 0.1,
+     "pen": 2.4,
+     "from": 13,
+     "to": 15.6,
+     "feels": -3,
+     "rain": 0.0,
      "ice": false,
-     "score": 94
+     "score": 86
     },
     {
      "date": "2027-01-06",
      "label": "K 6.01",
-     "pen": 20.72,
-     "from": 13,
-     "to": 15.63,
-     "feels": -3,
+     "pen": 1.2,
+     "from": 12,
+     "to": 15,
+     "feels": -2,
      "rain": 0.0,
-     "ice": true,
-     "score": 0
+     "ice": false,
+     "score": 93
     },
     {
      "date": "2027-01-07",
      "label": "N 7.01",
-     "pen": 15.84,
+     "pen": 16.32,
      "from": 10,
      "to": 13,
      "feels": -6,
      "rain": 0.1,
      "ice": true,
-     "score": 5
+     "score": 2
     },
     {
      "date": "2027-01-08",
@@ -1073,21 +1073,21 @@
    "name": "Open-Meteo prognoos",
    "type": "API",
    "ok": true,
-   "at": "2027-01-02T02:18",
+   "at": "2027-01-02T03:05",
    "note": ""
   },
   {
    "name": "Open-Meteo arhiiv",
    "type": "API",
    "ok": true,
-   "at": "2027-01-02T02:18",
+   "at": "2027-01-02T03:05",
    "note": "vahemälust"
   },
   {
    "name": "Terviseamet nädalaülevaade",
    "type": "PDF",
    "ok": false,
-   "at": "2027-01-02T02:18",
+   "at": "2027-01-02T03:05",
    "note": "nädal puudub"
   },
   {
@@ -1101,21 +1101,21 @@
    "name": "hinnavaatlus.ee (hinnavõrdlus)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2027-01-02T02:18",
+   "at": "2027-01-02T03:05",
    "note": ""
   },
   {
    "name": "varuste.net (pood)",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2027-01-02T02:18",
+   "at": "2027-01-02T03:05",
    "note": ""
   },
   {
    "name": "jooks.ee osalustasud",
    "type": "kraabitud leht",
    "ok": true,
-   "at": "2027-01-02T02:18",
+   "at": "2027-01-02T03:05",
    "note": ""
   }
  ]
